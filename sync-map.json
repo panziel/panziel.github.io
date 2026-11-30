@@ -88,6 +88,12 @@
       "target": "courses/quantitative-analysis/lecture8-goal-programming-and-decision-analysis.html"
     },
     {
+      "course": "定量分析",
+      "title": "第九讲 · 不确定性决策分析与贝叶斯更新",
+      "source": "定量分析/第九节/第九课-交互式讲义.html",
+      "target": "courses/quantitative-analysis/lecture9-uncertainty-decision-and-bayesian-updating.html"
+    },
+    {
       "course": "工程经济学",
       "title": "估值的逻辑起点与经营现金流",
       "source": "工程经济学/20261024-工程经济学-交互式讲义.html",
@@ -110,6 +116,12 @@
       "title": "投资决策指标与互斥项目分析",
       "source": "工程经济学/20261121-工程经济学-交互式讲义.html",
       "target": "courses/engineering-economics/lecture-investment-criteria-and-mutually-exclusive.html"
+    },
+    {
+      "course": "工程经济学",
+      "title": "估值总框架、约当成本与风险盈亏平衡",
+      "source": "工程经济学/20261129-工程经济学-交互式讲义.html",
+      "target": "courses/engineering-economics/lecture-valuation-eac-and-breakeven.html"
     },
     {
       "course": "工程经济学",
