@@ -152,6 +152,12 @@
       "title": "MEM 期末英语词汇",
       "source": "English/阅读材料/MEM_Exam_Vocab.html",
       "target": "courses/english/exam-vocab.html"
+    },
+    {
+      "course": "思政备考手册",
+      "title": "思政备考手册",
+      "source": "中国式现代化/中国式现代化的理论与实践-开卷备考精编手册.html",
+      "target": "courses/sizheng/handbook.html"
     }
   ]
 }
