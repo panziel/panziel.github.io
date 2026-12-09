@@ -817,44 +817,44 @@ pre.lingo-pre {
   border-radius: 999px;
 }
 
-/* ---------- 上下题 / 上下子题快速导航（大题 ⇑⇓、子题 ↑↓） ---------- */
-.card-nav {
+/* ---------- 上下题 / 上下子题快速导航（右侧悬浮按钮：大题 ⇑⇓、子题 ↑↓） ---------- */
+#floatNav {
+  position: fixed;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
   gap: 8px;
-  flex-wrap: wrap;
-  padding: 11px 18px;
-  background: #f8fafc;
-  border-top: 1px solid var(--line-soft);
+  z-index: 25;
 }
-.sub-nav {
+.fn-btn {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.nav-btn {
-  display: inline-flex;
   align-items: center;
   gap: 6px;
-  max-width: 48%;
-  padding: 5px 12px;
-  border-radius: 9px;
+  padding: 8px 13px;
+  border-radius: 999px;
   border: 1px solid var(--line);
   background: #fff;
   color: var(--ink2);
   font-size: 12.5px;
   font-weight: 700;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+  cursor: pointer;
 }
-.nav-btn:hover { border-color: var(--indigo); color: var(--indigo); background: var(--indigo-bg); }
-.nav-btn .nav-ico { font-size: 15px; font-weight: 800; color: var(--indigo); line-height: 1; flex-shrink: 0; }
-.nav-btn span:not(.nav-ico) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sub-nav .nav-btn { border-color: #ddd6fe; background: var(--violet-bg); color: var(--violet); }
-.sub-nav .nav-btn:hover { border-color: var(--violet); background: #ede9fe; color: var(--violet); }
-.sub-nav .nav-btn .nav-ico { color: var(--violet); }
-.nav-off { opacity: .5; }
+.fn-btn:hover { border-color: var(--indigo); color: var(--indigo); background: var(--indigo-bg); }
+.fn-btn .fn-ico { font-size: 15px; font-weight: 800; color: var(--indigo); line-height: 1; }
+.fn-sub { border-color: #ddd6fe; background: var(--violet-bg); color: var(--violet); }
+.fn-sub:hover { border-color: var(--violet); background: #ede9fe; color: var(--violet); }
+.fn-sub .fn-ico { color: var(--violet); }
+.fn-btn:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
+.fn-btn:disabled:hover { border-color: var(--line); color: var(--ink2); background: #fff; }
+.fn-btn.fn-sub:disabled:hover { border-color: #ddd6fe; background: var(--violet-bg); color: var(--violet); }
+@media (max-width: 980px) {
+  #floatNav { right: 8px; gap: 6px; }
+  .fn-btn { padding: 8px 10px; }
+  .fn-lbl { display: none; }
+}
 
 /* ---------- 背诵默写遮罩 ---------- */
 .recall-wrap { position: relative; }
@@ -1131,7 +1131,7 @@ a.back { font-size: 12px; font-weight: 600; margin-left: 8px; color: var(--blue)
 
 /* ---------- 打印与急救卡导出 ---------- */
 @media print {
-  #side, #menuBtn, .static-controls, .bank-bar, .copy-btn, .mastery-btn, .recall-toggle-bar, .card-nav, .sub-nav {
+  #side, #menuBtn, .static-controls, .bank-bar, .copy-btn, .mastery-btn, .recall-toggle-bar, #floatNav {
     display: none !important;
   }
   main { margin: 0 !important; padding: 0 !important; }
@@ -1222,7 +1222,7 @@ a.back { font-size: 12px; font-weight: 600; margin-left: 8px; color: var(--blue)
     </div>
   </div>
   <div class="ctrl-hint hidden" id="filterNotice"></div>
-  <div class="ctrl-hint">💡 <b>回顾用法</b>：先扫一遍下方「60 秒急救看板」，再点开 <b>🙈 默写遮罩</b>，看着原题自己在草稿纸写四段式与手算步骤，写完点「偷看答案」核对并打上 🚩/✅ 标记。每个子题、每张母题结尾都有快速跳题按钮（<b>↑↓ 跳子题、⇑⇓ 跳大题</b>）。左侧栏随时收起且内置搜索，浏览正文无任何顶部悬浮遮挡。</div>
+  <div class="ctrl-hint">💡 <b>回顾用法</b>：先扫一遍下方「60 秒急救看板」，再点开 <b>🙈 默写遮罩</b>，看着原题自己在草稿纸写四段式与手算步骤，写完点「偷看答案」核对并打上 🚩/✅ 标记。<b>右侧悬浮按钮快速跳题：⇑⇓ 跳大题、↑↓ 跳子题</b>。左侧栏随时收起且内置搜索，浏览正文无任何顶部悬浮遮挡。</div>
 </div>
 
 <section class="chapter" id="emergency-kit" data-title="0. 考场 60 秒急救看板">
@@ -1236,7 +1236,11 @@ a.back { font-size: 12px; font-weight: 600; margin-left: 8px; color: var(--blue)
         <li><b>考试形式</b>：闭卷、纸上作答、不带电脑；<mark class="yhl">多数题只列模型，不要求用软件求解；最短路等题若考卷要求仍可能手算</mark>。</li>
         <li><b>核心考察目标</b>：把真实管理与工程场景写成<b>规范、可读、无歧义的四段式数学模型</b>（集合与变量含单位 → 目标函数 → <code>s.t.</code> + <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∀</mi></mrow><annotation encoding="application/x-tex">\forall</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord">∀</span></span></span></span> 约束与中文说明 → 变量取值域），以及第 8–9 讲的<b>评价建模公式、决策树画法与贝叶斯结构</b>。</li>
         <li><b>难度锚点</b>：大题最高难度对标第 6 讲 <b>Pilgrim Haven 消防站选址-指派（M14）</b>（双层 0-1 变量耦合）。</li>
-        <li><b>明确不考</b>：单纯形法手算、Excel 操作、复杂 4 位小数矩阵开方硬算；第 7 讲商业动态定价/二次规划/演化算法仅了解。</li>
+        <li><b>不考 / 仅了解（按各讲讲义逐条核对）</b>：<br>
+          · <b>不考</b>：单纯形法手算、Excel 软件操作（考试为纸上手写建模）、AHP 复杂 4 位小数矩阵开方硬算（M17 只考列式与 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">CR</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span></span></span></span> 判读）、脱离手算能力的冗长数值求解（第 9 讲明确）；<br>
+          · <b>仅了解</b>：第 5 讲 2.3 节 LINGO 运算符与函数表（P13–P18，会查即可、<mark class="rhl">不要求背</mark>）；第 5 讲货币兑换 8 节点网络（只要求画网络、说清“限额是容量、手续费是成本”，<mark class="rhl">不要求手算</mark>）；第 6 讲 1.5 节“整数规划为什么更难求解”（分支定界 / 三种算法 / 无敏感性报告——M11 解读里“最优值阶梯式跳跃、只能逐点重解”就是它的应用）；第 7 讲 2.4 节多起点（Multistart）搜索的<b>工程实现细节</b>（多峰局部最优的<b>概念</b>仍要会）；<br>
+          · <b>拓展（不考）</b>：第 7 讲 KKT 一阶条件（3.3）、嵌套座位控制 EMSRb（5.2）；<br>
+          · <b>第 7 讲口径提醒</b>：商业动态定价 / 指数跟踪二次规划（5.1–5.3）是<b>必学</b>内容（作业范围，但不在期末核心重点清单 2.1 / 3.3 / 4.2 / 4.3 / 6.2 / 6.3 之内）；<b>TSP 的 MTZ 与演化求解器（6.2–6.3）是讲义明确的重点考察模型</b>——演化算法考“方法选择与概念权衡”（如大规模 TSP 为何用启发式），不考实现细节。</li>
       </ul>
     </div>
     <div class="blk blk-focus">
@@ -3861,7 +3865,7 @@ Inv(<span class="ln">4</span>) = <span class="ln">0</span>;
           <div class="blk blk-ans">
             <div class="blk-hd"><span>🏆 子题 B 最优解 &amp; 秒记口诀</span></div>
             <p><b>最优解（预算 10）：</b><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>y</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>y</mi><mn>2</mn></msub><mo separator="true">,</mo><msub><mi>y</mi><mn>3</mn></msub><mo separator="true">,</mo><msub><mi>y</mi><mn>4</mn></msub><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(y_1,y_2,y_3,y_4)=(1,1,0,0)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0</span><span class="mclose">)</span></span></span></span>——两个城市都建工厂、都不建仓库，花 9 百万，最大 NPV <b>13 百万美元</b>。<br>
-            <b>解读：</b>两座工厂 NPV 合计 13 只花 9；想加仓库钱不够：再建 LA 仓合计 14 超预算、再建 SF 仓合计 11 也超。若预算增到 11，最优跳变为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo><mo>→</mo><mn>17</mn></mrow><annotation encoding="application/x-tex">(1,1,0,1)\to 17</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">17</span></span></span></span>——整数规划的最优值随预算是<b>阶梯式跳跃</b>的，这正是它给不出常规敏感性报告、只能逐点重解的原因。<br>
+            <b>解读：</b>两座工厂 NPV 合计 13 只花 9；想加仓库钱不够：再建 LA 仓合计 14 超预算、再建 SF 仓合计 11 也超。若预算增到 11，最优跳变为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo><mo>→</mo><mn>17</mn></mrow><annotation encoding="application/x-tex">(1,1,0,1)\to 17</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">17</span></span></span></span>——整数规划的最优值随预算是<b>阶梯式跳跃</b>的，这正是它给不出常规敏感性报告、只能逐点重解的原因（这一现象出自第 6 讲 1.5“整数规划为什么更难求解”——该节本身属“仅了解”层，但“<b>LP 松弛严禁直接取整</b>”是必考红线）。<br>
             <b>秒记口诀：</b>“选不选用 0-1，互斥至多 <span class="nobr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\le 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>；</span>依赖小于等于前提（<span class="nobr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mtext>依</mtext></msub><mo>≤</mo><msub><mi>y</mi><mtext>前</mtext></msub></mrow><annotation encoding="application/x-tex">y_{\text{依}} \le y_{\text{前}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8304em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord cjk_fallback mtight">依</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord cjk_fallback mtight">前</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>），</span>方向写反全盘错。”</p>
           </div>
         </div>
@@ -7203,7 +7207,7 @@ y(<span class="ln">1</span>)+y(<span class="ln">3</span>)&lt;=<span class="ln">1
     glInput?.addEventListener("input", () => renderGlossary(glInput.value));
   }
 
-  /* 10. 上下题 / 上下子题快速导航（大题 ⇑⇓、子题 ↑↓） */
+  /* 10. 上下题 / 上下子题快速导航（右侧悬浮按钮：大题 ⇑⇓、子题 ↑↓） */
   function navCardLabel(card) {
     return card.dataset.short || card.querySelector(".prob-title")?.textContent.trim() || card.id;
   }
@@ -7218,37 +7222,64 @@ y(<span class="ln">1</span>)+y(<span class="ln">3</span>)&lt;=<span class="ln">1
     return (tag + " " + title).trim() || sec.id;
   }
   function buildNav() {
-    const cards = $$(".prob-card[id]");
-    cards.forEach((card, i) => {
-      const prev = cards[i - 1], next = cards[i + 1];
-      const strip = document.createElement("nav");
-      strip.className = "card-nav";
-      strip.setAttribute("aria-label", "上下题快速导航");
-      strip.innerHTML =
-        (prev
-          ? `<a class="nav-btn" href="#${prev.id}"><span class="nav-ico">⇑</span><span>上一题 · ${esc(navCardLabel(prev))}</span></a>`
-          : `<span class="nav-btn nav-off"><span class="nav-ico">⇑</span><span>已是第一题</span></span>`) +
-        (next
-          ? `<a class="nav-btn" href="#${next.id}"><span>下一题 · ${esc(navCardLabel(next))}</span><span class="nav-ico">⇓</span></a>`
-          : `<span class="nav-btn nav-off"><span>已是最后一题</span><span class="nav-ico">⇓</span></span>`);
-      card.appendChild(strip);
-    });
+    const cluster = document.createElement("nav");
+    cluster.id = "floatNav";
+    cluster.setAttribute("aria-label", "上下题快速导航");
+    cluster.innerHTML =
+      `<button type="button" class="fn-btn fn-card" data-scope="card" data-dir="prev"><span class="fn-ico">⇑</span><span class="fn-lbl">上一题</span></button>
+       <button type="button" class="fn-btn fn-card" data-scope="card" data-dir="next"><span class="fn-ico">⇓</span><span class="fn-lbl">下一题</span></button>
+       <button type="button" class="fn-btn fn-sub" data-scope="sub" data-dir="prev"><span class="fn-ico">↑</span><span class="fn-lbl">上一子题</span></button>
+       <button type="button" class="fn-btn fn-sub" data-scope="sub" data-dir="next"><span class="fn-ico">↓</span><span class="fn-lbl">下一子题</span></button>`;
+    document.body.appendChild(cluster);
 
-    const subs = $$(".sub-sec[id]");
-    subs.forEach((sec, i) => {
-      const prev = subs[i - 1], next = subs[i + 1];
-      const strip = document.createElement("nav");
-      strip.className = "sub-nav";
-      strip.setAttribute("aria-label", "上下子题快速导航");
-      strip.innerHTML =
-        (prev
-          ? `<a class="nav-btn" href="#${prev.id}"><span class="nav-ico">↑</span><span>上一子题 · ${esc(navSubLabel(prev))}</span></a>`
-          : `<span class="nav-btn nav-off"><span class="nav-ico">↑</span><span>已是第一个子题</span></span>`) +
-        (next
-          ? `<a class="nav-btn" href="#${next.id}"><span>下一子题 · ${esc(navSubLabel(next))}</span><span class="nav-ico">↓</span></a>`
-          : `<span class="nav-btn nav-off"><span>已是最后一个子题</span><span class="nav-ico">↓</span></span>`);
-      sec.appendChild(strip);
+    const lists = {
+      card: $$(".prob-card[id]"),
+      sub: $$(".sub-sec[id]")
+    };
+    // 当前所在项 = 最后一个顶部已越过视口上沿 35% 的目标
+    function currentIndex(scope) {
+      const els = lists[scope];
+      let cur = -1;
+      els.forEach((el, i) => {
+        if (el.getBoundingClientRect().top <= innerHeight * 0.35) cur = i;
+      });
+      return cur;
+    }
+    function update() {
+      ["card", "sub"].forEach(scope => {
+        const els = lists[scope];
+        const cur = currentIndex(scope);
+        ["prev", "next"].forEach(dir => {
+          const btn = cluster.querySelector(`[data-scope="${scope}"][data-dir="${dir}"]`);
+          const idx = dir === "prev" ? cur - 1 : cur + 1;
+          const target = els[idx];
+          const word = (dir === "prev" ? "上一" : "下一") + (scope === "card" ? "题" : "子题");
+          if (!target) {
+            btn.disabled = true;
+            btn.title = dir === "prev" ? "已经是第一节" : "已经是最后一节";
+          } else {
+            btn.disabled = false;
+            btn.title = word + " · " + (scope === "card" ? navCardLabel(target) : navSubLabel(target));
+          }
+        });
+      });
+    }
+    cluster.addEventListener("click", e => {
+      const btn = e.target.closest(".fn-btn");
+      if (!btn || btn.disabled) return;
+      const els = lists[btn.dataset.scope];
+      const cur = currentIndex(btn.dataset.scope);
+      const idx = btn.dataset.dir === "prev" ? cur - 1 : cur + 1;
+      els[idx]?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
+    let ticking = false;
+    addEventListener("scroll", () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => { update(); ticking = false; });
+    }, { passive: true });
+    addEventListener("resize", update);
+    update();
   }
   buildNav();
 })();
