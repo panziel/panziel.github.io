@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>工程管理定量分析方法 （18 道原题七段精拆 + LINGO + 手算）</title>
+<title>总复习</title>
 <link rel="icon" href="data:,">
 <style>
 /* ============================================================
@@ -1184,7 +1184,7 @@ a.back { font-size: 12px; font-weight: 600; margin-left: 8px; color: var(--blue)
 
 <header class="hero">
   <div class="hero-kicker">🔥 期末闭卷纸上考试（40%）· 以建模为主</div>
-  <h1>工程管理定量分析方法 </h1>
+  <h1>总复习</h1>
   <p class="hero-sub">专为<b>闭卷纸上建模作答</b>定制：不要求用软件求解；多数题只需列式，最短路等题若考卷要求仍可能手算。18 道课程原题按「📋 原题数据 → 🧭 题型信号 → 🎯 得分点 vs ⚠️ 踩坑红线 → ⚔️ 易混区别 → 📐 四段式手写建模 → 💻 LINGO/框架对照 → 🏆 采分点与口诀」精拆；<b>含子题的母题按子题分块</b>——每个子题的题干、思路、建模、答案一气呵成。</p>
   <div class="hero-stats">
     <span class="hero-pill">📝 纸上核心：四段式 ∑/∀ 建模 + 0-1 逻辑 + 决策树框架</span>
@@ -7073,7 +7073,7 @@ y(<span class="ln">1</span>)+y(<span class="ln">3</span>)&lt;=<span class="ln">1
       .map(n => n.textContent.trim())
       .join(" ")
       .trim();
-    return (tag + " " + title).trim() || sec.id;
+    return (tag + " " + title).trim() || (sec.classList.contains("prob-card") ? navCardLabel(sec) : sec.id);
   }
   function buildNav() {
     const cluster = document.createElement("nav");
@@ -7086,9 +7086,13 @@ y(<span class="ln">1</span>)+y(<span class="ln">3</span>)&lt;=<span class="ln">1
        <button type="button" class="fn-btn fn-sub" data-scope="sub" data-dir="next"><span class="fn-ico">↓</span><span class="fn-lbl">下一子题</span></button>`;
     document.body.appendChild(cluster);
 
+    // 子题清单：多子题大题取各 .sub-sec；单子题大题（无 .sub-sec 包裹）整题就是一个子题
+    const subItems = $$(".prob-card[id], .sub-sec[id]").filter(el =>
+      el.classList.contains("sub-sec") || !el.querySelector(".sub-sec[id]")
+    );
     const lists = {
       card: $$(".prob-card[id]"),
-      sub: $$(".sub-sec[id]")
+      sub: subItems
     };
     // 当前所在项 = 最后一个顶部已越过视口上沿 35% 的目标
     function currentIndex(scope) {
