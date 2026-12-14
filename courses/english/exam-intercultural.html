@@ -1,0 +1,2154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="text-scale" content="scale">
+<title>MEM 期末英语跨文化 · 实用对话问答</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 14mm 15mm 16mm 15mm;
+    @bottom-left {
+      content: "MEM 期末英语阅读理解 · 六篇观点整理";
+      font-family: "Inter", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 9.5pt;
+      color: #525e70;
+    }
+    @bottom-right {
+      content: counter(page) " / " counter(pages);
+      font-family: "Inter", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 9.5pt;
+      color: #525e70;
+    }
+  }
+  @page :first {
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
+  }
+
+  :root {
+    /* Surface & Ink Palette (Cool Gallery Stone & Ink, WCAG AA >= 4.5:1) */
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-subtle: #f7f9fc;
+    --surface-tint: #eef2f7;
+    --border: #dfe4ec;
+    --border-strong: #c5cdd9;
+
+    --ink: #0f1724;
+    --ink-2: #2c3647;
+    --muted: #525e70;
+
+    --accent: #1446a0;
+    --accent-hover: #0e347a;
+    --accent-soft: #eaf0fa;
+    --en-color: #16448e;
+
+    --yes-color: #14532d;
+    --no-color: #991b1b;
+
+    /* Typography Tokens: max 2 font families, tabular-nums for numeric alignment */
+    --font-display: "Inter Display", "Inter", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    --font-body: "Inter", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+
+    /* Strict 3-size body scale (exempt: hero/doc h1 & header brand wordmark) */
+    --text-heading: 1.375rem;
+    --text-body: 1rem;
+    --text-sm: 0.875rem;
+
+    --measure: 65ch;
+    --container-max: 68rem;
+    --header-clearance: 4.5rem;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Targeted element resets (no global * reset) */
+  body, main, header, nav, section, article, div, table, thead, tbody, tr, th, td,
+  h1, h2, h3, p, ul, ol, li, a {
+    box-sizing: border-box;
+  }
+
+  body, h1, h2, h3, p, ul, ol {
+    margin: 0;
+  }
+
+  ul, ol {
+    padding: 0;
+  }
+
+  html {
+    scroll-padding-top: var(--header-clearance);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--ink);
+    overflow-wrap: break-word;
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: color 180ms var(--ease-out), background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+  }
+
+  a:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+
+  /* Inline English terms */
+  .en {
+    font-family: var(--font-body);
+    color: var(--en-color);
+    font-weight: 500;
+  }
+
+  /* ==================== STICKY TOP MASTHEAD ==================== */
+  .nav-sentinel {
+    block-size: 1px;
+    margin-bottom: -1px;
+    pointer-events: none;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    background: rgba(244, 246, 249, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
+  }
+
+  @supports (container-type: scroll-state) {
+    .site-header {
+      container-type: scroll-state;
+      container-name: site-nav;
+    }
+  }
+
+  .site-header-inner {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0.75rem clamp(1rem, 3vw, 2.25rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+  }
+
+  @container site-nav scroll-state(stuck: top) {
+    .site-header-inner {
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 1px 0 var(--border), 0 6px 20px rgba(15, 23, 36, 0.06);
+    }
+  }
+
+  .site-header.is-stuck {
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom-color: var(--border);
+    box-shadow: 0 6px 20px rgba(15, 23, 36, 0.06);
+  }
+
+  .brand {
+    flex-shrink: 0;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .brand:hover {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .header-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .header-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .header-nav a {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 0.375rem 0.6875rem;
+    border-radius: 6px;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--muted);
+    min-block-size: 2.25rem;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .header-nav a:hover {
+    color: var(--ink);
+    background: var(--surface-tint);
+    text-decoration: none;
+  }
+
+  .header-nav a.active {
+    color: var(--accent);
+    background: var(--accent-soft);
+    font-weight: 600;
+  }
+
+  /* ==================== DOCUMENT SHELL ==================== */
+  .page-shell {
+    max-width: var(--container-max);
+    margin: 1.25rem auto 4rem;
+    padding: clamp(1.5rem, 4vw, 3.25rem) clamp(1.125rem, 4vw, 3.25rem);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(15, 23, 36, 0.04), 0 12px 32px rgba(15, 23, 36, 0.04);
+  }
+
+  /* ==================== COVER / OVERVIEW ==================== */
+  .doc-header {
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 2rem;
+  }
+
+  .doc-header h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 1.35rem + 1.8vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    text-wrap: balance;
+    margin-bottom: 0.75rem;
+  }
+
+  .doc-sub {
+    font-size: var(--text-body);
+    line-height: 1.65;
+    color: var(--ink-2);
+    max-width: var(--measure);
+    text-wrap: balance;
+  }
+
+  .sec-heading {
+    font-family: var(--font-display);
+    font-size: var(--text-heading);
+    font-weight: 700;
+    line-height: 1.28;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    text-wrap: balance;
+    margin: 2.25rem 0 0.75rem;
+    padding-left: 0.75rem;
+    border-left: 3px solid var(--accent);
+  }
+
+  .sec-note {
+    font-size: var(--text-sm);
+    color: var(--muted);
+    margin-bottom: 1rem;
+    max-width: var(--measure);
+  }
+
+  /* Editorial 2-column directory without card boxes */
+  .toc-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 2.5rem;
+    border-top: 1px solid var(--border-strong);
+    margin-bottom: 2.25rem;
+  }
+
+  .toc-item {
+    display: block;
+    padding: 1.125rem 0.5rem;
+    border-bottom: 1px solid var(--border);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .toc-item:hover {
+    background: var(--surface-subtle);
+    border-bottom-color: var(--accent);
+    text-decoration: none;
+  }
+
+  .toc-name {
+    font-family: var(--font-display);
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.4;
+    margin-bottom: 0.25rem;
+    transition: color 180ms var(--ease-out);
+  }
+
+  .toc-item:hover .toc-name {
+    color: var(--accent);
+  }
+
+  .toc-en {
+    font-size: var(--text-sm);
+    color: var(--muted);
+    line-height: 1.45;
+    margin-bottom: 0.4rem;
+    text-wrap: pretty;
+  }
+
+  .toc-desc {
+    font-size: var(--text-body);
+    color: var(--ink-2);
+    line-height: 1.58;
+    text-wrap: pretty;
+  }
+
+  /* ==================== RESPONSIVE TABLES ==================== */
+  .table-wrapper {
+    overflow-x: auto;
+    max-inline-size: 100%;
+    container-type: inline-size;
+    margin: 0.75rem 0 1.25rem;
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  table.data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: var(--text-sm);
+    line-height: 1.55;
+    font-variant-numeric: tabular-nums;
+  }
+
+  table.data-table th,
+  table.data-table td {
+    padding: 0.75rem 0.875rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+  }
+
+  table.data-table thead th {
+    background: var(--surface-subtle);
+    color: var(--ink);
+    font-weight: 700;
+    border-bottom: 1px solid var(--border-strong);
+    text-wrap: balance;
+  }
+
+  table.data-table tbody th {
+    font-weight: 700;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+
+  table.data-table tbody td {
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+
+  table.data-table tbody tr:last-child th,
+  table.data-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  table.data-table tbody tr:nth-child(even) {
+    background: var(--surface-subtle);
+  }
+
+  table.data-table tbody td strong,
+  table.data-table tbody th strong {
+    color: var(--ink);
+  }
+
+  .table-overview thead th:nth-child(1) { width: 13%; }
+  .table-overview thead th:nth-child(2) { width: 22%; }
+  .table-overview thead th:nth-child(3) { width: 23%; }
+  .table-overview thead th:nth-child(4) { width: 23%; }
+  .table-overview thead th:nth-child(5) { width: 19%; }
+
+  .table-boundary thead th:nth-child(1) { width: 28%; }
+  .table-boundary thead th:nth-child(2) { width: 35%; }
+  .table-boundary thead th:nth-child(3) { width: 37%; }
+
+  .yes {
+    color: var(--yes-color);
+    font-weight: 700;
+  }
+
+  .no {
+    color: var(--no-color);
+    font-weight: 700;
+  }
+
+  /* ==================== CALLOUTS (TINT + HAIRLINE, NO CARD CAGES) ==================== */
+  .common-note,
+  .lead-box {
+    max-width: calc(var(--measure) + 2.75rem);
+    background: var(--surface-subtle);
+    border-left: 3px solid var(--accent);
+    padding: 1rem 1.25rem;
+    margin: 1.25rem 0 1.5rem;
+    font-size: var(--text-body);
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+
+  .common-note > *,
+  .lead-box > * {
+    max-width: var(--measure);
+    text-wrap: pretty;
+  }
+
+  .lead-box p:not(:last-child) {
+    margin-bottom: 0.625rem;
+  }
+
+  .common-note strong,
+  .lead-box strong {
+    color: var(--ink);
+  }
+
+  /* ==================== CHAPTER STRUCTURE ==================== */
+  .chapter {
+    margin-top: 3.5rem;
+    padding-top: 2.5rem;
+    border-top: 2px solid var(--ink);
+    scroll-margin-top: var(--header-clearance);
+  }
+
+  #toc {
+    scroll-margin-top: var(--header-clearance);
+  }
+
+  .nav-strip {
+    display: none;
+  }
+
+  .chap-header {
+    margin-bottom: 1.25rem;
+  }
+
+  .chap-header h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-heading);
+    font-weight: 700;
+    line-height: 1.28;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    text-wrap: balance;
+    margin-bottom: 0.25rem;
+  }
+
+  .chap-en-title {
+    font-size: var(--text-sm);
+    color: var(--muted);
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .sub-h {
+    font-family: var(--font-display);
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--ink);
+    margin: 1.75rem 0 0.625rem;
+    text-wrap: balance;
+  }
+
+  /* Eight-stage editorial grid with clean hairline dividers */
+  .prose-list {
+    border-top: 1px solid var(--border-strong);
+    margin-bottom: 1.5rem;
+  }
+
+  .stage-row {
+    display: grid;
+    grid-template-columns: 7.75rem minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 0.9375rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stage-label {
+    padding-top: 0.125rem;
+  }
+
+  .stage-zh {
+    display: block;
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.35;
+  }
+
+  .stage-en {
+    display: block;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--muted);
+    line-height: 1.35;
+    margin-top: 0.125rem;
+  }
+
+  .stage-text {
+    font-size: var(--text-body);
+    line-height: 1.68;
+    color: var(--ink-2);
+    max-width: var(--measure);
+  }
+
+  .stage-text p {
+    text-wrap: pretty;
+  }
+
+  .stage-text p:not(:last-child) {
+    margin-bottom: 0.625rem;
+  }
+
+  .stage-text strong {
+    color: var(--ink);
+  }
+
+  /* Check Box */
+  .check-box {
+    max-width: calc(var(--measure) + 2.75rem);
+    margin-top: 1.75rem;
+    padding: 1.125rem 1.25rem;
+    background: var(--surface-subtle);
+    border-top: 1.5px solid var(--ink);
+    font-size: var(--text-body);
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+
+  .check-title {
+    font-family: var(--font-display);
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.625rem;
+  }
+
+  .check-box ol {
+    margin-left: 1.375rem;
+    max-width: var(--measure);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .check-box li {
+    text-wrap: pretty;
+  }
+
+  .check-box strong {
+    color: var(--ink);
+  }
+
+  .back-toc {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 0.875rem;
+    min-block-size: 2.25rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  /* ==================== RESPONSIVE ADAPTATION ==================== */
+  @media screen {
+    .table-overview {
+      --col-2: "易混概念区分";
+      --col-3: "关键隐性成本或约束";
+      --col-4: "典型数据与推论边界";
+      --col-5: "文中建议做法";
+    }
+
+    .table-boundary {
+      --col-2: "可以支持的判断";
+      --col-3: "不能直接推出的结论";
+    }
+
+    @container (width < 40em) {
+      .table-overview table,
+      .table-overview thead,
+      .table-overview tbody,
+      .table-overview tr,
+      .table-overview th,
+      .table-overview td {
+        display: block;
+        width: 100%;
+      }
+
+      .table-overview thead {
+        display: none;
+      }
+
+      .table-overview tbody tr {
+        padding: 0.875rem 0;
+        border-bottom: 1px solid var(--border-strong);
+        background: transparent !important;
+      }
+
+      .table-overview tbody tr:last-child {
+        border-bottom: none;
+      }
+
+      .table-overview tbody th {
+        padding: 0 0 0.5rem;
+        border-bottom: none;
+        font-size: var(--text-body);
+      }
+
+      .table-overview tbody td {
+        padding: 0.4rem 0;
+        border-bottom: none;
+        font-size: var(--text-body);
+      }
+
+      .table-overview tbody td::before {
+        display: block;
+        font-size: var(--text-sm);
+        font-weight: 700;
+        color: var(--muted);
+        margin-bottom: 0.125rem;
+      }
+
+      .table-overview tbody td:nth-child(2)::before { content: var(--col-2); }
+      .table-overview tbody td:nth-child(3)::before { content: var(--col-3); }
+      .table-overview tbody td:nth-child(4)::before { content: var(--col-4); }
+      .table-overview tbody td:nth-child(5)::before { content: var(--col-5); }
+    }
+
+    @container (width < 34em) {
+      .table-boundary table,
+      .table-boundary thead,
+      .table-boundary tbody,
+      .table-boundary tr,
+      .table-boundary th,
+      .table-boundary td {
+        display: block;
+        width: 100%;
+      }
+
+      .table-boundary thead {
+        display: none;
+      }
+
+      .table-boundary tbody tr {
+        padding: 0.875rem 0;
+        border-bottom: 1px solid var(--border-strong);
+        background: transparent !important;
+      }
+
+      .table-boundary tbody tr:last-child {
+        border-bottom: none;
+      }
+
+      .table-boundary tbody th {
+        padding: 0 0 0.5rem;
+        border-bottom: none;
+        font-size: var(--text-body);
+      }
+
+      .table-boundary tbody td {
+        padding: 0.4rem 0;
+        border-bottom: none;
+        font-size: var(--text-body);
+      }
+
+      .table-boundary tbody td::before {
+        display: block;
+        font-size: var(--text-sm);
+        font-weight: 700;
+        color: var(--muted);
+        margin-bottom: 0.125rem;
+      }
+
+      .table-boundary tbody td:nth-child(2)::before { content: var(--col-2); }
+      .table-boundary tbody td:nth-child(3)::before { content: var(--col-3); }
+    }
+  }
+
+  @media screen and (max-width: 48em) {
+    .site-header-inner {
+      gap: 0.75rem;
+    }
+
+    .header-nav {
+      padding-right: 1rem;
+      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent);
+      mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent);
+    }
+
+    .page-shell {
+      margin: 0 auto;
+      border-left: none;
+      border-right: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .toc-list {
+      grid-template-columns: 1fr;
+    }
+
+    .stage-row {
+      grid-template-columns: 1fr;
+      gap: 0.375rem;
+    }
+
+    .stage-zh,
+    .stage-en {
+      display: inline;
+    }
+
+    .stage-en {
+      margin-left: 0.5rem;
+      margin-top: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html, body, a, .site-header-inner, .toc-item, .toc-name {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+
+  /* ==================== PRINT LAYOUT (A4) ==================== */
+  @media print {
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-subtle: #f7f8fa;
+      --border: #d8dde6;
+      --border-strong: #b8c1ce;
+      --ink: #111622;
+      --ink-2: #2b3445;
+      --muted: #525e70;
+      --accent: #1446a0;
+    }
+
+    html {
+      font-size: 11pt;
+      background: #ffffff;
+    }
+
+    body {
+      background: #ffffff;
+    }
+
+    .site-header {
+      display: none !important;
+    }
+
+    .page-shell {
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+      border: none;
+      box-shadow: none;
+      border-radius: 0;
+    }
+
+    .chapter {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+      break-before: page;
+      page-break-before: always;
+    }
+
+    .nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 9pt;
+      padding: 4px 0 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-strip a {
+      color: var(--muted);
+    }
+
+    .nav-strip a.active {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .common-note,
+    .lead-box,
+    .check-box {
+      max-width: 100%;
+    }
+
+    .table-wrapper {
+      overflow: visible;
+      container-type: normal;
+    }
+
+    table.data-table tr,
+    .stage-row,
+    .check-box {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<style>
+  /* ===== 跨文化备考补充样式（沿用阅读六篇的设计令牌） ===== */
+
+  .quote-box {
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 0.85rem 1.1rem;
+    margin: 0.9rem 0;
+  }
+
+  .quote-box p {
+    color: var(--en-color);
+    margin: 0.3rem 0;
+  }
+
+  .warn-box {
+    background: #fdf3e3;
+    border-left: 4px solid #c77b1a;
+    border-radius: 0 8px 8px 0;
+    padding: 0.85rem 1.1rem;
+    margin: 0.9rem 0;
+  }
+
+  .warn-box p {
+    margin: 0.3rem 0;
+  }
+
+  .qa {
+    margin: 0.55rem 0;
+  }
+
+  .qa p {
+    margin: 0.2rem 0;
+  }
+
+  .qa-tag {
+    display: inline-block;
+    min-width: 1.6em;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.5;
+    padding: 0 6px;
+    margin-right: 6px;
+    border-radius: 4px;
+    text-align: center;
+    vertical-align: 1px;
+  }
+
+  .qa-tag.q {
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  .qa-tag.a {
+    background: var(--surface-tint);
+    color: var(--ink-2);
+    border: 1px solid var(--border-strong);
+  }
+
+  .qa-q {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .qa-a {
+    color: var(--en-color);
+  }
+
+  .scenario {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    padding: 1rem 1.2rem;
+    margin: 1rem 0;
+  }
+
+  .sc-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 10px;
+    margin-bottom: 0.5rem;
+  }
+
+  .sc-no {
+    font-weight: 700;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sc-title {
+    font-weight: 700;
+    font-size: 1.0625rem;
+    color: var(--ink);
+  }
+
+  .sc-dim {
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+
+  .sc-sit {
+    margin: 0 0 0.5rem;
+    color: var(--ink-2);
+  }
+
+  .sc-basis {
+    margin: 0.55rem 0 0;
+    font-size: var(--text-sm);
+    color: var(--muted);
+  }
+
+  .term-table td:first-child {
+    font-weight: 600;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+
+  .term-table .t-en {
+    color: var(--en-color);
+  }
+
+  .scroll-hint {
+    display: none;
+    margin: 0 0 0.35rem;
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+
+  @media screen and (max-width: 48em) {
+    /* 表格保持可读列宽，改为左右滑动 */
+    .table-wrapper {
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+
+    .table-wrapper .data-table {
+      min-width: 30rem;
+    }
+
+    .table-wrapper .data-table th,
+    .table-wrapper .data-table td {
+      min-width: 7rem;
+    }
+
+    .table-wrapper .term-table th,
+    .table-wrapper .term-table td {
+      min-width: 0;
+    }
+
+    .scroll-hint {
+      display: block;
+    }
+
+    /* 吸顶导航留出高度，锚点跳转不被遮挡 */
+    html {
+      scroll-padding-top: 0;
+    }
+
+    .chapter,
+    #toc {
+      scroll-margin-top: 2.25rem;
+    }
+
+    .brand {
+      font-size: 0.9375rem;
+    }
+
+    .scenario {
+      padding: 0.875rem 1rem;
+    }
+
+    .sc-head {
+      gap: 4px 8px;
+    }
+  }
+
+  @media print {
+    .scenario,
+    .quote-box,
+    .warn-box {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .scroll-hint {
+      display: none;
+    }
+  }
+</style>
+<body>
+
+<div class="nav-sentinel" aria-hidden="true"></div>
+<header class="site-header" id="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="#toc">MEM 跨文化对话</a>
+    <nav class="header-nav" aria-label="章节快速导航">
+      <a href="#toc" data-target="toc">目录</a>
+      <a href="#ch1" data-target="ch1">方法</a>
+      <a href="#ch2" data-target="ch2">坐标</a>
+      <a href="#ch3" data-target="ch3">协作</a>
+      <a href="#ch4" data-target="ch4">会议</a>
+      <a href="#ch5" data-target="ch5">反馈</a>
+      <a href="#ch6" data-target="ch6">书面</a>
+      <a href="#ch7" data-target="ch7">谈判</a>
+      <a href="#ch8" data-target="ch8">客户</a>
+      <a href="#ch9" data-target="ch9">人事</a>
+      <a href="#ch10" data-target="ch10">接待</a>
+      <a href="#ch11" data-target="ch11">营销</a>
+      <a href="#ch12" data-target="ch12">禁忌</a>
+      <a href="#ch13" data-target="ch13">远程</a>
+      <a href="#ch14" data-target="ch14">术语</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-shell">
+<section id="toc" class="toc-section">
+  <div class="doc-header">
+    <h1>期末英语跨文化 · 实用对话问答</h1>
+    <p class="doc-sub">考试 20 分，5 道简答题，全部是场景式一问一答。答题写短句，一个动作一句。</p>
+  </div>
+
+  <div class="toc-list">
+    <a class="toc-item" href="#ch1">
+      <div class="toc-name">答题方法</div>
+      <p class="toc-desc">五句话说完怎么答。</p>
+    </a>
+    <a class="toc-item" href="#ch2">
+      <div class="toc-name">文化坐标速查</div>
+      <p class="toc-desc">判断对方默认预期用，不作答题内容。一页看完。</p>
+    </a>
+    <a class="toc-item" href="#ch3">
+      <div class="toc-name">团队协作与责任</div>
+      <p class="toc-desc">迟到与缺席、费用与时间、流程与审批、加班与同伴压力、错误与遮掩。</p>
+    </a>
+    <a class="toc-item" href="#ch4">
+      <div class="toc-name">会议与决策</div>
+      <p class="toc-desc">“再研究一下”、无人提问、改期、越级上报、与上级分歧、会后反对。</p>
+    </a>
+    <a class="toc-item" href="#ch5">
+      <div class="toc-name">反馈、绩效与冲突</div>
+      <p class="toc-desc">当众批评、要直接反馈、追问依据、承诺不具体、公开争执、投诉私下化。</p>
+    </a>
+    <a class="toc-item" href="#ch6">
+      <div class="toc-name">邮件、书面与口头承诺</div>
+      <p class="toc-desc">模糊邀请、口头答应、长邮件、拒绝跳流程、跨时区催办。</p>
+    </a>
+    <a class="toc-item" href="#ch7">
+      <div class="toc-name">谈判、合同与变更</div>
+      <p class="toc-desc">变更无书面记录、要求先让步、迟迟不签、谈判中沉默、幽默失灵。</p>
+    </a>
+    <a class="toc-item" href="#ch8">
+      <div class="toc-name">客户、销售与售后</div>
+      <p class="toc-desc">当天回复、说太贵、不说原因、情绪化投诉。</p>
+    </a>
+    <a class="toc-item" href="#ch9">
+      <div class="toc-name">面试、招聘与派驻</div>
+      <p class="toc-desc">缺点怎么答、外派顾虑、当地员工不服、薪资明细。</p>
+    </a>
+    <a class="toc-item" href="#ch10">
+      <div class="toc-name">出差、接待与宴请</div>
+      <p class="toc-desc">拒酒、贵重礼物、周末约见、会议拖堂。</p>
+    </a>
+    <a class="toc-item" href="#ch11">
+      <div class="toc-name">产品、营销与文案</div>
+      <p class="toc-desc">文案羞辱顾客、宗教器物选品、文档与服务预期、议价习惯。</p>
+    </a>
+    <a class="toc-item" href="#ch12">
+      <div class="toc-name">宗教、习俗与禁忌</div>
+      <p class="toc-desc">斋月排会、圣地施工准入、送错礼物、拒绝握手。</p>
+    </a>
+    <a class="toc-item" href="#ch13">
+      <div class="toc-name">远程与跨时区协作</div>
+      <p class="toc-desc">会议时间轮流、有人不发言、已读不回。</p>
+    </a>
+    <a class="toc-item" href="#ch14">
+      <div class="toc-name">术语速查</div>
+      <p class="toc-desc">写答案时用得上的中英对照。</p>
+    </a>
+  </div>
+</section>
+
+<section id="ch1" class="chapter">
+  <div class="nav-strip">
+    <a class="home" href="#toc">↑ 目录</a>
+    <a class="active" href="#ch1">方法</a>
+    <a href="#ch2">坐标</a>
+    <a href="#ch3">协作</a>
+    <a href="#ch4">会议</a>
+    <a href="#ch5">反馈</a>
+    <a href="#ch6">书面</a>
+    <a href="#ch7">谈判</a>
+    <a href="#ch8">客户</a>
+    <a href="#ch9">人事</a>
+    <a href="#ch10">接待</a>
+    <a href="#ch11">营销</a>
+    <a href="#ch12">禁忌</a>
+    <a href="#ch13">远程</a>
+    <a href="#ch14">术语</a>
+  </div>
+
+  <div class="chap-header">
+    <h2>答题方法</h2>
+  </div>
+
+  <ol>
+    <li>先说你怎么做，再补一句为什么。一句一个动作。</li>
+    <li>不写理论名词，不写定义，不写指数。</li>
+    <li>涉及责任、时间、层级、规则、面子时，先判断对方的默认预期，再决定渠道：私下还是当面，口头还是书面，逐级还是直接。</li>
+    <li>拒绝时先认对方的立场，再给替代方案。</li>
+    <li>收尾落到成本、进度、关系或风险上，一句即可。</li>
+  </ol>
+
+  <div class="quote-box">
+    <p lang="en">I would talk to him privately, agree on a date, and confirm it in writing.</p>
+    <p lang="en">It is not about who is right. It is about what we do next.</p>
+  </div>
+</section>
+
+<section id="ch2" class="chapter">
+  <div class="nav-strip">
+    <a class="home" href="#toc">↑ 目录</a>
+    <a href="#ch1">方法</a>
+    <a class="active" href="#ch2">坐标</a>
+    <a href="#ch3">协作</a>
+    <a href="#ch4">会议</a>
+    <a href="#ch5">反馈</a>
+    <a href="#ch6">书面</a>
+    <a href="#ch7">谈判</a>
+    <a href="#ch8">客户</a>
+    <a href="#ch9">人事</a>
+    <a href="#ch10">接待</a>
+    <a href="#ch11">营销</a>
+    <a href="#ch12">禁忌</a>
+    <a href="#ch13">远程</a>
+    <a href="#ch14">术语</a>
+  </div>
+
+  <div class="chap-header">
+    <h2>文化坐标速查</h2>
+  </div>
+  <p class="sec-note">只用来判断对方的默认预期，不写进答案。</p>
+
+  <p class="scroll-hint">← 左右滑动查看整张表 →</p>
+  <div tabindex="0" role="region" aria-label="文化坐标速查表" class="table-wrapper">
+  <table class="data-table">
+    <thead><tr><th>坐标</th><th>高的一端</th><th>低的一端</th><th>对话里看什么</th></tr></thead>
+    <tbody>
+      <tr>
+        <th scope="row">个体 / 集体</th>
+        <td>个人负责、自己照顾自己</td>
+        <td>群体共识、关系先于工作</td>
+        <td>责任归个人还是归群体；“我们”还是“我”</td>
+      </tr>
+      <tr>
+        <th scope="row">权力距离</th>
+        <td>等级清晰、下级照章办事</td>
+        <td>上级征求下属意见</td>
+        <td>异议走什么渠道；谁拍板</td>
+      </tr>
+      <tr>
+        <th scope="row">不确定性规避</th>
+        <td>要规则、要稳定、要审批</td>
+        <td>容忍变化、敢冒险</td>
+        <td>改期、跳流程、口头承诺的反应</td>
+      </tr>
+      <tr>
+        <th scope="row">阳刚 / 阴柔</th>
+        <td>成就、竞争、结果导向</td>
+        <td>合作、关怀、生活质量</td>
+        <td>要排名和奖金，还是要和气与休假</td>
+      </tr>
+      <tr>
+        <th scope="row">长期 / 短期</th>
+        <td>节俭、毅力、先投入后回报</td>
+        <td>传统、眼前结果、即时见效</td>
+        <td>能不能接受慢回报；重关系还是重条款</td>
+      </tr>
+      <tr>
+        <th scope="row">纵情 / 自律</th>
+        <td>允许享受、情绪外露</td>
+        <td>压抑需求、严格规范</td>
+        <td>对福利、休假、情绪表达的态度</td>
+      </tr>
+      <tr>
+        <th scope="row">高语境 / 低语境</th>
+        <td>话在关系和沉默里</td>
+        <td>话在字面上</td>
+        <td>沉默是不是同意；要不要写成书面</td>
+      </tr>
+      <tr>
+        <th scope="row">单线 / 多线时间</th>
+        <td>一次一事、严格守时</td>
+        <td>并行、弹性、关系优先</td>
+        <td>预约、迟到、改期的容忍度</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="warn-box">
+    <p>三条容易判错的地方：</p>
+    <p>一、中国同事通常不排斥临时变化，德国、日本同事更认流程。</p>
+    <p>二、日本同事的等级感来自组织习惯，不是天生更讲权威。</p>
+    <p>三、这些只是群体倾向，具体看对方说了什么。</p>
+  </div>
+</section>
+
+<section id="ch3" class="chapter">
+  <div class="nav-strip">
+    <a class="home" href="#toc">↑ 目录</a>
+    <a href="#ch1">方法</a>
+    <a href="#ch2">坐标</a>
+    <a class="active" href="#ch3">协作</a>
+    <a href="#ch4">会议</a>
+    <a href="#ch5">反馈</a>
+    <a href="#ch6">书面</a>
+    <a href="#ch7">谈判</a>
+    <a href="#ch8">客户</a>
+    <a href="#ch9">人事</a>
+    <a href="#ch10">接待</a>
+    <a href="#ch11">营销</a>
+    <a href="#ch12">禁忌</a>
+    <a href="#ch13">远程</a>
+    <a href="#ch14">术语</a>
+  </div>
+
+  <div class="chap-header">
+    <h2>团队协作与责任</h2>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">1</span><span class="sc-title">同事迟到缺席演示</span><span class="sc-dim">责任</span></div>
+    <p class="sc-sit">你是项目负责人。美国同事因堵车没参加小组演示，提议未被采纳，你当众批评了他。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>他说 “But, it is not my problem, the traffic was so bad.” 你怎么回？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>It is your responsibility to make sure you are here in time. If you are late, it is your own problem, and you should be responsible for that.</p>
+    </div>
+    <p class="sc-basis">为什么：他把责任归给环境，不归给自己。跟他说职责和后果，比说团队受了损失更有效。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">2</span><span class="sc-title">只做了半小时，账单按一小时</span><span class="sc-dim">时间</span></div>
+    <p class="sc-sit">英国咨询师 500 英镑一小时。你迟到半小时，只做了半小时，账单按一小时计。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>你问 “I only had half an hour. Why is the bill for a full hour?” 对方怎么答？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>I have reserved one hour for you. You are late, and you should be responsible for yourself.</p>
+    </div>
+    <p class="sc-basis">为什么：他卖的是被预留的时段，不是实际交付的分钟数。道歉不能转移成本。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">3</span><span class="sc-title">同事没回消息，交付延期</span><span class="sc-dim">责任</span></div>
+    <p class="sc-sit">你催了两次进度，对方没回，交付延期三天。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>他说 “I was busy with another project.” 你怎么回？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>I understand. Still, the team is waiting on your part. Next time, tell me before the deadline so that we can adjust.</p>
+    </div>
+    <p class="sc-basis">为什么：先认他的处境，再把要求落到下次的行为上。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">4</span><span class="sc-title">德国同事坚持先走审批</span><span class="sc-dim">规则</span></div>
+    <p class="sc-sit">一个小改动，你觉得当场就能定，德国同事说要走流程。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>他说 “We need the approval first.” 你怎么回？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>Understood. Which step is on the critical path? Let us shorten that one and keep the rest as it is.</p>
+    </div>
+    <p class="sc-basis">为什么：流程在他那里是风险控制，不是拖延。不要求他破规则，只找能压缩的那一步。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">5</span><span class="sc-title">同事替别人遮掩错误</span><span class="sc-dim">集体</span></div>
+    <p class="sc-sit">一位新人出了错，团队里有人替他说话。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>他说 “He is new. It is not a big deal.” 你怎么回？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>The mistake is not the issue. We need to know how it happened, so that it does not happen again. Let us look at the process together.</p>
+    </div>
+    <p class="sc-basis">为什么：不追责个人，把话题转到流程上，既保住面子也留下改进。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">6</span><span class="sc-title">日本同事深夜还在加班</span><span class="sc-dim">同伴压力</span></div>
+    <p class="sc-sit">他的活已经做完，但看到别人还在做，就不走。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>他说 “Everyone else is still working.” 你怎么回？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>Your work is done for today. Please go home. We will handle the rest tomorrow.</p>
+    </div>
+    <p class="sc-basis">为什么：他的压力来自“别人还在做”。给一个明确的结束信号，比讲效率有用。</p>
+  </div>
+</section>
+
+<section id="ch4" class="chapter">
+  <div class="nav-strip">
+    <a class="home" href="#toc">↑ 目录</a>
+    <a href="#ch1">方法</a>
+    <a href="#ch2">坐标</a>
+    <a href="#ch3">协作</a>
+    <a class="active" href="#ch4">会议</a>
+    <a href="#ch5">反馈</a>
+    <a href="#ch6">书面</a>
+    <a href="#ch7">谈判</a>
+    <a href="#ch8">客户</a>
+    <a href="#ch9">人事</a>
+    <a href="#ch10">接待</a>
+    <a href="#ch11">营销</a>
+    <a href="#ch12">禁忌</a>
+    <a href="#ch13">远程</a>
+    <a href="#ch14">术语</a>
+  </div>
+
+  <div class="chap-header">
+    <h2>会议与决策</h2>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">1</span><span class="sc-title">“我们再研究一下”</span><span class="sc-dim">共识</span></div>
+    <p class="sc-sit">你提了方案，对方说“我们再研究一下”。你以为已经谈成，开始执行，两周后对方说还没准备好。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>当场该怎么确认？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>Does this mean we can start on Monday, or do you still need internal discussion? If you need more time, tell me what information would help.</p>
+    </div>
+    <p class="sc-basis">为什么：对方要的是群体共识，“再研究”是流程信号，不是同意。当场把它变成是或否。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">2</span><span class="sc-title">问了“有没有问题”，都说没有</span><span class="sc-dim">层级</span></div>
+    <p class="sc-sit">你问 Any questions，全场摇头。两周后交付做错了。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>怎么才能拿到真实反馈？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>Which part of the plan do you think is the riskiest? I would rather hear a concern now than find a mistake later.</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>会后单独问：Off the record — what would you change if it were your call?</p>
+    </div>
+    <p class="sc-basis">为什么：开放式提问只会得到礼貌的沉默。具体问题加一对一渠道才有信息。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">3</span><span class="sc-title">当天通知客户改期</span><span class="sc-dim">规则</span></div>
+    <p class="sc-sit">你当天才告诉德国客户，启动会改到下周。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>他说 “This is not acceptable. We agreed on this date two months ago.” 你怎么回？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>You are right, and I apologize for the late notice. Here is the revised plan in writing, with the new date and the reason. I will confirm the next milestone today.</p>
+    </div>
+    <p class="sc-basis">为什么：他反感的不是改期，是既定安排被打破。认错要早，方案要书面，还要说明哪些没变。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">4</span><span class="sc-title">下属越级上报</span><span class="sc-dim">层级</span></div>
+    <p class="sc-sit">一位下属直接把风险反映给了你的上级，绕过了你。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>你对他说什么？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>I appreciate that you flagged the risk early. Please raise it with me first. If I do not respond within two days, go ahead.</p>
+    </div>
+    <p class="sc-basis">为什么：他认为找能拍板的人是正常流程。不要批评，把上报路径写清楚并给时限。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">5</span><span class="sc-title">与上级意见相左</span><span class="sc-dim">层级</span></div>
+    <p class="sc-sit">上级提出的方案你认为有问题。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>What do you do when you disagree with your superior?</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>I have a concern about the timeline. May I share the data? Could we consider Option B?</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>对方层级观念强时：I would like to give you some information that may affect the plan. Would it be convenient to discuss it privately?</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>对同级同事可以直接说，差别不大。</p>
+    </div>
+    <p class="sc-basis">为什么：同一句反对，对上级和对同级不一样。调整的是渠道，不是内容。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">6</span><span class="sc-title">会上沉默，会后反对</span><span class="sc-dim">语境</span></div>
+    <p class="sc-sit">会上有人全程没说话，散会后却说他不同意。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>你怎么办？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>You did not say anything in the meeting. If you have a different view, I would like to hear it now.</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>下次会前先单独问：Is there anything you would like me to raise in the meeting?</p>
+    </div>
+    <p class="sc-basis">为什么：他不习惯在公开场合反对。会前单独问一句，成本最低。</p>
+  </div>
+</section>
+
+<section id="ch5" class="chapter">
+  <div class="nav-strip">
+    <a class="home" href="#toc">↑ 目录</a>
+    <a href="#ch1">方法</a>
+    <a href="#ch2">坐标</a>
+    <a href="#ch3">协作</a>
+    <a href="#ch4">会议</a>
+    <a class="active" href="#ch5">反馈</a>
+    <a href="#ch6">书面</a>
+    <a href="#ch7">谈判</a>
+    <a href="#ch8">客户</a>
+    <a href="#ch9">人事</a>
+    <a href="#ch10">接待</a>
+    <a href="#ch11">营销</a>
+    <a href="#ch12">禁忌</a>
+    <a href="#ch13">远程</a>
+    <a href="#ch14">术语</a>
+  </div>
+
+  <div class="chap-header">
+    <h2>反馈、绩效与冲突</h2>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">1</span><span class="sc-title">当众批评了同事</span><span class="sc-dim">面子</span></div>
+    <p class="sc-sit">你在会上当众批评他进度滞后。他点头没说话，之后变得被动、不回消息。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>会后私下你说什么？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>I was too direct in the meeting, and that was my fault. I value your work on this project. Could we look at the schedule together?</p>
+    </div>
+    <p class="sc-basis">为什么：当众批评伤的是关系，不是任务。先认自己的方式，再谈进度。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">2</span><span class="sc-title">对方要直接反馈</span><span class="sc-dim">直接</span></div>
+    <p class="sc-sit">你用三明治法给反馈，对方打断你。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>他说 “Just tell me what is wrong.” 你怎么回？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>The report is late and the data is incomplete. Please send the missing part by Thursday.</p>
+    </div>
+    <p class="sc-basis">为什么：他不需要铺垫。直接说问题、说要求、给期限。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">3</span><span class="sc-title">对方追问依据</span><span class="sc-dim">直接</span></div>
+    <p class="sc-sit">你说他做得不好，他反问具体哪里。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>他说 “What exactly did I do wrong?” 你怎么回？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>The client asked for a two-page summary. You sent five pages without the conclusion. Next time, please check the brief first.</p>
+    </div>
+    <p class="sc-basis">为什么：他要的是事实和标准，不是评价。给具体差距和下次动作。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">4</span><span class="sc-title">“我会努力”</span><span class="sc-dim">承诺</span></div>
+    <p class="sc-sit">绩效面谈中，对方一直说“我会努力”，没有具体内容。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>你怎么接？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>What will you do differently? Let us agree on three actions and a date.</p>
+    </div>
+    <p class="sc-basis">为什么：模糊承诺不等于承诺。把它变成三个动作加一个日期。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">5</span><span class="sc-title">团队里两人公开争执</span><span class="sc-dim">冲突</span></div>
+    <p class="sc-sit">两位同事在会上吵起来，互相指责。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>你说什么？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>Let us separate the task from the person. What does each of you need in order to finish the work?</p>
+    </div>
+    <p class="sc-basis">为什么：把话题从谁对谁错，转到各自需要什么才能完成工作。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">6</span><span class="sc-title">客户投诉，同事想私下压下</span><span class="sc-dim">透明</span></div>
+    <p class="sc-sit">出了质量事故，同事说别声张。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>他说 “Let us handle it quietly.” 你怎么回？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>We will fix the problem first. Then we will tell the client what happened and what we changed.</p>
+    </div>
+    <p class="sc-basis">为什么：先解决，再如实说明。顺序反了，信任就没了。</p>
+  </div>
+</section>
+
+<section id="ch6" class="chapter">
+  <div class="nav-strip">
+    <a class="home" href="#toc">↑ 目录</a>
+    <a href="#ch1">方法</a>
+    <a href="#ch2">坐标</a>
+    <a href="#ch3">协作</a>
+    <a href="#ch4">会议</a>
+    <a href="#ch5">反馈</a>
+    <a class="active" href="#ch6">书面</a>
+    <a href="#ch7">谈判</a>
+    <a href="#ch8">客户</a>
+    <a href="#ch9">人事</a>
+    <a href="#ch10">接待</a>
+    <a href="#ch11">营销</a>
+    <a href="#ch12">禁忌</a>
+    <a href="#ch13">远程</a>
+    <a href="#ch14">术语</a>
+  </div>
+
+  <div class="chap-header">
+    <h2>邮件、书面与口头承诺</h2>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">1</span><span class="sc-title">“我明天请你吃饭”</span><span class="sc-dim">模糊</span></div>
+    <p class="sc-sit">会后中方伙伴说“我明天请你吃饭”，你当作确认的晚宴，订了餐厅。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>当场该怎么接？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>That sounds great. Shall we fix a time now — would Thursday evening work for you? I will send a calendar invitation.</p>
+    </div>
+    <p class="sc-basis">为什么：这句话表达的是善意和关系，不是已定的时间。当场把它变成具体安排。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">2</span><span class="sc-title">口头答应，事后不认</span><span class="sc-dim">书面</span></div>
+    <p class="sc-sit">会上口头说好了交付日期和价格，两周后对方说没这回事。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>你怎么办？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>To avoid any misunderstanding, let me confirm in writing what we agreed: delivery on the 15th, price as discussed. Please reply if this is not correct.</p>
+    </div>
+    <p class="sc-basis">为什么：口头共识没有留痕。会后当天就发确认，把默认变成记录。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">3</span><span class="sc-title">长邮件只回一个字</span><span class="sc-dim">直接</span></div>
+    <p class="sc-sit">你发了五百字邮件，对方只回 “OK”。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>你怎么追？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>I may have written too much. The one decision I need from you is whether we go with Option A or B. Could you confirm by Friday?</p>
+    </div>
+    <p class="sc-basis">为什么：对方没回不一定是不配合，可能是不知该回什么。只留一个待决策项。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">4</span><span class="sc-title">对方拒绝跳过审批</span><span class="sc-dim">规则</span></div>
+    <p class="sc-sit">为省一周，你请供应商跳过内部审批直接发货。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>他说 “We cannot do that. The procedure exists for a reason.” 你怎么回？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>Understood. I am not asking you to break the rule. Could we run the approval in parallel with production? Which step is on the critical path?</p>
+    </div>
+    <p class="sc-basis">为什么：流程在他那里是风控。只谈规则内的提速，不要求破例。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">5</span><span class="sc-title">跨时区催进度</span><span class="sc-dim">时间</span></div>
+    <p class="sc-sit">你在对方深夜发消息催进度。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>你怎么写？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>I know it is your evening. I do not need an answer tonight. Please reply by 10:00 your time tomorrow.</p>
+    </div>
+    <p class="sc-basis">为什么：给对方一个明确的时点和预期，既不打扰也不耽误。</p>
+  </div>
+</section>
+
+<section id="ch7" class="chapter">
+  <div class="nav-strip">
+    <a class="home" href="#toc">↑ 目录</a>
+    <a href="#ch1">方法</a>
+    <a href="#ch2">坐标</a>
+    <a href="#ch3">协作</a>
+    <a href="#ch4">会议</a>
+    <a href="#ch5">反馈</a>
+    <a href="#ch6">书面</a>
+    <a class="active" href="#ch7">谈判</a>
+    <a href="#ch8">客户</a>
+    <a href="#ch9">人事</a>
+    <a href="#ch10">接待</a>
+    <a href="#ch11">营销</a>
+    <a href="#ch12">禁忌</a>
+    <a href="#ch13">远程</a>
+    <a href="#ch14">术语</a>
+  </div>
+
+  <div class="chap-header">
+    <h2>谈判、合同与变更</h2>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">1</span><span class="sc-title">变更没有书面记录</span><span class="sc-dim">证据</span></div>
+    <p class="sc-sit">业主不断加需求改功能，团队为保工期一路配合，没留书面记录。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>你改什么？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>Every change request is logged with its cost and time impact. We get a signed variation order before we execute. We keep the schedule, and we keep the evidence.</p>
+    </div>
+    <p class="sc-basis">为什么：口头配合不构成索赔权。工期要保，证据也要留。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">2</span><span class="sc-title">对方要求先降价</span><span class="sc-dim">筹码</span></div>
+    <p class="sc-sit">谈判一开始，对方就要折扣。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>他说 “Give us a discount first, then we talk.” 你怎么回？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>I can discuss the price, but not before we agree on the scope. Let us fix the scope first, then look at the price.</p>
+    </div>
+    <p class="sc-basis">为什么：先让价就失去了交换条件。把范围定住，价格才有讨论基础。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">3</span><span class="sc-title">迟迟不签字</span><span class="sc-dim">决策</span></div>
+    <p class="sc-sit">条款都谈完了，对方拖了两周不签，只说“再看看”。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>你怎么问？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>What is still open for you? If it is the delivery date, I can explain how we can hold it.</p>
+    </div>
+    <p class="sc-basis">为什么：对方可能卡在内部某个人或某个条件上。问出具体障碍，比再催一次有用。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">4</span><span class="sc-title">谈判中对方长时间沉默</span><span class="sc-dim">语境</span></div>
+    <p class="sc-sit">你讲完方案，对方一直不说话。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>你怎么办？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>I notice you are quiet. Is there something I should explain, or shall I give you a few minutes?</p>
+    </div>
+    <p class="sc-basis">为什么：沉默可能是在思考，也可能是不便当面反对。给一个台阶，不要自己填话。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">5</span><span class="sc-title">幽默没起作用</span><span class="sc-dim">语境</span></div>
+    <p class="sc-sit">你想缓和气氛，讲了个玩笑，对方没笑，气氛更僵。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>你怎么收？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>Let me come back to the point. What matters most to you in this contract?</p>
+    </div>
+    <p class="sc-basis">为什么：幽默依赖语境，跨过去容易失灵。回到对方的关切上。</p>
+  </div>
+</section>
+
+<section id="ch8" class="chapter">
+  <div class="nav-strip">
+    <a class="home" href="#toc">↑ 目录</a>
+    <a href="#ch1">方法</a>
+    <a href="#ch2">坐标</a>
+    <a href="#ch3">协作</a>
+    <a href="#ch4">会议</a>
+    <a href="#ch5">反馈</a>
+    <a href="#ch6">书面</a>
+    <a href="#ch7">谈判</a>
+    <a class="active" href="#ch8">客户</a>
+    <a href="#ch9">人事</a>
+    <a href="#ch10">接待</a>
+    <a href="#ch11">营销</a>
+    <a href="#ch12">禁忌</a>
+    <a href="#ch13">远程</a>
+    <a href="#ch14">术语</a>
+  </div>
+
+  <div class="chap-header">
+    <h2>客户、销售与售后</h2>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">1</span><span class="sc-title">客户要当天答复</span><span class="sc-dim">预期</span></div>
+    <p class="sc-sit">客户要求今天之内给结论，你手上的信息不够。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>你怎么回？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>I can give you a first answer today and a full answer by Thursday. Is that workable for you?</p>
+    </div>
+    <p class="sc-basis">为什么：不拒绝，也不硬撑。拆成两步，各给一个时间。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">2</span><span class="sc-title">客户说太贵</span><span class="sc-dim">议价</span></div>
+    <p class="sc-sit">客户开口就说价格太高。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>他说 “It is too expensive.” 你怎么回？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>Compared with what? If the concern is the budget, we can look at a smaller scope.</p>
+    </div>
+    <p class="sc-basis">为什么：“太贵”不是一个具体信息。先问参照物，再给可选项。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">3</span><span class="sc-title">客户不说真实顾虑</span><span class="sc-dim">语境</span></div>
+    <p class="sc-sit">客户一直说“再考虑”，但你知道他并不满意。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>你怎么问？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>Which part does not fit your situation? I would rather adjust the plan than lose the project.</p>
+    </div>
+    <p class="sc-basis">为什么：给出“可以改”的信号，对方才愿意说真话。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">4</span><span class="sc-title">客户情绪很大</span><span class="sc-dim">情绪</span></div>
+    <p class="sc-sit">产品出了问题，客户在电话里很激动。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>你第一句说什么？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>I understand this has cost you time. Let us fix the problem first, then talk about compensation.</p>
+    </div>
+    <p class="sc-basis">为什么：先认对方的损失，再给处理顺序。补偿留到后面谈。</p>
+  </div>
+</section>
+
+<section id="ch9" class="chapter">
+  <div class="nav-strip">
+    <a class="home" href="#toc">↑ 目录</a>
+    <a href="#ch1">方法</a>
+    <a href="#ch2">坐标</a>
+    <a href="#ch3">协作</a>
+    <a href="#ch4">会议</a>
+    <a href="#ch5">反馈</a>
+    <a href="#ch6">书面</a>
+    <a href="#ch7">谈判</a>
+    <a href="#ch8">客户</a>
+    <a class="active" href="#ch9">人事</a>
+    <a href="#ch10">接待</a>
+    <a href="#ch11">营销</a>
+    <a href="#ch12">禁忌</a>
+    <a href="#ch13">远程</a>
+    <a href="#ch14">术语</a>
+  </div>
+
+  <div class="chap-header">
+    <h2>面试、招聘与派驻</h2>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">1</span><span class="sc-title">问“你最大的缺点”</span><span class="sc-dim">自我陈述</span></div>
+    <p class="sc-sit">面试官问你最大的缺点是什么。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>What is your greatest weakness?</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>I tend to check details twice, which slows me down. I have learned to set a time limit for the check.</p>
+    </div>
+    <p class="sc-basis">为什么：给一个真实的缺点，加上已经在做的修正。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">2</span><span class="sc-title">外派候选人有家庭顾虑</span><span class="sc-dim">支持</span></div>
+    <p class="sc-sit">候选人能力合适，但担心孩子上学和家里老人。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>你怎么谈？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>Let us talk about what support you need: schooling, housing, and how often you can visit home.</p>
+    </div>
+    <p class="sc-basis">为什么：把顾虑拆成具体项目，逐项给方案，比笼统劝说有效。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">3</span><span class="sc-title">当地员工不服外派主管</span><span class="sc-dim">权威</span></div>
+    <p class="sc-sit">你被派去做负责人，当地老员工当面说你不了解市场。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>他说 “You do not know our market.” 你怎么回？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>That is true. I will rely on you for the market. Let us agree on what I decide and what you decide.</p>
+    </div>
+    <p class="sc-basis">为什么：先承认他是对的，再把分工写清楚。不争权威，争边界。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">4</span><span class="sc-title">候选人追问薪资构成</span><span class="sc-dim">透明</span></div>
+    <p class="sc-sit">候选人问奖金怎么算、什么时候调薪。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>你怎么说？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>Here is the base salary, the bonus rule and the review cycle. Let us go through each one.</p>
+    </div>
+    <p class="sc-basis">为什么：把结构讲清楚，比给一个总数更能建立信任。</p>
+  </div>
+</section>
+
+<section id="ch10" class="chapter">
+  <div class="nav-strip">
+    <a class="home" href="#toc">↑ 目录</a>
+    <a href="#ch1">方法</a>
+    <a href="#ch2">坐标</a>
+    <a href="#ch3">协作</a>
+    <a href="#ch4">会议</a>
+    <a href="#ch5">反馈</a>
+    <a href="#ch6">书面</a>
+    <a href="#ch7">谈判</a>
+    <a href="#ch8">客户</a>
+    <a href="#ch9">人事</a>
+    <a class="active" href="#ch10">接待</a>
+    <a href="#ch11">营销</a>
+    <a href="#ch12">禁忌</a>
+    <a href="#ch13">远程</a>
+    <a href="#ch14">术语</a>
+  </div>
+
+  <div class="chap-header">
+    <h2>出差、接待与宴请</h2>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">1</span><span class="sc-title">不想喝酒</span><span class="sc-dim">宴请</span></div>
+    <p class="sc-sit">对方在餐桌上劝酒，你不想喝。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>你怎么说？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>Thank you. I do not drink, but I would be glad to join you for dinner.</p>
+    </div>
+    <p class="sc-basis">为什么：谢绝的是酒，不是人。把参与感留下。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">2</span><span class="sc-title">对方送了贵重礼物</span><span class="sc-dim">合规</span></div>
+    <p class="sc-sit">合作方送来一件很贵的东西。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>你怎么回？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>Thank you. I appreciate the thought, but our policy does not allow me to accept it. Could I keep the card instead?</p>
+    </div>
+    <p class="sc-basis">为什么：把拒绝归到公司制度上，给对方一个不伤面子的理由。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">3</span><span class="sc-title">对方约在周末</span><span class="sc-dim">时间</span></div>
+    <p class="sc-sit">对方提出周日下午见面。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>你怎么回？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>I can join on Saturday morning. Sunday is my family time. Would Saturday work?</p>
+    </div>
+    <p class="sc-basis">为什么：给一个替代时间，不解释太多。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">4</span><span class="sc-title">会议拖堂</span><span class="sc-dim">时间</span></div>
+    <p class="sc-sit">议程没走完，但时间快到了，对方还在聊别的话题。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>你怎么说？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>I do not want to rush you. We have fifteen minutes left. Shall we come back to the agenda?</p>
+    </div>
+    <p class="sc-basis">为什么：先说不催，再摆出剩余时间，让对方自己收。</p>
+  </div>
+</section>
+
+<section id="ch11" class="chapter">
+  <div class="nav-strip">
+    <a class="home" href="#toc">↑ 目录</a>
+    <a href="#ch1">方法</a>
+    <a href="#ch2">坐标</a>
+    <a href="#ch3">协作</a>
+    <a href="#ch4">会议</a>
+    <a href="#ch5">反馈</a>
+    <a href="#ch6">书面</a>
+    <a href="#ch7">谈判</a>
+    <a href="#ch8">客户</a>
+    <a href="#ch9">人事</a>
+    <a href="#ch10">接待</a>
+    <a class="active" href="#ch11">营销</a>
+    <a href="#ch12">禁忌</a>
+    <a href="#ch13">远程</a>
+    <a href="#ch14">术语</a>
+  </div>
+
+  <div class="chap-header">
+    <h2>产品、营销与文案</h2>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">1</span><span class="sc-title">文案把顾客比作狗</span><span class="sc-dim">审核</span></div>
+    <p class="sc-sit">市场团队想把一句中文自嘲标语直接译成英文投放，标语把降价后的消费者比作狗。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>区域经理说 “In our market this reads as an insult to customers, not as humour.” 你怎么决定？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>The copy does not go out. Marketing copy is reviewed by a local cultural reviewer before release. That review is a release gate, not a suggestion.</p>
+    </div>
+    <p class="sc-basis">为什么：自嘲只在熟人之间成立，品牌对顾客说就成了羞辱。审核要卡在发布之前。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">2</span><span class="sc-title">把礼拜毯当装饰地毯卖</span><span class="sc-dim">敏感品类</span></div>
+    <p class="sc-sit">团队准备把带清真寺图案的地毯当家居饰品上架，本地同事说这是礼拜毯。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>你怎么决定？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>Pull the listing today. Add this category to the high-sensitivity list. Arrange a review by a cultural and religious advisor. Set up keyword and image screening.</p>
+    </div>
+    <p class="sc-basis">为什么：宗教器物有神圣性和使用场合，错标是冒犯不是笔误。先下架，再建机制。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">3</span><span class="sc-title">产品在德国卖不动</span><span class="sc-dim">预期</span></div>
+    <p class="sc-sit">同款产品在欧洲其他市场卖得动，在德国几乎不动。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>你先查什么？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>Let us check the manual and the warranty. Customers here expect documentation and a clear service process.</p>
+    </div>
+    <p class="sc-basis">为什么：这里的顾客要的是可核验的说明和售后流程，不是宣传语。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">4</span><span class="sc-title">对方习惯议价</span><span class="sc-dim">议价</span></div>
+    <p class="sc-sit">客户习惯先砍价，你的价格体系是固定的。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>你怎么说？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>Our list price is fixed, but I can offer a volume discount. Would that work for you?</p>
+    </div>
+    <p class="sc-basis">为什么：不破价，但给对方一个可以争取的空间。</p>
+  </div>
+</section>
+
+<section id="ch12" class="chapter">
+  <div class="nav-strip">
+    <a class="home" href="#toc">↑ 目录</a>
+    <a href="#ch1">方法</a>
+    <a href="#ch2">坐标</a>
+    <a href="#ch3">协作</a>
+    <a href="#ch4">会议</a>
+    <a href="#ch5">反馈</a>
+    <a href="#ch6">书面</a>
+    <a href="#ch7">谈判</a>
+    <a href="#ch8">客户</a>
+    <a href="#ch9">人事</a>
+    <a href="#ch10">接待</a>
+    <a href="#ch11">营销</a>
+    <a class="active" href="#ch12">禁忌</a>
+    <a href="#ch13">远程</a>
+    <a href="#ch14">术语</a>
+  </div>
+
+  <div class="chap-header">
+    <h2>宗教、习俗与禁忌</h2>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">1</span><span class="sc-title">斋月期间安排会议</span><span class="sc-dim">习俗</span></div>
+    <p class="sc-sit">你要在斋月期间安排一整天的项目会。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>你怎么排？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>Let us move the meeting to the morning and keep it short. Please tell me if the timing is difficult.</p>
+    </div>
+    <p class="sc-basis">为什么：先给一个对方能接受的方案，再请他指出问题。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">2</span><span class="sc-title">圣地项目用工估算</span><span class="sc-dim">准入</span></div>
+    <p class="sc-sit">你在投标一个工期极紧的项目，按每天八小时、劳动力充足估算成本。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>签约前你做什么？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>Re-estimate the labour cost and the effective working hours. Give me the local holiday calendar, the site access rules and realistic productivity figures.</p>
+    </div>
+    <p class="sc-basis">为什么：宗教准入会缩小用工范围、压缩有效工时。这类约束要在报价里，不在开工后。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">3</span><span class="sc-title">送错了礼物</span><span class="sc-dim">习俗</span></div>
+    <p class="sc-sit">你送了对方一瓶酒，对方收下但表情不对。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>你怎么办？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>I am sorry, that was my mistake. Let me replace it with something suitable.</p>
+    </div>
+    <p class="sc-basis">为什么：直接认错并换掉，不解释自己的本意。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">4</span><span class="sc-title">对方不握手</span><span class="sc-dim">习俗</span></div>
+    <p class="sc-sit">你伸手，对方没有握手的意思。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>你怎么做？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>Of course. It is good to meet you.</p>
+    </div>
+    <p class="sc-basis">为什么：收回手，正常继续。不要追问原因，也不要提这件事。</p>
+  </div>
+</section>
+
+<section id="ch13" class="chapter">
+  <div class="nav-strip">
+    <a class="home" href="#toc">↑ 目录</a>
+    <a href="#ch1">方法</a>
+    <a href="#ch2">坐标</a>
+    <a href="#ch3">协作</a>
+    <a href="#ch4">会议</a>
+    <a href="#ch5">反馈</a>
+    <a href="#ch6">书面</a>
+    <a href="#ch7">谈判</a>
+    <a href="#ch8">客户</a>
+    <a href="#ch9">人事</a>
+    <a href="#ch10">接待</a>
+    <a href="#ch11">营销</a>
+    <a href="#ch12">禁忌</a>
+    <a class="active" href="#ch13">远程</a>
+    <a href="#ch14">术语</a>
+  </div>
+
+  <div class="chap-header">
+    <h2>远程与跨时区协作</h2>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">1</span><span class="sc-title">会议时间总对一方不利</span><span class="sc-dim">时间</span></div>
+    <p class="sc-sit">例会固定在一个时间，另一方永远是深夜。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>你怎么提议？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>Let us rotate the time. This month we meet at your morning, next month at mine.</p>
+    </div>
+    <p class="sc-basis">为什么：轮流承担比固定让一方牺牲更容易被接受。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">2</span><span class="sc-title">远程会议有人不发言</span><span class="sc-dim">语境</span></div>
+    <p class="sc-sit">线上会议里有人从头到尾没说话。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>你怎么做？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>Anna, I have not heard from you. What is your view on the timeline?</p>
+    </div>
+    <p class="sc-basis">为什么：点名加具体问题，比问“大家还有什么意见”有效。</p>
+  </div>
+
+  <div class="scenario">
+    <div class="sc-head"><span class="sc-no">3</span><span class="sc-title">消息已读不回</span><span class="sc-dim">书面</span></div>
+    <p class="sc-sit">你上周发了消息，对方看了没回。</p>
+    <div class="qa">
+      <p class="qa-q"><span class="qa-tag q">问</span>你再怎么发？</p>
+      <p class="qa-a"><span class="qa-tag a">答</span>I am following up on my message of the 3rd. Could you confirm by Friday whether this is still on your list?</p>
+    </div>
+    <p class="sc-basis">为什么：带上原消息日期，给一个明确的回复期限，不要问“看到了吗”。</p>
+  </div>
+</section>
+
+<section id="ch14" class="chapter">
+  <div class="nav-strip">
+    <a class="home" href="#toc">↑ 目录</a>
+    <a href="#ch1">方法</a>
+    <a href="#ch2">坐标</a>
+    <a href="#ch3">协作</a>
+    <a href="#ch4">会议</a>
+    <a href="#ch5">反馈</a>
+    <a href="#ch6">书面</a>
+    <a href="#ch7">谈判</a>
+    <a href="#ch8">客户</a>
+    <a href="#ch9">人事</a>
+    <a href="#ch10">接待</a>
+    <a href="#ch11">营销</a>
+    <a href="#ch12">禁忌</a>
+    <a href="#ch13">远程</a>
+    <a class="active" href="#ch14">术语</a>
+  </div>
+
+  <div class="chap-header">
+    <h2>术语速查</h2>
+  </div>
+  <p class="sec-note">写答案时用得上的表达。</p>
+
+  <p class="scroll-hint">← 左右滑动查看整张表 →</p>
+  <div tabindex="0" role="region" aria-label="中英术语速查表" class="table-wrapper">
+  <table class="data-table term-table">
+    <thead><tr><th>中文</th><th>英文</th></tr></thead>
+    <tbody>
+      <tr><td>私下谈</td><td class="t-en">talk to him privately</td></tr>
+      <tr><td>书面确认</td><td class="t-en">confirm in writing</td></tr>
+      <tr><td>明确日期</td><td class="t-en">agree on a date</td></tr>
+      <tr><td>责任在个人</td><td class="t-en">it is your own responsibility</td></tr>
+      <tr><td>按流程走</td><td class="t-en">follow the procedure</td></tr>
+      <tr><td>关键路径上的那一步</td><td class="t-en">the step on the critical path</td></tr>
+      <tr><td>内部讨论</td><td class="t-en">internal discussion</td></tr>
+      <tr><td>达成一致</td><td class="t-en">be aligned</td></tr>
+      <tr><td>变更单</td><td class="t-en">variation order</td></tr>
+      <tr><td>成本与工期影响</td><td class="t-en">cost and time impact</td></tr>
+      <tr><td>留证据</td><td class="t-en">keep the evidence</td></tr>
+      <tr><td>索赔</td><td class="t-en">claim</td></tr>
+      <tr><td>保全面子</td><td class="t-en">save face</td></tr>
+      <tr><td>先解决问题</td><td class="t-en">fix the problem first</td></tr>
+      <tr><td>范围</td><td class="t-en">scope</td></tr>
+      <tr><td>批量折扣</td><td class="t-en">volume discount</td></tr>
+      <tr><td>高敏感品类</td><td class="t-en">high-sensitivity category</td></tr>
+      <tr><td>文化与宗教顾问</td><td class="t-en">cultural and religious advisor</td></tr>
+      <tr><td>发布前的审核</td><td class="t-en">review before release</td></tr>
+      <tr><td>审核是硬门槛</td><td class="t-en">the review is a release gate</td></tr>
+      <tr><td>有效工时</td><td class="t-en">effective working hours</td></tr>
+      <tr><td>场地准入规则</td><td class="t-en">site access rules</td></tr>
+      <tr><td>重新估算</td><td class="t-en">re-estimate</td></tr>
+      <tr><td>节假日日历</td><td class="t-en">holiday calendar</td></tr>
+      <tr><td>轮换时间</td><td class="t-en">rotate the time</td></tr>
+      <tr><td>跟进</td><td class="t-en">follow up on</td></tr>
+      <tr><td>给出替代方案</td><td class="t-en">offer an alternative</td></tr>
+      <tr><td>明确时点</td><td class="t-en">set a deadline</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+  const header = document.getElementById('site-header');
+  if (!header) return;
+
+  // Stuck-state fallback for browsers without CSS scroll-state queries
+  const sentinel = document.querySelector('.nav-sentinel');
+  if (sentinel) {
+    const navObserver = new IntersectionObserver(
+      ([entry]) => {
+        header.classList.toggle('is-stuck', !entry.isIntersecting);
+      },
+      { threshold: 0 }
+    );
+    navObserver.observe(sentinel);
+  }
+
+  const nav = header.querySelector('.header-nav');
+  if (!nav) return;
+  const links = [...nav.querySelectorAll('a[data-target]')];
+  const sections = links.map(a => document.getElementById(a.dataset.target)).filter(Boolean);
+
+  let activeId = null;
+  function setActive(id) {
+    if (id === activeId) return;
+    activeId = id;
+    links.forEach(a => {
+      const isCur = a.dataset.target === id;
+      a.classList.toggle('active', isCur);
+      if (isCur) {
+        a.setAttribute('aria-current', 'location');
+        if (nav.scrollWidth > nav.clientWidth) {
+          const navRect = nav.getBoundingClientRect();
+          const linkRect = a.getBoundingClientRect();
+          const delta = (linkRect.left - navRect.left) - (navRect.width - linkRect.width) / 2;
+          nav.scrollLeft += delta;
+        }
+      } else {
+        a.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  let ticking = false;
+  function updateOnScroll() {
+    ticking = false;
+    const offset = header.offsetHeight + 28;
+    let current = 'toc';
+    for (const sec of sections) {
+      if (sec.getBoundingClientRect().top <= offset) current = sec.id;
+    }
+    setActive(current);
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateOnScroll);
+    }
+  }, { passive: true });
+  updateOnScroll();
+})();
+</script>
+</body>
+</html>
