@@ -1781,8 +1781,8 @@ body.fc-open #flashcard-modal {
     <button id="term-search-btn" class="bar-btn" title="术语速查：分组索引 + 搜索定位 (Ctrl+K)" aria-label="打开术语速查面板">速查</button>
     <button id="formula-sheet-btn" class="bar-btn" title="公式速查表：全部公式按考点分组，可打印" aria-label="打开公式速查表">公式表</button>
     <button id="flashcard-btn" class="bar-btn" title="考点抽认卡：主动回忆自测模式 (支持键盘翻转/掌握度打分/错题筛选)" aria-label="打开考点抽认卡">抽认卡</button>
-    <button id="term-toggle-btn" class="term-toggle-btn mode-first" title="点击切换术语提示模式：每节首次 / 始终显示 / 不显示">
-      💡 术语 <span class="status">每节首次</span>
+    <button id="term-toggle-btn" class="term-toggle-btn mode-all" title="点击切换术语提示模式：每节首次 / 始终显示 / 不显示">
+      💡 术语 <span class="status">始终显示</span>
     </button>
   </div>
   <button id="reader-bar-toggle" class="rc-toggle-btn" title="收起控制栏" aria-label="收起控制栏" aria-expanded="true">
@@ -8371,8 +8371,8 @@ flowchart TB
       tooltip.style.top = top + 'px';
     }
 
-    // 术语提示模式：'first'（每节首次）| 'all'（始终显示）| 'off'（不显示）
-    let termMode = 'first';
+    // 术语提示模式：'all'（始终显示，默认）| 'first'（每节首次）| 'off'（不显示）
+    let termMode = 'all';
 
     function isTermTriggerActive(el) {
       if (!el || !el.hasAttribute('data-term-key')) return false;
@@ -8553,8 +8553,16 @@ flowchart TB
         const legacy = localStorage.getItem('termTipsEnabled');
         if (legacy === 'false') savedMode = 'off';
       }
+      // 旧版默认「每节首次」：一次性迁移为「始终显示」，此后尊重用户的新选择
+      if (!localStorage.getItem('termTipsModeAllDefault')) {
+        if (!savedMode || savedMode === 'first') {
+          savedMode = 'all';
+          localStorage.setItem('termTipsMode', 'all');
+        }
+        localStorage.setItem('termTipsModeAllDefault', '1');
+      }
     } catch (e) {}
-    if (!TERM_MODES.some(m => m.id === savedMode)) savedMode = 'first';
+    if (!TERM_MODES.some(m => m.id === savedMode)) savedMode = 'all';
 
     function applyMode(mode, persist) {
       termMode = mode;

@@ -137,6 +137,12 @@
     },
     {
       "course": "工程经济学",
+      "title": "2026 作业题 · 全解与深讲",
+      "source": "工程经济学/工程经济学讲义/工程经济学作业题2026_全解.html",
+      "target": "courses/engineering-economics/homework-2026-solutions.html"
+    },
+    {
+      "course": "工程经济学",
       "title": "Kramer 样式资产",
       "source": "工程经济学/工程经济学讲义/assets/kramer.css",
       "target": "courses/engineering-economics/assets/kramer.css"
@@ -150,13 +156,13 @@
     {
       "course": "英语",
       "title": "期末英语阅读六篇核心观点整理",
-      "source": "English/阅读材料/MEM_Exam_Summary_6in1.html",
+      "source": "English/考试/MEM_Exam_Summary_6in1.html",
       "target": "courses/english/exam-summary-6in1.html"
     },
     {
       "course": "英语",
       "title": "MEM 期末英语词汇",
-      "source": "English/阅读材料/MEM_Exam_Vocab.html",
+      "source": "English/考试/MEM_Exam_Vocab.html",
       "target": "courses/english/exam-vocab.html"
     },
     {
