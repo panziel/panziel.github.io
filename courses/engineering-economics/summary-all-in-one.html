@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>《工程经济学》核心速览 All-in-One</title>
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%23B45309'/%3E%3Crect%20x='7'%20y='19'%20width='4.2'%20height='6'%20rx='1'%20fill='%23FFFFFF'%20fill-opacity='0.85'/%3E%3Crect%20x='13.9'%20y='15.5'%20width='4.2'%20height='9.5'%20rx='1'%20fill='%23FFFFFF'%20fill-opacity='0.92'/%3E%3Crect%20x='20.8'%20y='12'%20width='4.2'%20height='13'%20rx='1'%20fill='%23FFFFFF'/%3E%3Cpath%20d='M7.5%2013.5L15.5%2010L23.5%206.8'%20fill='none'%20stroke='%23FDE047'%20stroke-width='2.3'%20stroke-linecap='round'/%3E%3Cpath%20d='M19.8%206.4H24V10.6'%20fill='none'%20stroke='%23FDE047'%20stroke-width='2.3'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 /* ============================================================================
  * kramer.css —— Read 讲义统一样式（母版）
@@ -2210,6 +2210,7 @@ $$r_i=r_f+\beta_i(r_m-r_f)$$
 <p><span class="term">现值</span>与<span class="term">终值</span>互逆：把终值公式反过来解出 $PV$，就是<span class="term">折现</span>。</p>
 
 <h3>底层推导：高中等比数列如何推出一切规则现金流</h3>
+<details class="quiz"><summary>公式推导：等比数列求和 → 年金现值 / 终值、永续年金、增长年金</summary>
 <p>大学工程经济学所有的规则现金流折现公式，<strong>底层全部来自高中的等比数列求和公式</strong>，无需死记硬背复杂步骤：</p>
 <div class="box">
   <div class="b-h">高中基石：等比数列求和公式</div>
@@ -2242,6 +2243,7 @@ $$r_i=r_f+\beta_i(r_m-r_f)$$
     $$PV = \frac{C_1}{r - g}$$</li>
   </ul></li>
 </ol>
+</details>
 
 <h3>其他形式年金：即付年金与递延年金</h3>
 <p>除普通年金（期末等额付款）外，试卷中常考另外两类重要变体：</p>
@@ -2691,17 +2693,20 @@ $$V_L=V_U=\frac{OCF}{r_U}$$
   <dt>$OCF$</dt><dd>也叫<span class="term">无杠杆现金流</span>，与后文的杠杆现金流相对。</dd>
   <dt>$r_U$</dt><dd><span class="term">无杠杆股权成本</span>：全股权出资时股东要求的回报，只反映经营风险。</dd>
 </dl>
-<div class="box"><div class="b-h">前置假设与自制杠杆证明机制</div>
+<details class="quiz"><summary>公式推导：无税 MM 第一定理的前置假设与自制杠杆套利证明</summary>
 <p><strong>前置假设</strong>：无税收、无套利、无交易成本、无代理成本、无破产成本、个人与企业借贷利率相同、投资者具有同质预期。</p>
-<p><strong>自制杠杆（Homemade Leverage）与套利证明</strong>：为什么无税时借债不能提高公司价值？MM 证明了投资者可以自制杠杆：若有负债公司（L）的市值由于加杠杆而高于无负债公司（U）（$V_L > V_U$），理性投资者完全可以卖掉手中的 L 公司股票，转而在个人账户按相同利率借款（个人自制杠杆），并买入 U 公司股票。通过个人借债复制完全相同的未来现金流与风险敞口，投资者不仅能拿到等额净现金，还能套取两家公司的股价差额。套利行为会促使 L 公司股票被抛售、U 公司股票被买进，直至两家公司总价值完全相等：$V_L = V_U$。</p></div>
+<p><strong>自制杠杆（Homemade Leverage）与套利证明</strong>：为什么无税时借债不能提高公司价值？MM 证明了投资者可以自制杠杆：若有负债公司（L）的市值由于加杠杆而高于无负债公司（U）（$V_L > V_U$），理性投资者完全可以卖掉手中的 L 公司股票，转而在个人账户按相同利率借款（个人自制杠杆），并买入 U 公司股票。通过个人借债复制完全相同的未来现金流与风险敞口，投资者不仅能拿到等额净现金，还能套取两家公司的股价差额。套利行为会促使 L 公司股票被抛售、U 公司股票被买进，直至两家公司总价值完全相等：$V_L = V_U$。</p>
+</details>
 <p>MM 第一定理的核心启示：①前提假设很强；②项目价值只由未来现金流决定，<mark>估值更重要的是预测现金流，而不是设计资本结构</mark>；③不能靠借债增加价值；④决定价值的两个基本因素是 $OCF$ 和 $r_U$。米勒经典比喻：项目价值是一块馅饼，资本结构是切法，馅饼大小与切法无关。</p>
 <p>直接推论：$WACC$ 也与资本结构无关。成本率可以看成"现金所得 ÷ 期初投入"，所以 $WACC=\dfrac{OCF}{V_L}$，它只与 $B+S$ 有关，等于 $r_U$。<mark>$V_L$ 与 $WACC$ 是一枚硬币的两面，二者乘积就是 $OCF$</mark>，知道一个就能算出另一个。MM 还指出第三条无关性：投资决策与融资决策无关，投资的前提是回报率不低于 $r_U$。</p>
 
 <h3>有税：利息税盾让负债增值</h3>
 <p>利息在税前支付，股利在税后支付。于是有<strong>有税的 MM 第一定理</strong>：</p>
 $$V_L=B+S=V_U+tB=\frac{EBIT(1-t)}{r_U}+tB$$
+<details class="quiz"><summary>公式推导：税盾现值为什么等于 tB</summary>
 <p>$tB$ 怎么来的：每期利息 $r_B B$，因为在税前扣除，每期少交税 $t\,r_B B$。假设项目永续经营、负债 $B$ 不变，这笔税盾和债务风险相同，按 $r_B$ 折现：</p>
 $$PV(\text{税盾})=\frac{t\,r_B B}{r_B}=tB$$
+</details>
 <p>同理，$WACC$ 要改为用税后债务成本 $r_B(1-t)$ 加权，于是 $WACC$ 下降、价值上升，与 $V_L=V_U+tB$ 一致。此后全书默认考虑税收。</p>
 
 <h3>破产成本、代理成本：负债不能无限加</h3>
@@ -2747,7 +2752,9 @@ $$\text{内部留存收益} \;\longrightarrow\; \text{债权融资（低风险�
   </tbody>
 </table>
 
+<details class="quiz"><summary>公式推导：MM 第二定理（无税与有税）</summary>
 <p>MM 第二定理的推导：无税时 $r_U=WACC$，与 $WACC$ 定义联立即得。有税时由 $V_L=V_U+tB$ 得 $V_U=S+(1-t)B$；两边每期现金流相等，$S\,r_S+B\,r_B=V_U\,r_U+tB\,r_B$，代入整理得有税版本。</p>
+</details>
 <dl class="symbols">
   <dt>$r_U$</dt><dd>没有负债时股东要求的回报，犹如一把基准"标尺"，其他资本结构下的 $r_S$ 均以它为基底推算。</dd>
   <dt>$\dfrac{B}{S}$</dt><dd>负债与股权的市场价值之比。负债越多，同样的经营风险由更少的股权承担。</dd>
@@ -2758,7 +2765,7 @@ $$\text{内部留存收益} \;\longrightarrow\; \text{债权融资（低风险�
 <h3 id="c8-portfolio-beta">资产组合贝塔与样本时间序列测算法</h3>
 <p>在资本资产定价理论中，不仅单项资产遵循风险与收益的对称性，多资产构成的投资组合同样具有高度严谨的线性风险加权结构：</p>
 
-<div class="box"><div class="b-h">组合贝塔与必要收益率的线性加权定理</div>
+<details class="quiz"><summary>公式推导：组合贝塔与必要收益率的线性加权定理</summary>
 <ol>
   <li><strong>单项资产贝塔与相关系数</strong>：单项资产的系统性风险不仅取决于其自身的收益率波动率 $\sigma_i$ 与市场波动率 $\sigma_m$，更取决于其与市场组合的相关系数 $\rho_{im}$：
   $$\beta_i = \frac{Cov(r_i, r_m)}{\sigma_m^2} = \rho_{im} \cdot \frac{\sigma_i}{\sigma_m}$$
@@ -2768,15 +2775,19 @@ $$\text{内部留存收益} \;\longrightarrow\; \text{债权融资（低风险�
   系统性风险不产生非线性对冲，在组合层面完全保持线性。</li>
   <li><strong>组合期望收益率（组合 CAPM）</strong>：将组合贝塔代入 CAPM，直接测算该资产组合的期望收益率：
   $$E(r_p) = r_f + \beta_p [E(r_m) - r_f] = \sum_{i=1}^n w_i E(r_i)$$</li>
-</ol></div>
+</ol></details>
 
+<details class="quiz"><summary>公式推导：样本贝塔的离差手算法与四步流程</summary>
 <p><strong>样本时间序列离差手算法</strong>：当持有某标的股票与市场组合连续 $T$ 期的历史收益率样本数据时，按两列离差相乘法手算样本贝塔：</p>
 $$\beta = \frac{Cov(r_i, r_m)}{Var(r_m)} = \frac{\sum_{t=1}^T (r_{i,t} - \bar{r}_i)(r_{m,t} - \bar{r}_m)}{\sum_{t=1}^T (r_{m,t} - \bar{r}_m)^2}$$
 <p>规范解法分为四步：① 分别计算标的收益率样本均值 $\bar{r}_i$ 与市场收益率样本均值 $\bar{r}_m$；② 逐期计算两列离差；③ 计算离差乘积之和（协方差分子）与市场离差平方之和（市场方差分母）；④ 两项相除即得该股票对市场的回归斜率 $\beta$。</p>
+</details>
 
 <h3>可比公司法测 β：哈马达方程（Hamada）四步全链路</h3>
+<details class="quiz"><summary>公式推导：含债务系统性风险的资产贝塔一般式</summary>
 <p>若债务资本也承担系统性风险（$\beta_B > 0$），资产贝塔的一般加权关系由有税 MM 第二定理推导出：</p>
 $$\beta_U = \frac{\beta_S S + \beta_B(1-t)B}{S + (1-t)B}$$
+</details>
 <p>若假定债务无违约风险（$\beta_B = 0$），代入上式即严格退化为经典的<strong>哈马达方程（Hamada Equation）</strong>：$\beta_L = \beta_U \left[1 + (1-t)\dfrac{B}{S}\right]$。它把 $\beta$ 拆为纯业务经营风险（$\beta_U$）与财务杠杆风险：先去杠杆剔除可比公司的负债结构，再加上目标项目自身的资本结构：</p>
 
 <div class="box"><div class="b-h">可比公司法求 WACC 的大题标准四步链</div>
@@ -2869,16 +2880,20 @@ $$\beta_U=\frac{1.2}{1+0.75\times\frac{5}{6}}\approx0.7385,\qquad \beta_A=0.7385
 <p class="pitfall">股东投入 $S_0=3000$ 万，但股权的市场价值 $S=3200$ 万。二者之差 200 万正是项目的 $NPV$：股东用 3000 万买到了值 3200 万的股权。另外注意第 5 步的 $WACC$ 要用第 3 步才得到的 $S$，这正是下文"循环逻辑"的具体表现。</p>
 
 <h3>两法为什么必然等价（10.4）</h3>
+<details class="quiz"><summary>公式推导：代入 MM 第二定理，证明 WACC 法与 MM 第一定理法等价</summary>
 <p>把有税 MM 第二定理代入 $WACC$ 定义：</p>
 $$WACC=\left[r_U+\frac{B}{S}(1-t)(r_U-r_B)\right]\frac{S}{V_L}+r_B(1-t)\frac{B}{V_L}=r_U\,\frac{S+B-tB}{V_L}=r_U\,\frac{V_L-tB}{V_L}$$
 <p>含 $r_B$ 的两项正好抵消。再用有税 MM 第一定理 $V_L-tB=V_U$，得到</p>
 $$WACC\times V_L=r_U\times V_U=OCF$$
 <p>所以 $V_L=\dfrac{OCF}{WACC}$ 与 $V_L=\dfrac{OCF}{r_U}+tB$ 是同一个数。两法等价的核心逻辑：两法出发点不同，WACC 法把负债的影响放进折现率，MM 第一定理法把税盾单独算；MM 第一定理法体现了无套利思想，整体等于部分之和；只要 $OCF$ 恒定，$WACC$ 与 $V_L$ 知其一可得其二；<mark>两法等价说明项目价值是唯一的</mark>。</p>
+</details>
 
 <h3>WACC 法的循环逻辑（10.4）</h3>
 <p>WACC 法分三步：预测 $OCF$，测 $WACC$，折现。第二步要用资本结构 $B/S$。债权价值 $B$ 一般容易测，但知道了 $B/S$ 和 $B$ 就能直接得到 $S$，$B+S$ 已经是项目价值，不必再折现。换言之，<mark>要算 WACC 得先知道 $V_L$，而算 WACC 正是为了求 $V_L$</mark>。$V_L=\dfrac{OCF}{WACC}$ 是估值结果与 WACC 应满足的关系，不是估值的依据。例 10-4 的顺序（先用 MM 第一定理法求 $V_L$，再反推 WACC）就避开了这个问题。</p>
 
+<details class="quiz"><summary>公式推导：tB 的成立前提与税盾折现率假设</summary>
 <p class="pitfall"><strong>tB 的成立前提</strong>：经典有税 MM 第一定理推导 $PV(\text{税盾}) = \dfrac{t r_B B}{r_B} = tB$ 时，严格假设了<strong>负债绝对额 $B$ 恒定不变，且利息税盾按债务资本成本 $r_B$ 折现</strong>。若负债额随企业总价值按固定比率动态调整，税盾风险将等同于经营资产风险，税盾现值不再是 $tB$。这正是两种估值方法适用场景不同的理论根源。</p>
+</details>
 
 <h3>WACC 法、APV 法与 FTE 法的选择与做题准则</h3>
 <table>
