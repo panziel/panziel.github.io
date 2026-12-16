@@ -548,7 +548,7 @@ article h4[id] {
 /* =======================================================
  * 富文本提示卡片
  * ======================================================= */
-#term-tooltip {
+.term-card {
   position: absolute;
   z-index: 10000;
   max-width: 420px;
@@ -570,7 +570,7 @@ article h4[id] {
   transform: translateY(6px);
   transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
 }
-#term-tooltip::before {
+.term-card::before {
   content: "";
   position: absolute;
   top: 0;
@@ -580,18 +580,18 @@ article h4[id] {
   border-radius: 0 0 3px 3px;
   background: linear-gradient(90deg, var(--cc-amber), var(--cc-amber-bright));
 }
-#term-tooltip.show {
+.term-card.show {
   visibility: visible;
   opacity: 1;
   transform: translateY(0);
 }
-#term-tooltip .tt-header {
+.term-card .tt-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 4px;
 }
-#term-tooltip .tt-badge {
+.term-card .tt-badge {
   display: inline-block;
   font-size: 10.5px;
   font-weight: 700;
@@ -604,7 +604,7 @@ article h4[id] {
   margin-right: 8px;
   white-space: nowrap;
 }
-#term-tooltip .tt-supp {
+.term-card .tt-supp {
   display: inline-block;
   font-size: 10px;
   font-weight: 700;
@@ -618,10 +618,10 @@ article h4[id] {
   white-space: nowrap;
 }
 /* 作者样式 display:inline-block 会压过 UA 的 [hidden]{display:none}，须显式补回 */
-#term-tooltip .tt-supp[hidden] {
+.term-card .tt-supp[hidden] {
   display: none;
 }
-#term-tooltip .tt-title {
+.term-card .tt-title {
   font-family: var(--cc-serif);
   font-weight: 700;
   color: var(--cc-ink);
@@ -629,7 +629,7 @@ article h4[id] {
   flex: 1;
   line-height: 1.35;
 }
-#term-tooltip .tt-close {
+.term-card .tt-close {
   display: none;
   background: none;
   border: none;
@@ -639,20 +639,20 @@ article h4[id] {
   padding: 0 4px;
   line-height: 1;
 }
-#term-tooltip .tt-en {
+.term-card .tt-en {
   font-size: 11.5px;
   color: var(--cc-ink-faint);
   margin-top: -2px;
   margin-bottom: 8px;
   font-style: italic;
 }
-#term-tooltip .tt-def {
+.term-card .tt-def {
   color: var(--cc-ink-soft);
   line-height: 1.6;
   margin-bottom: 8px;
   font-size: 13px;
 }
-#term-tooltip .tt-block {
+.term-card .tt-block {
   margin-top: 7px;
   padding: 7px 10px;
   border-radius: 7px;
@@ -661,7 +661,7 @@ article h4[id] {
   display: flex;
   gap: 8px;
 }
-#term-tooltip .tt-lbl {
+.term-card .tt-lbl {
   font-weight: 700;
   font-size: 11px;
   padding: 1px 6px;
@@ -671,17 +671,17 @@ article h4[id] {
   margin-top: 1px;
   letter-spacing: 0.06em;
 }
-#term-tooltip .tt-symbols {
+.term-card .tt-symbols {
   background: rgba(70, 88, 108, 0.05);
   border-left: 3px solid var(--cc-ink-soft);
   color: var(--cc-ink);
   padding: 6px 10px;
 }
-#term-tooltip .tt-symbols .tt-lbl {
+.term-card .tt-symbols .tt-lbl {
   background: rgba(70, 88, 108, 0.15);
   color: var(--cc-ink-soft);
 }
-#term-tooltip .tt-symbols-body {
+.term-card .tt-symbols-body {
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -689,12 +689,12 @@ article h4[id] {
   font-size: 11.5px;
   line-height: 1.45;
 }
-#term-tooltip .tt-sym-item {
+.term-card .tt-sym-item {
   display: inline-flex;
   align-items: baseline;
   gap: 5px;
 }
-#term-tooltip .tt-sym-tag {
+.term-card .tt-sym-tag {
   font-family: Consolas, Monaco, "Courier New", monospace;
   font-weight: 700;
   color: var(--cc-amber);
@@ -704,57 +704,57 @@ article h4[id] {
   border: 1px solid rgba(183, 121, 31, 0.25);
   font-size: 11px;
 }
-#term-tooltip .tt-sym-tag.is-link {
+.term-card .tt-sym-tag.is-link {
   cursor: pointer;
   text-decoration: underline;
   text-decoration-color: rgba(183, 121, 31, 0.5);
   transition: background 0.12s, color 0.12s;
 }
-#term-tooltip .tt-sym-tag.is-link:hover {
+.term-card .tt-sym-tag.is-link:hover {
   background: var(--cc-amber);
   color: #fff;
 }
-#term-tooltip .tt-sym-desc {
+.term-card .tt-sym-desc {
   color: var(--cc-ink-soft);
 }
-#term-tooltip .tt-formula {
+.term-card .tt-formula {
   background: var(--cc-amber-wash);
   border-left: 3px solid var(--cc-amber);
   color: var(--cc-ink);
 }
-#term-tooltip .tt-formula .tt-lbl {
+.term-card .tt-formula .tt-lbl {
   background: rgba(183, 121, 31, 0.16);
   color: var(--cc-amber);
 }
-#term-tooltip .tt-tex {
+.term-card .tt-tex {
   flex: 1;
   min-width: 0;
 }
-#term-tooltip .tt-tex-line {
+.term-card .tt-tex-line {
   margin: 2px 0;
   overflow-x: auto;
   overflow-y: hidden;
 }
-#term-tooltip .tt-tex-line .katex {
+.term-card .tt-tex-line .katex {
   font-size: 1.02em;
 }
-#term-tooltip .tt-tex-fallback {
+.term-card .tt-tex-fallback {
   font-family: Consolas, Monaco, "Courier New", monospace;
   color: var(--cc-amber);
   font-size: 12px;
   word-break: break-all;
 }
-#term-tooltip .tt-rule {
+.term-card .tt-rule {
   background: rgba(28, 43, 58, 0.045);
   border-left: 3px solid var(--cc-ink);
   color: var(--cc-ink-soft);
 }
-#term-tooltip .tt-rule .tt-lbl {
+.term-card .tt-rule .tt-lbl {
   background: rgba(28, 43, 58, 0.1);
   color: var(--cc-ink);
 }
-#term-tooltip .tt-rule b.ok,
-#term-tooltip .tt-example b.ok {
+.term-card .tt-rule b.ok,
+.term-card .tt-example b.ok {
   font-weight: 700;
   color: var(--cc-ok);
   background: var(--cc-ok-wash);
@@ -762,7 +762,7 @@ article h4[id] {
   border-radius: 4px;
   border: 1px solid rgba(47, 133, 90, 0.25);
 }
-#term-tooltip .tt-rule b.no {
+.term-card .tt-rule b.no {
   font-weight: 700;
   color: var(--cc-no);
   background: var(--cc-no-wash);
@@ -770,42 +770,42 @@ article h4[id] {
   border-radius: 4px;
   border: 1px solid rgba(192, 57, 43, 0.25);
 }
-#term-tooltip .tt-example {
+.term-card .tt-example {
   background: var(--cc-ok-wash);
   border-left: 3px solid var(--cc-ok);
   color: #2c4a3b;
 }
-#term-tooltip .tt-example .tt-lbl {
+.term-card .tt-example .tt-lbl {
   background: rgba(47, 133, 90, 0.16);
   color: var(--cc-ok);
 }
-#term-tooltip .tt-example-body {
+.term-card .tt-example-body {
   flex: 1;
   min-width: 0;
 }
-#term-tooltip .tt-exam {
+.term-card .tt-exam {
   background: #fdf6ec;
   border-left: 3px solid var(--cc-amber-bright);
   color: #6b4a17;
 }
-#term-tooltip .tt-exam .tt-lbl {
+.term-card .tt-exam .tt-lbl {
   background: rgba(217, 154, 43, 0.2);
   color: #8a5a12;
 }
-#term-tooltip .tt-disambig {
+.term-card .tt-disambig {
   background: rgba(28, 43, 58, 0.045);
   border-left: 3px solid var(--cc-ink-soft);
   color: var(--cc-ink-soft);
 }
-#term-tooltip .tt-disambig .tt-lbl {
+.term-card .tt-disambig .tt-lbl {
   background: rgba(28, 43, 58, 0.12);
   color: var(--cc-ink);
 }
-#term-tooltip .tt-disambig-body {
+.term-card .tt-disambig-body {
   flex: 1;
   min-width: 0;
 }
-#term-tooltip .tt-ctx-now {
+.term-card .tt-ctx-now {
   display: block;
   margin-bottom: 3px;
   color: var(--cc-ink);
@@ -892,7 +892,7 @@ article h4[id] {
   background: var(--cc-amber);
   color: #fff;
 }
-#term-tooltip .tt-related {
+.term-card .tt-related {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -901,13 +901,13 @@ article h4[id] {
   padding-top: 9px;
   border-top: 1px dashed var(--cc-line);
 }
-#term-tooltip .tt-related-lbl {
+.term-card .tt-related-lbl {
   font-size: 10.5px;
   font-weight: 700;
   color: var(--cc-ink-faint);
   letter-spacing: 0.08em;
 }
-#term-tooltip .tt-chip {
+.term-card .tt-chip {
   border: 1px solid rgba(183, 121, 31, 0.4);
   background: transparent;
   color: var(--cc-amber);
@@ -919,14 +919,85 @@ article h4[id] {
   transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
   font-family: var(--cc-sans);
 }
-#term-tooltip .tt-chip:hover {
+.term-card .tt-chip:hover {
   background: var(--cc-amber-wash);
   transform: translateY(-1px);
   box-shadow: 0 2px 6px rgba(183, 121, 31, 0.2);
 }
-#term-tooltip .tt-chip:focus-visible {
+.term-card .tt-chip:focus-visible {
   outline: 2px solid var(--cc-amber-bright);
   outline-offset: 1px;
+}
+
+/* 钉住浮窗：可多张并存、拖动、常驻不自动消失 */
+#pinned-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  pointer-events: none;
+}
+#pinned-layer .tt-pinned {
+  pointer-events: auto;
+  box-shadow: 0 2px 4px rgba(28, 43, 58, 0.1), 0 18px 44px rgba(28, 43, 58, 0.24);
+  animation: tt-pin-in 0.18s ease;
+}
+#pinned-layer .tt-pinned.is-dragging {
+  box-shadow: 0 3px 6px rgba(28, 43, 58, 0.12), 0 24px 56px rgba(28, 43, 58, 0.3);
+  transition: none;
+}
+#pinned-layer .tt-pinned .tt-header {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+#pinned-layer .tt-pinned.is-dragging .tt-header {
+  cursor: grabbing;
+}
+#pinned-layer .tt-pinned .tt-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+@keyframes tt-pin-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.term-card .tt-pin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  border-radius: 4px;
+  color: var(--cc-ink-faint);
+  cursor: pointer;
+  line-height: 1;
+  padding: 3px 4px;
+  margin-left: 2px;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.term-card .tt-pin:hover {
+  color: var(--cc-amber);
+  background: var(--cc-amber-wash);
+}
+.term-card .tt-pin:focus-visible {
+  outline: 2px solid var(--cc-amber-bright);
+  outline-offset: 1px;
+}
+.term-card .tt-pin svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+.term-card .tt-pin.is-pinned {
+  color: var(--cc-amber);
+  background: var(--cc-amber-wash);
+}
+body.tt-card-dragging {
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 /* =======================================================
@@ -1676,6 +1747,7 @@ body.fc-open #flashcard-modal {
 @media print {
   .reader-control-bar,
   #term-tooltip,
+  #pinned-layer,
   #term-search,
   #flashcard-modal,
   .formula-sym-btn,
@@ -1759,6 +1831,10 @@ body.fc-open #flashcard-modal {
   #term-tooltip .tt-close {
     display: block;
   }
+  #pinned-layer .tt-pinned {
+    max-width: 90vw;
+    min-width: 0;
+  }
   #term-search .ts-panel {
     width: 100vw;
   }
@@ -1776,6 +1852,7 @@ body.fc-open #flashcard-modal {
   .rc-content,
   .rc-toggle-btn,
   #term-tooltip,
+  .tt-pinned,
   #term-search .ts-panel,
   #term-search .ts-backdrop,
   #formula-sheet,
@@ -1826,12 +1903,13 @@ body.fc-open #flashcard-modal {
     <span class="rc-toggle-text">工具</span>
   </button>
 </div>
-<div id="term-tooltip" role="tooltip" aria-hidden="true">
+<div id="term-tooltip" class="term-card" role="tooltip" aria-hidden="true">
   <div class="tt-header">
     <span class="tt-badge"></span>
     <span class="tt-supp" hidden>核心补充</span>
     <span class="tt-title"></span>
-    <button class="tt-close" aria-label="关闭提示">×</button>
+    <button class="tt-close" type="button" aria-label="关闭提示">×</button>
+    <button class="tt-pin" type="button" aria-label="钉住浮窗" title="钉住浮窗（可拖动，方便对比）"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg></button>
   </div>
   <div class="tt-en"></div>
   <div class="tt-def"></div>
@@ -1843,6 +1921,7 @@ body.fc-open #flashcard-modal {
   <div class="tt-block tt-disambig"><span class="tt-lbl">易混</span><div class="tt-disambig-body"></div></div>
   <div class="tt-related"></div>
 </div>
+<div id="pinned-layer"></div>
 
 <!-- 术语速查面板 -->
 <div id="term-search" aria-hidden="true">
@@ -1904,10 +1983,10 @@ body.fc-open #flashcard-modal {
 <p><strong>做题五步法：</strong></p>
 <ol>
 <li><strong>画时间轴</strong>：第 0 年、第 1 年末、第 2 年末，一笔一笔标清楚。时间是现金流的第一维度，时点错一年，答案就错一截。</li>
-<li><strong>统一口径</strong>：会计利润还是现金流？税前还是税后？账面价值还是市场价值？名义还是实际？</li>
+<li><strong>统一口径</strong>：<mark>会计利润还是现金流？税前还是税后？账面价值还是市场价值？名义还是实际？</mark></li>
 <li><strong>选公式</strong>：单笔折现用 PVIF；等额序列用 PVIFA；现金流时点不齐时选一个"焦距日期"做等值换算。</li>
 <li><strong>算指标</strong>：NPV、IRR、PI、PP、DPP 各管一件事，别指望一个指标包打天下。</li>
-<li><strong>对准则</strong>：独立项目看 NPV ≥ 0（或 IRR ≥ 折现率）；互斥项目看 NPV 最大或用增量 IRR；有资金约束时，枚举预算内的可行组合，取总 NPV 最大者。</li>
+<li><strong>对准则</strong>：<mark>独立项目看 NPV ≥ 0（或 IRR ≥ 折现率）</mark>；<mark>互斥项目看 NPV 最大或用增量 IRR</mark>；有资金约束时，<mark>枚举预算内的可行组合，取总 NPV 最大者</mark>。</li>
 </ol>
 
 <figure>
@@ -1978,7 +2057,7 @@ flowchart LR
 <h2>题 1 · 等额本息与等额本金</h2>
 <div class="q-stem"><span class="q-tag">题目</span>乙在银行借款 21000 元，约定 2 年内每年年末偿还，年利率 10%。（1）若按等额本息方式偿还，每年应偿付多少？（2）若按等额本金方式偿还，每年各应偿付多少？</div>
 
-<p>两种还款方式名字只差一个字，现金流形状却完全不同：<span class="term">等额本息</span>是"每期总付款相同"的普通年金；<span class="term">等额本金</span>是"每期本金相同、利息随余额递减"的递减序列。</p>
+<p>两种还款方式名字只差一个字，现金流形状却完全不同：<span class="term">等额本息</span>是<mark>"每期总付款相同"的普通年金</mark>；<span class="term">等额本金</span>是<mark>"每期本金相同、利息随余额递减"的递减序列</mark>。</p>
 <p class="key">答案：等额本息每年 12100 元；等额本金第 1 年 12600 元、第 2 年 11550 元。</p>
 
 <h3>公式与符号</h3>
@@ -2009,13 +2088,13 @@ $$\frac{21000}{2}=10500\ \text{元/年}$$
 <h3>白话讲解</h3>
 <div class="box">
 <div class="b-h">为什么等额本息每期都一样，利息却前多后少？</div>
-<p>因为每期利息都是"上一期剩余本金 × 利率"。等额本息每期总付款固定，前期本金余额大、利息就多，只能少还本金；随着本金慢慢下降，利息变少，同样的总付款里就能多还本金。等额本金则反过来：每期先把本金固定还掉 10500 元，利息随余额自然递减，所以付款额逐年下降。</p>
+<p>因为<mark>每期利息都是"上一期剩余本金 × 利率"</mark>。等额本息每期总付款固定，前期本金余额大、利息就多，只能少还本金；随着本金慢慢下降，利息变少，同样的总付款里就能多还本金。等额本金则反过来：每期先把本金固定还掉 10500 元，利息随余额自然递减，所以付款额逐年下降。</p>
 <p>两种方式的总利息差 = 3200 − 3150 = 50 元。本金越小、期限越短，差距越小；房贷几十万、几十年时，等额本金省下的利息会非常可观，但前期月供压力也更大。</p>
 </div>
 
 <div class="pitfall">12100 元是"本息合计"的每年付款额，不是每年还的本金。第 1 年还本只有 10000 元。另一个常见错误是忘记第一笔付款发生在第 1 年末（普通年金），把它当成第 0 年即付年金来算。</div>
 
-<div class="takeaway"><div class="t-h">带走这一点</div>等额本息 = 普通年金反求 PMT（用资本回收系数）；等额本金 = 每期本金固定 + 余额利息。两者都满足"还款现值 = 借款额"，只是现金流形状不同。</div>
+<div class="takeaway"><div class="t-h">带走这一点</div><mark>等额本息 = 普通年金反求 PMT（用资本回收系数）；等额本金 = 每期本金固定 + 余额利息</mark>。两者都满足"还款现值 = 借款额"，只是现金流形状不同。</div>
 </section>
 
 <section id="q2">
@@ -2028,7 +2107,7 @@ $$\frac{21000}{2}=10500\ \text{元/年}$$
 <h3>公式与符号</h3>
 <p>增长年金的一般公式：</p>
 $$PV=\frac{C_1}{r-g}\left[1-\left(\frac{1+g}{1+r}\right)^n\right]$$
-<p>当 $r=g$ 时，每一期折现后的现金流都相等，公式退化为：</p>
+<p><mark>当 $r=g$ 时，每一期折现后的现金流都相等</mark>，公式退化为：</p>
 $$PV=\frac{n \cdot C_1}{1+r}$$
 <dl class="symbols">
   <dt>$C_1$</dt><dd>第 1 期期末的现金流，本题 11000 元（注意不是第 0 期的 $C_0$）。</dd>
@@ -2049,13 +2128,13 @@ $$PV=\frac{2\times11000}{1.1}=20000\ \text{元}$$
 <h3>白话讲解</h3>
 <div class="box">
 <div class="b-h">为什么 $r=g$ 时反而简单？</div>
-<p>增长年金的每一期现金流是 $C_1(1+g)^{t-1}$，折现因子是 $(1+r)^t$。当 $g=r$ 时，分子和分母的增长率完全抵消，每一项都变成 $C_1/(1+r)$，与期数无关。所以现值就是"期数 × 每期折现值"，根本不需要处理分母为零。</p>
+<p>增长年金的每一期现金流是 $C_1(1+g)^{t-1}$，折现因子是 $(1+r)^t$。<mark>当 $g=r$ 时，分子和分母的增长率完全抵消，每一项都变成 $C_1/(1+r)$，与期数无关</mark>。所以现值就是"期数 × 每期折现值"，根本不需要处理分母为零。</p>
 <p>从直觉上看：工资每年涨 10%，但折现率也是 10%，意味着"涨工资"刚好只够抵消"晚拿钱"的时间成本。两年工资在今天的价值，就等于把每年 10000 元的购买力各算一次。</p>
 </div>
 
 <div class="pitfall">① 分母 $r-g=0$ 时不能直接代入，否则除零；要改用退化公式 $PV=nC_1/(1+r)$。② 公式分子是第 1 期现金流 $C_1$，不是当前的 $C_0$；若题目给的是"当前工资 11000 元、明年开始涨"，则 $C_1=11000\times(1+g)$，别混。</div>
 
-<div class="takeaway"><div class="t-h">带走这一点</div>增长年金遇到 $r=g$，记住"每期折现值恒定"：$PV=nC_1/(1+r)$。这是考试最爱设的退化陷阱。</div>
+<div class="takeaway"><div class="t-h">带走这一点</div>增长年金遇到 $r=g$，记住<mark>"每期折现值恒定"：$PV=nC_1/(1+r)$</mark>。这是考试最爱设的退化陷阱。</div>
 </section>
 
 <section id="q3">
@@ -2090,20 +2169,20 @@ $$2.25A=18000 \quad\Rightarrow\quad A=8000\ \text{元}$$
 <h3>白话讲解</h3>
 <div class="box">
 <div class="b-h">焦距日期为什么可以随便选？</div>
-<p>因为"等值"是等价关系：两笔现金流如果在某一个时点等值，那么把它们同时乘或除以同一个折现因子，在任何其他时点仍然等值。选第 2 年末只是因为那里正好有一笔存款、两笔学费也只需折 1–2 年，算起来最省事。</p>
+<p>因为"等值"是等价关系：<mark>两笔现金流如果在某一个时点等值，那么把它们同时乘或除以同一个折现因子，在任何其他时点仍然等值</mark>。选第 2 年末只是因为那里正好有一笔存款、两笔学费也只需折 1–2 年，算起来最省事。</p>
 <p>注意存款只有两笔，不是标准年金：第 1 笔要复利一年，第 2 笔不用复利。所以是 $1.25A+A$，而不是 $A\times PVIFA$ 或 $A\times FVIFA$。如果题目改成"从第 1 到第 2 年每年年初存入"，时点又会变，不能照搬。</p>
 </div>
 
 <div class="pitfall">① 存款发生在第 1、2 年末，学费在第 3、4 年末；把时点错位一年是最常见的错误。② $1.44$ 是 $PVIFA(25\%,2)=1/1.25+1/1.25^2$，恰好是本题存款现值系数；但它不是"两年期增长年金"之类的东西，别乱套。③ 学费在焦距日期之前是"折现"，在之后才是"复利"。</div>
 
-<div class="takeaway"><div class="t-h">带走这一点</div>现金流时点不齐，先选焦距日期，再把所有现金流换算到同一天。选哪一天不影响答案，选计算量最小的那天。</div>
+<div class="takeaway"><div class="t-h">带走这一点</div>现金流时点不齐，<mark>先选焦距日期，再把所有现金流换算到同一天</mark>。选哪一天不影响答案，选计算量最小的那天。</div>
 </section>
 
 <section id="q4">
 <h2>题 4 · 五指标体检：NPV、PI、PP、DPP、IRR</h2>
 <div class="q-stem"><span class="q-tag">题目</span>某项目第 0 年末投入 400 万元，第 1、2 年年末分别获得 400 万元和 125 万元。基准折现率 25%，第 1、2 年折现系数分别为 0.80、0.64。求：（1）净现值 NPV 与盈利指数 PI；（2）静态回收期 PP 与折现回收期 DPP；（3）内部收益率 IRR。</div>
 
-<p>这是一道"五指标联考"题。五个指标都从同一条现金流出发，但回答的问题不同：<span class="term">NPV</span> 问"创造多少价值"，<span class="term">PI</span> 问"每 1 元投入换回多少现值"，<span class="term">PP</span> 问"多久回本"，<span class="term">DPP</span> 问"按时间价值多久回本"，<span class="term">IRR</span> 问"项目自身的收益率有多高"。</p>
+<p>这是一道"五指标联考"题。五个指标都从同一条现金流出发，但回答的问题不同：<mark><span class="term">NPV</span> 问"创造多少价值"，<span class="term">PI</span> 问"每 1 元投入换回多少现值"，<span class="term">PP</span> 问"多久回本"，<span class="term">DPP</span> 问"按时间价值多久回本"，<span class="term">IRR</span> 问"项目自身的收益率有多高"</mark>。</p>
 <p class="key">答案：NPV=0；PI=1；PP=1 年；DPP=2 年；IRR=25%。</p>
 
 <h3>公式与符号</h3>
@@ -2135,12 +2214,12 @@ $$IRR=\frac{1}{x}-1=\frac{1}{0.8}-1=25\%$$
 <div class="box">
 <div class="b-h">五个指标在这道题里为什么"看起来都一样好"？</div>
 <p>因为折现率 25% 恰好等于项目的 IRR。此时项目刚好赚到投资者要求的回报，NPV=0、PI=1、IRR=基准折现率，三个指标同时踩在临界线上。PP=1 年说明项目回本很快，但那是因为第 1 年现金流 400 万元刚好等于投入；DPP=2 年则是因为按时间价值折算后，第 1 年只收回 320 万元，还差 80 万元，到第 2 年才补齐。</p>
-<p>这也说明：<strong>NPV=0 不代表项目"不赚钱"</strong>，它恰好赚到 25% 的要求回报。如果折现率低于 25%，NPV 为正；高于 25%，NPV 为负。IRR 就是这条 NPV 曲线的零点。</p>
+<p>这也说明：<strong><mark>NPV=0 不代表项目"不赚钱"</mark></strong>，它恰好赚到 25% 的要求回报。如果折现率低于 25%，NPV 为正；高于 25%，NPV 为负。<mark>IRR 就是这条 NPV 曲线的零点</mark>。</p>
 </div>
 
-<div class="pitfall">① 回收期用<strong>未折现</strong>现金流，折现回收期才用折现值，两者不能混。② 本题 $PP=1$ 是因为第 1 年累计恰好为 0，不要写成"1 年多"或"2 年"。③ IRR 的二次方程有两个根，要结合现金流经济含义舍去负根；若现金流多次变号，IRR 可能多解。④ PI 的分母是初始投资，不是"总现金流出的现值"（若题目有后续追加投资，要按定义处理）。</div>
+<div class="pitfall">① 回收期用<strong>未折现</strong>现金流，折现回收期才用折现值，<mark>两者不能混</mark>。② 本题 $PP=1$ 是因为第 1 年累计恰好为 0，不要写成"1 年多"或"2 年"。③ IRR 的二次方程有两个根，要结合现金流经济含义舍去负根；<mark>若现金流多次变号，IRR 可能多解</mark>。④ <mark>PI 的分母是初始投资，不是"总现金流出的现值"</mark>（若题目有后续追加投资，要按定义处理）。</div>
 
-<div class="takeaway"><div class="t-h">带走这一点</div>同一组现金流可以算出五个指标，但它们回答的问题不同。考试先看题目问什么，再决定用哪把尺子；判断项目是否可行，最终仍以 NPV 为准。</div>
+<div class="takeaway"><div class="t-h">带走这一点</div>同一组现金流可以算出五个指标，但它们回答的问题不同。考试先看题目问什么，再决定用哪把尺子；<mark>判断项目是否可行，最终仍以 NPV 为准</mark>。</div>
 </section>
 
 <section id="q5">
@@ -2185,20 +2264,20 @@ $$NPV=-220+180\times0.80+200\times0.64=-220+144+128=52\ \text{万元}$$
 <h3>白话讲解</h3>
 <div class="box">
 <div class="b-h">为什么折旧要"加回来"？</div>
-<p>折旧是会计上把设备成本分摊到各年的费用，它减少了账面利润，但<strong>没有一笔现金流出</strong>。算现金流时，先从 EBIT 扣税得到 NOPAT，再把折旧加回来，才还原出真正进账的现金：$OCF=NOPAT+D$。折旧还能抵税：本题折旧 100 万元，少交税 $100\times20\%=20$ 万元，这就是<span class="term">折旧税盾</span>。</p>
-<p>营运资本 20 万元是"垫进去的现金"，不是费用：买存货、留应收，项目结束时收回。它在第 0 年是流出，在第 2 年末是流入，且<strong>不交税</strong>（收回的是本金，不是利润）。</p>
+<p><mark>折旧是会计上把设备成本分摊到各年的费用，它减少了账面利润，但没有一笔现金流出</mark>。算现金流时，先从 EBIT 扣税得到 NOPAT，再把折旧加回来，才还原出真正进账的现金：$OCF=NOPAT+D$。<mark>折旧还能抵税</mark>：本题折旧 100 万元，少交税 $100\times20\%=20$ 万元，这就是<span class="term">折旧税盾</span>。</p>
+<p><mark>营运资本 20 万元是"垫进去的现金"，不是费用：买存货、留应收，项目结束时收回</mark>。它在第 0 年是流出，在第 2 年末是流入，且<strong><mark>不交税</mark></strong>（<mark>收回的是本金，不是利润</mark>）。</p>
 </div>
 
-<div class="pitfall">① 初始投资 200 万元已经在 $CF_0$ 扣除，千万别在经营现金流里再扣一次设备款。② 利息不在 OCF 中扣除：折现率已经体现了资本成本，再扣利息会双重计算。③ 营运资本 20 万元第 0 年流出、第 2 年收回，漏掉任何一头都会错。④ 本题无残值、账面价值为 0，期末没有处置税务问题。</div>
+<div class="pitfall">① 初始投资 200 万元已经在 $CF_0$ 扣除，千万别在经营现金流里再扣一次设备款。② <mark>利息不在 OCF 中扣除：折现率已经体现了资本成本，再扣利息会双重计算</mark>。③ 营运资本 20 万元第 0 年流出、第 2 年收回，漏掉任何一头都会错。④ 本题无残值、账面价值为 0，期末没有处置税务问题。</div>
 
-<div class="takeaway"><div class="t-h">带走这一点</div>现金流测算的主线：$EBIT \to NOPAT \to OCF \to$ 加回营运资本回收与税后残值 $\to$ 折现。折旧是"账面费用、现金朋友"。</div>
+<div class="takeaway"><div class="t-h">带走这一点</div>现金流测算的主线：$EBIT \to NOPAT \to OCF \to$ 加回营运资本回收与税后残值 $\to$ 折现。<mark>折旧是"账面费用、现金朋友"</mark>。</div>
 </section>
 
 <section id="q6">
 <h2>题 6 · 互斥项目：NPV 与 IRR 打架，听谁的？</h2>
 <div class="q-stem"><span class="q-tag">题目</span>两个互斥的一年期项目只能选一个。项目 A：第 0 年投入 100 万元，第 1 年末收回 150 万元；项目 B：第 0 年投入 200 万元，第 1 年末收回 290 万元。折现率均为 25%。求两项目各自的 NPV 与 IRR，并指出 NPV 较大和 IRR 较大的分别是哪个项目。</div>
 
-<p>这是最经典的<span class="term">指标冲突</span>：NPV 喜欢"多创造绝对价值"的项目，IRR 喜欢"回报率高"的项目。规模不同时，两者可能指向不同答案。</p>
+<p>这是最经典的<span class="term">指标冲突</span>：<mark>NPV 喜欢"多创造绝对价值"的项目，IRR 喜欢"回报率高"的项目。规模不同时，两者可能指向不同答案</mark>。</p>
 <p class="key">答案：NPV(A)=20 万元，NPV(B)=32 万元；IRR(A)=50%，IRR(B)=45%。NPV 较大的是 B，IRR 较大的是 A；最终应选 B。</p>
 
 <h3>公式与符号</h3>
@@ -2227,20 +2306,20 @@ $$IRR_{B-A}=\frac{140}{100}-1=40\%>25\%$$
 <h3>白话讲解</h3>
 <div class="box">
 <div class="b-h">为什么 IRR 会"偏袒"小项目？</div>
-<p>IRR 是一个<strong>百分比</strong>，它不关心你投了多少钱。A 投 100 赚 50，回报率 50%；B 投 200 赚 90，回报率 45%。单看"效率"，A 更高；但 B 多投的 100 万元，额外赚了 40 万元，增量回报率 40%，仍然高于 25% 的要求回报。既然多投的钱也合算，追求<strong>总价值</strong>的股东就应该选 B——NPV 多 12 万元。</p>
-<p>从资金约束看：如果你只有 100 万元，A 是唯一选择；但题目说两项目互斥且资金不是约束，B 能用同样的资本成本创造更多绝对价值。两项目 NPV 曲线的交点（交叉折现率）恰好是增量 IRR 40%：折现率低于 40% 时 B 的 NPV 更高，高于 40% 时 A 更高。本题 25% 小于 40%，所以选 B。</p>
+<p><mark>IRR 是一个<strong>百分比</strong>，它不关心你投了多少钱</mark>。A 投 100 赚 50，回报率 50%；B 投 200 赚 90，回报率 45%。单看"效率"，A 更高；但 B 多投的 100 万元，额外赚了 40 万元，增量回报率 40%，仍然高于 25% 的要求回报。既然多投的钱也合算，追求<strong>总价值</strong>的股东就应该选 B——NPV 多 12 万元。</p>
+<p>从资金约束看：如果你只有 100 万元，A 是唯一选择；但题目说两项目互斥且资金不是约束，B 能用同样的资本成本创造更多绝对价值。<mark>两项目 NPV 曲线的交点（交叉折现率）恰好是增量 IRR</mark> 40%：折现率低于 40% 时 B 的 NPV 更高，高于 40% 时 A 更高。本题 25% 小于 40%，所以选 B。</p>
 </div>
 
-<div class="pitfall">① 互斥项目<strong>严禁直接比较 IRR 大小</strong>，必须看增量 IRR 或直接比 NPV。② 增量方向要统一为"大投资 − 小投资"；如果反过来做"小减大"，增量 IRR 的判定规则会反转。③ IRR 隐含"中间现金流按 IRR 再投资"的假设，高估再投资收益；NPV 按资本成本再投资，更稳健。④ 本题一年期、单笔回款，IRR 可直接用 $CF_1/C_0-1$；多期时必须解方程。</div>
+<div class="pitfall">① 互斥项目<strong><mark>严禁直接比较 IRR 大小</mark></strong>，<mark>必须看增量 IRR 或直接比 NPV</mark>。② <mark>增量方向要统一为"大投资 − 小投资"</mark>；如果反过来做"小减大"，增量 IRR 的判定规则会反转。③ <mark>IRR 隐含"中间现金流按 IRR 再投资"的假设，高估再投资收益；NPV 按资本成本再投资，更稳健</mark>。④ 本题一年期、单笔回款，IRR 可直接用 $CF_1/C_0-1$；多期时必须解方程。</div>
 
-<div class="takeaway"><div class="t-h">带走这一点</div>互斥项目：NPV 最大是最终准则；IRR 只做参考。两者冲突时，用增量现金流算 ΔNPV 或 ΔIRR，增量合算就选投资大的项目。</div>
+<div class="takeaway"><div class="t-h">带走这一点</div>互斥项目：<mark>NPV 最大是最终准则；IRR 只做参考</mark>。两者冲突时，用增量现金流算 ΔNPV 或 ΔIRR，增量合算就选投资大的项目。</div>
 </section>
 
 <section id="q7">
 <h2>题 7 · 利息、利息税盾与税后债务成本</h2>
 <div class="q-stem"><span class="q-tag">题目</span>某公司向银行借款 10 万元，年利率 8%，每年年末付息，企业所得税税率 25%，不考虑借款费用。求：（1）每年支付的利息；（2）每年由利息扣除形成的所得税节约额；（3）税后债务资本成本率。</div>
 
-<p>债务的"便宜"来自两个字：<strong>抵税</strong>。利息在税前扣除，相当于政府替企业承担了一部分利息。这正是<span class="term">利息税盾</span>的来源，也是 WACC 里债务成本要用 $r_B(1-t)$ 的原因。</p>
+<p>债务的"便宜"来自两个字：<strong><mark>抵税</mark></strong>。<mark>利息在税前扣除，相当于政府替企业承担了一部分利息</mark>。这正是<span class="term">利息税盾</span>的来源，也是 WACC 里债务成本要用 $r_B(1-t)$ 的原因。</p>
 <p class="key">答案：年利息 8000 元；年税盾 2000 元；税后债务资本成本 6%。</p>
 
 <h3>公式与符号</h3>
@@ -2267,19 +2346,19 @@ $$r_B(1-t)=8\%\times(1-25\%)=6\%$$
 <div class="box">
 <div class="b-h">政府替你付了 1/4 的利息</div>
 <p>没有负债时，企业赚 8000 元要交 2000 元税；有负债时，先扣 8000 元利息再交税，税减少了 2000 元。这 2000 元就是税盾，相当于利息成本从 8000 元降到 6000 元。所以债权人要求 8%，但股东实际承担的债务成本只有 6%。</p>
-<p>这也解释了为什么 WACC 中债务项用 $r_B(1-t)$，而不是 $r_B$：估值是在税后口径上做的。但注意——在计算 OCF 时<strong>不能</strong>再扣利息，否则利息的抵税效果被算了两次。</p>
+<p>这也解释了为什么 WACC 中债务项用 $r_B(1-t)$，而不是 $r_B$：估值是在税后口径上做的。但注意——<mark>在计算 OCF 时<strong>不能</strong>再扣利息，否则利息的抵税效果被算了两次</mark>。</p>
 </div>
 
 <div class="pitfall">① 税后债务成本是 $8\%\times(1-25\%)$，不是 $8\%-25\%$ 或 $8\%\times25\%$。② 本题不考虑借款费用；若存在筹资费用，税后成本还要进一步调整。③ 利息税盾与折旧税盾都是"税率 × 可扣除金额"，但来源不同，别混为一谈。④ 在 OCF 中扣除利息是双重计算，是命题人最爱设的陷阱。</div>
 
-<div class="takeaway"><div class="t-h">带走这一点</div>债务成本看税后：$r_B(1-t)$。利息税盾 = 利息 × 税率。算 OCF 时不扣利息，利息的影响全部放进折现率。</div>
+<div class="takeaway"><div class="t-h">带走这一点</div><mark>债务成本看税后：$r_B(1-t)$</mark>。<mark>利息税盾 = 利息 × 税率</mark>。<mark>算 OCF 时不扣利息，利息的影响全部放进折现率</mark>。</div>
 </section>
 
 <section id="q8">
 <h2>题 8 · 净利润口径的销量保本点</h2>
 <div class="q-stem"><span class="q-tag">题目</span>丙公司花 100000 元购置一批预期使用寿命 4 年的口罩机，直线法折旧，期末无残值；同时租用无尘厂房，每年租金 20000 元。每个口罩售价 3 元，材料费、人工费等平均可变成本 1.5 元。求净利润下的销量盈亏平衡点。</div>
 
-<p>"净利润为零"是一个会计口径的保本点：收入减去变动成本、固定现金成本和折旧之后，正好不赚不亏。对应的销量就是<span class="term">盈亏平衡点</span>的会计口径。</p>
+<p><mark>"净利润为零"是一个会计口径的保本点：收入减去变动成本、固定现金成本和折旧之后，正好不赚不亏</mark>。对应的销量就是<span class="term">盈亏平衡点</span>的会计口径。</p>
 <p class="key">答案：年销量 30000 个。</p>
 
 <h3>公式与符号</h3>
@@ -2309,24 +2388,24 @@ $$Q=\frac{45000}{1.5}=30000\ \text{个}$$
 <div class="box">
 <div class="b-h">为什么税率不影响这个保本点？</div>
 <p>所得税是按利润交的。净利润为零意味着 EBIT 也为零（没有利息），应纳税所得额为零，税额自然为零。所以无论税率是 0、20% 还是 25%，保本点都不变。这也是"净利润保本点"和"NPV 保本点"的重要区别：后者要考虑税后现金流和资本成本，税率会影响。</p>
-<p>还要注意：净利润为零时，<strong>现金流并没有归零</strong>。此时 OCF = NOPAT + D = 0 + 25000 = 25000 元，项目仍在产生正的经营现金流。它只是"会计上不赚"，还没把设备投资的机会成本赚回来。</p>
+<p>还要注意：<mark>净利润为零时，<strong>现金流并没有归零</strong></mark>。此时 OCF = NOPAT + D = 0 + 25000 = 25000 元，项目仍在产生正的经营现金流。<mark>它只是"会计上不赚"，还没把设备投资的机会成本赚回来</mark>。</p>
 </div>
 
 <div class="box">
 <div class="b-h">三层保本口径，从低到高</div>
-<p><strong>现金保本：</strong>只要求现金收支打平，$Q_{\text{cash}}=f/(p-c)=20000/1.5\approx13333$ 个。<strong>会计保本：</strong>再覆盖折旧，$Q_{NI}=30000$ 个。<strong>现值保本：</strong>再按资本成本收回设备投资，门槛最高。三层严格满足 $Q_{\text{cash}}\lt Q_{NI}\lt Q_{NPV}$。本题只问第二层。</p>
+<p><strong>现金保本：</strong>只要求现金收支打平，$Q_{\text{cash}}=f/(p-c)=20000/1.5\approx13333$ 个。<strong>会计保本：</strong>再覆盖折旧，$Q_{NI}=30000$ 个。<strong>现值保本：</strong><mark>再按资本成本收回设备投资，门槛最高</mark>。三层严格满足 $Q_{\text{cash}}\lt Q_{NI}\lt Q_{NPV}$。本题只问第二层。</p>
 </div>
 
-<div class="pitfall">① 折旧不是现金流出，但在净利润口径下必须覆盖，所以分子要加 $D$。② 租金是固定现金成本，放进 $f$；设备折旧单独作为 $D$。③ 单位边际贡献是"单价 − 单位变动成本"，不是"单价 − 单位成本"（后者会把固定成本摊进来，重复计算）。④ 本题没有给税率，不要自己假设税率去算税后。</div>
+<div class="pitfall">① 折旧不是现金流出，但在净利润口径下必须覆盖，所以分子要加 $D$。② 租金是固定现金成本，放进 $f$；设备折旧单独作为 $D$。③ <mark>单位边际贡献是"单价 − 单位变动成本"，不是"单价 − 单位成本"</mark>（后者会把固定成本摊进来，重复计算）。④ 本题没有给税率，不要自己假设税率去算税后。</div>
 
-<div class="takeaway"><div class="t-h">带走这一点</div>会计保本量 $Q_{NI}=(f+D)/(p-c)$：卖出的边际贡献先覆盖固定现金成本，再覆盖折旧。净利润为零 ≠ 现金流为零。</div>
+<div class="takeaway"><div class="t-h">带走这一点</div>会计保本量 $Q_{NI}=(f+D)/(p-c)$：<mark>卖出的边际贡献先覆盖固定现金成本，再覆盖折旧</mark>。<mark>净利润为零 ≠ 现金流为零</mark>。</div>
 </section>
 
 <section id="q9">
 <h2>题 9 · NPV 口径的销量保本点</h2>
 <div class="q-stem"><span class="q-tag">题目</span>丙公司加盟某品牌，第 0 年支付一次性加盟费 144 万元。加盟经营 2 年，每年年末取得经营现金流；每年固定现金成本 25 万元，产品售价 12 元/件，单位变动成本 7 元/件，企业所得税税率 20%。加盟费不摊销、不作税前扣除；经营中无折旧和营运资本变化。折现率 25%，两年等额现金流年金现值系数 1.44。假设每年销量相同，求使 NPV 恰好为零的年销量。</div>
 
-<p>这是<span class="term">盈亏平衡点</span>的现值口径：不仅要覆盖经营成本，还要让 144 万元加盟费按 25% 的资本成本收回。先用年金系数把初始投资"摊"成每年必须赚到的 OCF，再反解销量。</p>
+<p>这是<span class="term">盈亏平衡点</span>的现值口径：<mark>不仅要覆盖经营成本，还要让 144 万元加盟费按 25% 的资本成本收回</mark>。先用年金系数把初始投资"摊"成每年必须赚到的 OCF，再反解销量。</p>
 <p class="key">答案：年销量 30 万件。</p>
 
 <h3>公式与符号</h3>
@@ -2359,12 +2438,12 @@ $$5Q-25=125\quad\Rightarrow\quad Q=30\ \text{万件}$$
 <div class="box">
 <div class="b-h">为什么加盟费要"摊"成 100 万元/年？</div>
 <p>144 万元一次性付出去，不能只要求两年经营"总共不亏"——还要按 25% 的资本成本赚回时间价值。把 144 万元除以两年年金现值系数 1.44，得到每年必须产生 100 万元经营现金流，这正好是 144 万元在两年内按 25% 回收的等额年金。这个思路和 <span class="term">EAA</span>（约当年金）完全一致。</p>
-<p>加盟费不摊销、不能税前扣除，所以它<strong>不产生折旧税盾</strong>，只能在第 0 年作为纯现金流出。如果题目改成"加盟费分两年摊销且可税前扣除"，每年会多出一块税盾，保本销量会降低。</p>
+<p><mark>加盟费不摊销、不能税前扣除，所以它<strong>不产生折旧税盾</strong></mark>，只能在第 0 年作为纯现金流出。如果题目改成"加盟费分两年摊销且可税前扣除"，每年会多出一块税盾，保本销量会降低。</p>
 </div>
 
 <div class="pitfall">① 单位要统一：Q 用"万件"、金额用"万元"，否则会差 10000 倍。② 无折旧时 OCF 就是税后经营利润，别硬加一个 $D$。③ 加盟费不摊销，所以没有税盾；不是所有初始投资都能抵税。④ 先求 OCF 再反解销量，不要直接令"会计利润=0"——那是题 8 的会计口径，门槛更低。</div>
 
-<div class="takeaway"><div class="t-h">带走这一点</div>NPV 保本量：先令 $OCF=C_0/PVIFA=EAA$，再从 OCF 反解销量。它比会计保本量高，因为还要收回资本成本。</div>
+<div class="takeaway"><div class="t-h">带走这一点</div>NPV 保本量：<mark>先令 $OCF=C_0/PVIFA=EAA$，再从 OCF 反解销量</mark>。<mark>它比会计保本量高，因为还要收回资本成本</mark>。</div>
 </section>
 
 <section id="q10">
@@ -2403,19 +2482,19 @@ $$p-c=\frac{50+18}{20}=3.4\ \text{元}$$
 <div class="box">
 <div class="b-h">为什么 NPV 保本量比会计保本量高 3.5 万件？</div>
 <p>会计保本只要求覆盖"固定现金成本 + 折旧"共 54 万元；NPV 保本要求每年赚回 50 万元 OCF，而 OCF 还要先减掉固定现金成本 18 万元，所以边际贡献必须达到 68 万元，对应 $68/4=17$ 万件。多出来的 3.5 万件，就是为"设备投资按 25% 的资本成本收回"买单。</p>
-<p>第（3）问是<span class="term">灵敏度分析</span>的另一种写法：固定销量 20 万件，反解价格或成本能承受多大幅度的恶化。安全边际 = $20-17=3$ 万件（15%），单位边际贡献可下降 $4-3.4=0.6$ 元（15%），两个"15%"是同一件事的两种表达。</p>
+<p>第（3）问是<span class="term">灵敏度分析</span>的另一种写法：<mark>固定销量 20 万件，反解价格或成本能承受多大幅度的恶化</mark>。安全边际 = $20-17=3$ 万件（15%），单位边际贡献可下降 $4-3.4=0.6$ 元（15%），<mark>两个"15%"是同一件事的两种表达</mark>。</p>
 </div>
 
 <div class="pitfall">① 第（1）问的折旧 36 万元要计入，第（2）问的 OCF 不需要再加折旧（无税时 $OCF=(p-c)Q-f$）。② 第（3）问是"给定 Q 求 p 或 c"，不要再去反解 Q。③ 最高变动成本 = 售价 − 要求边际贡献，最低售价 = 变动成本 + 要求边际贡献，方向别反。④ 本题无税，所以没有折旧税盾；若有所得税，NPV 保本公式要加入 $tD$。</div>
 
-<div class="takeaway"><div class="t-h">带走这一点</div>保本分析的三板斧：会计保本看 $(f+D)$，NPV 保本看 $EAA$，临界值分析固定销量反解 $p-c$。三者共用"单位边际贡献"这一根杠杆。</div>
+<div class="takeaway"><div class="t-h">带走这一点</div>保本分析的三板斧：<mark>会计保本看 $(f+D)$，NPV 保本看 $EAA$，临界值分析固定销量反解 $p-c$</mark>。三者共用"单位边际贡献"这一根杠杆。</div>
 </section>
 
 <section id="q11">
 <h2>题 11 · 决策树：扩张选择权值多少钱</h2>
 <div class="q-stem"><span class="q-tag">题目</span>某公司考虑新建门店，第 0 年投资 100 万元。第 1 年末经营现金流可能为 50 万元或 150 万元，两种情形概率各 50%，原门店此后不再产生现金流。若第 1 年末出现 150 万元的高收益，公司可选择再投资 40 万元扩张，并于第 2 年末额外获得 150 万元现金流；低收益则不扩张。所有现金流折现率 25%，每年折现系数 0.80。求：（1）不考虑扩张时的期望 NPV；（2）允许高收益情形下扩张时的期望 NPV，并比较两者。</div>
 
-<p>传统 NPV 把项目当成"一次性决策"，但现实中管理层可以在看到第 1 年结果后再决定要不要追加投资。这种"等信息、再决策"的灵活性本身有价值，要用<span class="term">决策树</span>逆向归纳来算。</p>
+<p>传统 NPV 把项目当成"一次性决策"，但现实中管理层可以在看到第 1 年结果后再决定要不要追加投资。<mark>这种"等信息、再决策"的灵活性本身有价值</mark>，要用<span class="term">决策树</span>逆向归纳来算。</p>
 <p class="key">答案：不扩张时期望 NPV=−20 万元；允许扩张时期望 NPV=+12 万元；扩张选择权价值 32 万元。</p>
 
 <h3>决策树</h3>
@@ -2459,19 +2538,19 @@ $$E[NPV]=-100+0.5\times184+0.5\times40=-100+92+20=12\ \text{万元}$$
 <div class="box">
 <div class="b-h">32 万元的选择权价值从哪来？</div>
 <p>扩张只在"高收益"分支发生，概率 0.5；一旦发生，在第 1 年末值 80 万元（多投 40 万元，换来第 2 年末 150 万元，按 25% 折现后净赚 80 万元）。把这份"好消息才执行"的权利折回今天：$0.5\times80\times0.8=32$ 万元。</p>
-<p>关键在"不对称"：好结果时追加投资放大收益，坏结果时不追加、把损失封顶。传统 NPV 把扩张和不扩张当成两个互斥的静态项目，忽略了"到时候再选"的自由，所以低估了项目价值。这就是<span class="term">期权估值法</span>的核心思想：项目价值 = 静态 NPV + 期权价值。</p>
+<p>关键在"不对称"：<mark>好结果时追加投资放大收益，坏结果时不追加、把损失封顶</mark>。传统 NPV 把扩张和不扩张当成两个互斥的静态项目，忽略了"到时候再选"的自由，所以低估了项目价值。这就是<span class="term">期权估值法</span>的核心思想：<mark>项目价值 = 静态 NPV + 期权价值</mark>。</p>
 </div>
 
 <div class="pitfall">① 扩张决策要在第 1 年末比较：用第 1 年末的价值 $80$ 万元判断，不要折回第 0 年再判断（符号不变，但概念容易乱）。② 高收益分支的 150 万元只有第 1 年末那一笔；第 2 年末的 150 万元是"额外"的扩张收益，不能重复计算。③ 低收益分支没有第 2 年现金流，别惯性加上。④ 期望 NPV 比较的是"允许扩张"与"不允许扩张"两个策略，不是"扩张"与"不扩张"两个项目。</div>
 
-<div class="takeaway"><div class="t-h">带走这一点</div>决策树逆向归纳：机会点算期望，决策点取最大。选择权价值 = 允许相机决策的期望 NPV − 静态期望 NPV；本题为 32 万元。</div>
+<div class="takeaway"><div class="t-h">带走这一点</div>决策树逆向归纳：<mark>机会点算期望，决策点取最大。选择权价值 = 允许相机决策的期望 NPV − 静态期望 NPV</mark>；本题为 32 万元。</div>
 </section>
 
 <section id="q12">
 <h2>题 12 · 沉没成本与机会成本：哪些现金流该进表</h2>
 <div class="q-stem"><span class="q-tag">题目</span>某公司拟利用自有厂房开展为期 2 年的生产项目。第 0 年购买设备 120 万元，直线法折旧，2 年后无残值。可行性研究阶段已支付调研费 15 万元。若不开展项目，厂房每年可出租获得租金 20 万元。项目投产后，第 1、2 年每年营业收入 210 万元、变动现金成本 60 万元、其他固定现金成本 20 万元。所得税税率 20%，折现率 25%，第 1、2 年折现系数 0.80、0.64，企业有足够应纳税所得额。求：（1）每年折旧、EBIT、NOPAT；（2）每年 OCF；（3）各年项目净现金流及 NPV。</div>
 
-<p>这道题考的是"哪些现金流与项目有关"。调研费已经花掉，收不回来，属于<span class="term">沉没成本</span>；厂房若不自用本可以收租，属于<span class="term">机会成本</span>。前者不计，后者必须计。</p>
+<p>这道题考的是"哪些现金流与项目有关"。调研费已经花掉，收不回来，属于<span class="term">沉没成本</span>；厂房若不自用本可以收租，属于<span class="term">机会成本</span>。<mark>前者不计，后者必须计</mark>。</p>
 <p class="key">答案：折旧 60 万元；EBIT=50 万元；NOPAT=40 万元；OCF=100 万元；CF：−120 / 100 / 100；NPV=24 万元。</p>
 
 <h3>公式与符号</h3>
@@ -2503,20 +2582,20 @@ $$NPV=-120+100\times0.80+100\times0.64=-120+80+64=24\ \text{万元}$$
 <h3>白话讲解</h3>
 <div class="box">
 <div class="b-h">沉没成本与机会成本，一个硬币的两面</div>
-<p><strong>沉没成本</strong>是"过去已经付出、无法收回"的钱。调研费 15 万元在决策时点已经是历史，做不做项目都不会变，所以它与"接受项目"这一决策无关，必须剔除。把沉没成本算进来，会让好项目看起来变差，甚至放弃本该做的项目。</p>
-<p><strong>机会成本</strong>是"因为做了这个项目而放弃的最高收益"。厂房自用，就放弃了每年 20 万元租金；这 20 万元不是账面支出，但确实是项目带来的损失，所以要视同现金流出。注意它是<strong>税后</strong>影响：租金要交税，放弃租金也相应少交税，实际税后成本是 $20\times(1-20\%)=16$ 万元/年。</p>
+<p><strong>沉没成本</strong>是<mark>"过去已经付出、无法收回"的钱</mark>。调研费 15 万元在决策时点已经是历史，做不做项目都不会变，所以它与"接受项目"这一决策无关，必须剔除。把沉没成本算进来，会让好项目看起来变差，甚至放弃本该做的项目。</p>
+<p><strong>机会成本</strong>是<mark>"因为做了这个项目而放弃的最高收益"</mark>。厂房自用，就放弃了每年 20 万元租金；这 20 万元不是账面支出，但确实是项目带来的损失，所以要视同现金流出。<mark>注意它是<strong>税后</strong>影响：租金要交税，放弃租金也相应少交税，实际税后成本是 $20\times(1-20\%)=16$ 万元/年</mark>。</p>
 </div>
 
-<div class="pitfall">① 调研费 15 万元是沉没成本，不计入 $CF_0$；但"未来还要发生的调研费"则要计入。② 机会成本要放进 EBIT（税前扣除），不是在现金流里直接减 20 万元；税后影响才是 16 万元。③ 自有厂房没有租金现金流出，别在 $CF_0$ 或每年现金流里再加一笔"租金"。④ 本题设备无残值、无营运资本，期末没有其他现金流。</div>
+<div class="pitfall">① 调研费 15 万元是沉没成本，不计入 $CF_0$；但<mark>"未来还要发生的调研费"则要计入</mark>。② <mark>机会成本要放进 EBIT（税前扣除），不是在现金流里直接减 20 万元</mark>；税后影响才是 16 万元。③ 自有厂房没有租金现金流出，别在 $CF_0$ 或每年现金流里再加一笔"租金"。④ 本题设备无残值、无营运资本，期末没有其他现金流。</div>
 
-<div class="takeaway"><div class="t-h">带走这一点</div>增量现金流只问一句：做这个项目，哪笔现金流会因此改变？沉没成本不改变，剔除；机会成本改变了，计入（税前进入 EBIT）。</div>
+<div class="takeaway"><div class="t-h">带走这一点</div>增量现金流只问一句：<mark>做这个项目，哪笔现金流会因此改变？沉没成本不改变，剔除；机会成本改变了，计入（税前进入 EBIT）</mark>。</div>
 </section>
 
 <section id="q13">
 <h2>题 13 · 期末处置：税后残值怎么算</h2>
 <div class="q-stem"><span class="q-tag">题目</span>某项目第 0 年购置设备 100 万元，使用 2 年，直线法折旧至账面价值为零；第 0 年另投入净营运资本 20 万元，第 2 年末全部收回。第 1、2 年每年营业收入 150 万元、现金营业成本 50 万元。第 2 年末设备以 25 万元出售，所得税税率 20%，折现率 25%，折现系数 0.80、0.64。假设处置收入超过账面价值的部分按 20% 纳税，企业有足够应纳税所得额。求：（1）每年折旧、EBIT、NOPAT 与 OCF；（2）设备处置税后现金流及第 2 年末现金流；（3）项目 NPV。</div>
 
-<p>期末现金流有三块：<strong>经营现金流 OCF + 营运资本回收 + 税后残值</strong>。本题的坑在第三块：设备卖了 25 万元，但账面价值已经是 0，这 25 万元全是处置利得，要交税。</p>
+<p>期末现金流有三块：<strong><mark>经营现金流 OCF + 营运资本回收 + 税后残值</mark></strong>。本题的坑在第三块：设备卖了 25 万元，但账面价值已经是 0，这 25 万元全是处置利得，要交税。</p>
 <p class="key">答案：D=50 万元；EBIT=50 万元；NOPAT=40 万元；OCF=90 万元；税后残值 20 万元；CF₂=130 万元；NPV=35.2 万元。</p>
 
 <h3>公式与符号</h3>
@@ -2551,20 +2630,20 @@ $$NPV=-120+90\times0.80+130\times0.64=-120+72+83.2=35.2\ \text{万元}$$
 <h3>白话讲解</h3>
 <div class="box">
 <div class="b-h">为什么只对"处置利得"征税？</div>
-<p>设备原值 100 万元，两年折旧已经把 100 万元全部计入费用，账面价值归零。现在卖 25 万元，相当于"凭空多出一笔收益"，所以要按 25 万元全额交税 5 万元。如果设备账面价值是 30 万元、只卖了 25 万元，则产生 5 万元处置损失，反而可以抵税 $5\times20\%=1$ 万元，税后现金流为 $25+1=26$ 万元。</p>
-<p>营运资本 20 万元则不同：它只是把垫付的存货、应收款收回来，不是利润，所以<strong>不交税</strong>，全额计入现金流入。期末现金流的三块要分清性质：经营赚的、垫付收回的、资产变现的。</p>
+<p>设备原值 100 万元，两年折旧已经把 100 万元全部计入费用，账面价值归零。现在卖 25 万元，相当于"凭空多出一笔收益"，所以要按 25 万元全额交税 5 万元。如果设备账面价值是 30 万元、只卖了 25 万元，则<mark>产生 5 万元处置损失，反而可以抵税</mark> $5\times20\%=1$ 万元，税后现金流为 $25+1=26$ 万元。</p>
+<p><mark>营运资本 20 万元则不同：它只是把垫付的存货、应收款收回来，不是利润，所以<strong>不交税</strong>，全额计入现金流入</mark>。期末现金流的三块要分清性质：经营赚的、垫付收回的、资产变现的。</p>
 </div>
 
 <div class="pitfall">① 处置税基是 $Sal-BV$，不是 $Sal$；本题 $BV=0$ 才恰好等于 25 万元。② 若 $Sal\lt BV$，产生损失，税为负（抵税），税后现金流 = $Sal+$ 抵税，不要漏。③ 营运资本回收不交税，别和残值混在一起计税。④ 第 2 年现金流包含 OCF、营运资本回收、税后残值三块，漏一块都会错。</div>
 
-<div class="takeaway"><div class="t-h">带走这一点</div>期末现金流 = OCF + 营运资本回收 + 税后残值。税后残值 = 变现收入 − (变现收入 − 账面价值) × 税率；账面价值由折旧政策决定。</div>
+<div class="takeaway"><div class="t-h">带走这一点</div>期末现金流 = OCF + 营运资本回收 + 税后残值。<mark>税后残值 = 变现收入 − (变现收入 − 账面价值) × 税率</mark>；账面价值由折旧政策决定。</div>
 </section>
 
 <section id="q14">
 <h2>题 14 · 营运资本是"余额"，现金流看"增量"</h2>
 <div class="q-stem"><span class="q-tag">题目</span>某项目经营期 2 年，第 0 年购置设备 100 万元。第 1、2 年年末经营现金流（不含营运资本变化及设备购置）均为 100 万元。第 0 年末净营运资本余额 30 万元，第 1 年末提高到 50 万元，第 2 年末项目结束全部收回、余额降为 0。设备期末无处置收入。折现率 25%，折现系数 0.80、0.64。求：（1）第 0、1、2 年净营运资本增加额 ΔNWC；（2）第 0、1、2 年项目净现金流；（3）NPV。</div>
 
-<p>营运资本在资产负债表上是一个<strong>余额</strong>，但现金流只认<strong>余额的变化</strong>。余额上升，说明现金被存货、应收款占用了，是流出；余额下降，说明占用的现金释放出来，是流入。</p>
+<p>营运资本在资产负债表上是一个<strong>余额</strong>，但<mark>现金流只认<strong>余额的变化</strong></mark>。<mark>余额上升，说明现金被存货、应收款占用了，是流出；余额下降，说明占用的现金释放出来，是流入</mark>。</p>
 <p class="key">答案：ΔNWC = 30 / 20 / −50；CF = −130 / 80 / 150；NPV=30 万元。</p>
 
 <h3>公式与符号</h3>
@@ -2593,20 +2672,20 @@ $$NPV=-130+80\times0.80+150\times0.64=-130+64+96=30\ \text{万元}$$
 <h3>白话讲解</h3>
 <div class="box">
 <div class="b-h">为什么第 2 年现金流反而最大？</div>
-<p>第 2 年是项目最后一年：经营现金流 100 万元照常，同时之前垫进去的 50 万元营运资本全部收回（余额从 50 降到 0）。收回的 50 万元是把压在存货和应收款里的现金解放出来，不是利润，所以直接加进现金流，不需要交税。</p>
+<p>第 2 年是项目最后一年：经营现金流 100 万元照常，同时之前垫进去的 50 万元营运资本全部收回（余额从 50 降到 0）。<mark>收回的 50 万元是把压在存货和应收款里的现金解放出来，不是利润，所以直接加进现金流，不需要交税</mark>。</p>
 <p>注意时点："第 0 年末"就是第 0 年，和第 0 年初是同一时点（投资发生在期初，营运资本也在期初垫付）。不要把"第 0 年末"误认为第 1 年末，否则整条时间轴会错位一年。</p>
 </div>
 
 <div class="pitfall">① 现金流用 ΔNWC，不是 NWC 余额本身；第 1 年余额 50 万元，但只新增占用 20 万元。② 第 0 年余额 30 万元是期初垫付，属于流出。③ 第 2 年余额降为 0，ΔNWC=−50 万元，是流入，别写成 0 或 −30。④ 本题 OCF 已剔除营运资本变化，所以只需再减 ΔNWC；若题目给的是含营运资本的现金流，则不要重复调整。</div>
 
-<div class="takeaway"><div class="t-h">带走这一点</div>营运资本：余额是"占用"，变化才是"现金流"。占用增加是流出，占用减少（回收）是流入，且回收不交税。</div>
+<div class="takeaway"><div class="t-h">带走这一点</div>营运资本：<mark>余额是"占用"，变化才是"现金流"。占用增加是流出，占用减少（回收）是流入，且回收不交税</mark>。</div>
 </section>
 
 <section id="q15">
 <h2>题 15 · MM 第二定理：杠杆如何推高股权成本</h2>
 <div class="q-stem"><span class="q-tag">题目</span>某公司无杠杆时的股权资本成本为 7%，现考虑采用债权与股权之比 1:1 的资本结构，债权资本成本 5%。（1）不考虑公司税，新资本结构下股权资本成本为多少？（2）考虑公司税、所得税税率 25%，股权资本成本又为多少？</div>
 
-<p>负债多了，股东承担的风险大了，要求的回报自然上升——这是<span class="term">MM 第二定理</span>。有税时，利息税盾替股东分担了一部分风险，股权成本上升的幅度会小一些。</p>
+<p><mark>负债多了，股东承担的风险大了，要求的回报自然上升——这是<span class="term">MM 第二定理</span></mark>。有税时，<mark>利息税盾替股东分担了一部分风险，股权成本上升的幅度会小一些</mark>。</p>
 <p class="key">答案：无税 9%；有税 8.5%。</p>
 
 <h3>公式与符号</h3>
@@ -2632,13 +2711,13 @@ $$r_S=7\%+1\times(1-25\%)\times(7\%-5\%)=7\%+1.5\%=8.5\%$$
 <h3>白话讲解</h3>
 <div class="box">
 <div class="b-h">为什么负债明明更便宜，股权成本却上升？</div>
-<p>无税时，负债利率 5% 低于股权成本 7%，看起来"多用负债能降低平均成本"。但 MM 第二定理说：负债比例上升，股东承受的财务风险（破产时排在债权人后面）也上升，股东会要求更高的回报。两者正好抵消，WACC 恒等于 7%，资本结构不影响项目价值——这就是 MM 第一定理。</p>
-<p>有税时，利息可以抵税，政府替企业承担了 $t$ 比例的利息，债务的"真实成本"降到 $5\%\times(1-25\%)=3.75\%$，税盾的好处没有被股权成本的上升完全抵消，所以 WACC 降到 6.125%。</p>
+<p>无税时，负债利率 5% 低于股权成本 7%，看起来"多用负债能降低平均成本"。但 MM 第二定理说：负债比例上升，股东承受的财务风险（破产时排在债权人后面）也上升，股东会要求更高的回报。两者正好抵消，WACC 恒等于 7%，<mark>资本结构不影响项目价值——这就是 MM 第一定理</mark>。</p>
+<p>有税时，<mark>利息可以抵税，政府替企业承担了 $t$ 比例的利息</mark>，债务的"真实成本"降到 $5\%\times(1-25\%)=3.75\%$，<mark>税盾的好处没有被股权成本的上升完全抵消</mark>，所以 WACC 降到 6.125%。</p>
 </div>
 
-<div class="pitfall">① 公式里是 $B/S$（债权/股权），不是 $B/(B+S)$；本题 1:1 对应 $B/S=1$，别代成 0.5。② 有税公式的 $(1-t)$ 只乘在 $(r_U-r_B)$ 上，不是乘整个式子。③ 无杠杆股权成本 $r_U$ 有时记作 $r_0$，两者是同一个东西。④ MM 定理假设无破产成本、无代理成本；现实中负债过度会带来财务困境成本，这是权衡理论的用武之地。</div>
+<div class="pitfall">① 公式里是 $B/S$（债权/股权），不是 $B/(B+S)$；本题 1:1 对应 $B/S=1$，别代成 0.5。② 有税公式的 $(1-t)$ 只乘在 $(r_U-r_B)$ 上，不是乘整个式子。③ 无杠杆股权成本 $r_U$ 有时记作 $r_0$，两者是同一个东西。④ <mark>MM 定理假设无破产成本、无代理成本；现实中负债过度会带来财务困境成本，这是权衡理论的用武之地</mark>。</div>
 
-<div class="takeaway"><div class="t-h">带走这一点</div>MM 第二定理：$r_S=r_U+(B/S)(1-t)(r_U-r_B)$。杠杆推高股权成本；有税时税盾让上升幅度变小，WACC 随负债增加而下降。</div>
+<div class="takeaway"><div class="t-h">带走这一点</div>MM 第二定理：$r_S=r_U+(B/S)(1-t)(r_U-r_B)$。<mark>杠杆推高股权成本；有税时税盾让上升幅度变小，WACC 随负债增加而下降</mark>。</div>
 </section>
 
 <section id="q16">
@@ -2654,7 +2733,7 @@ $$r_S=7\%+1\times(1-25\%)\times(7\%-5\%)=7\%+1.5\%=8.5\%$$
 </tbody>
 </table>
 
-<p><span class="term">β</span> 衡量股票对市场波动的敏感度：市场涨 1%，股票平均涨多少。数学上就是股票收益率对市场收益率回归的斜率。</p>
+<p><span class="term">β</span> <mark>衡量股票对市场波动的敏感度：市场涨 1%，股票平均涨多少。数学上就是股票收益率对市场收益率回归的斜率</mark>。</p>
 <p class="key">答案：β=2；股权资本成本 $r_S=2\%+2\times4\%=10\%$。</p>
 
 <h3>公式与符号</h3>
@@ -2695,13 +2774,13 @@ $$r_S=r_f+\beta\,(r_m-r_f)=2\%+2\times4\%=10\%$$
 <h3>白话讲解</h3>
 <div class="box">
 <div class="b-h">为什么用市场方差做分母，而不是股票方差？</div>
-<p>贝塔要回答的是"股票跟着市场动多少"，所以分母必须是<strong>市场</strong>的波动。分子协方差度量两者同向变动的程度，分母把市场的波动标准化：市场每波动 1 个单位，股票平均波动 β 个单位。若用股票自身方差做分母，得到的是股票自己的波动率，不是敏感度。</p>
+<p>贝塔要回答的是"股票跟着市场动多少"，所以<mark>分母必须是<strong>市场</strong>的波动</mark>。<mark>分子协方差度量两者同向变动的程度，分母把市场的波动标准化：市场每波动 1 个单位，股票平均波动 β 个单位</mark>。若用股票自身方差做分母，得到的是股票自己的波动率，不是敏感度。</p>
 <p>本题股票波动比市场大得多（收益率从 2% 到 14%，市场只从 0% 到 6%），而且完全同向，所以 β=2：市场涨 1%，股票平均涨 2%。这也意味着股票承担了两倍的系统性风险，CAPM 要求 10% 的回报，比无风险 2% 高出 8 个百分点。</p>
 </div>
 
-<div class="pitfall">① 协方差和方差要用同一组样本、同一个均值；用样本方差（除以 $n-1$）还是总体方差（除以 $n$）不影响 β，因为分子分母会同时缩放。② 市场风险溢价题目直接给 4%，不要再用 $r_m-\bar r_m$ 去算。③ CAPM 中的 $r_m$ 是<strong>期望</strong>市场收益率，历史均值只是估计。④ β 是系统性风险的度量；非系统性风险可以通过分散化消除，市场不给补偿。</div>
+<div class="pitfall">① 协方差和方差要用同一组样本、同一个均值；用样本方差（除以 $n-1$）还是总体方差（除以 $n$）不影响 β，因为分子分母会同时缩放。② 市场风险溢价题目直接给 4%，不要再用 $r_m-\bar r_m$ 去算。③ CAPM 中的 $r_m$ 是<strong>期望</strong>市场收益率，历史均值只是估计。④ <mark>β 是系统性风险的度量；非系统性风险可以通过分散化消除，市场不给补偿</mark>。</div>
 
-<div class="takeaway"><div class="t-h">带走这一点</div>β = 协方差 / 市场方差，就是回归斜率。β 衡量系统性风险，CAPM 把它翻译成要求的股权回报：$r_S=r_f+\beta(r_m-r_f)$。</div>
+<div class="takeaway"><div class="t-h">带走这一点</div><mark>β = 协方差 / 市场方差，就是回归斜率。β 衡量系统性风险</mark>，CAPM 把它翻译成要求的股权回报：$r_S=r_f+\beta(r_m-r_f)$。</div>
 </section>
 
 <section id="q17">
@@ -2716,7 +2795,7 @@ $$r_S=r_f+\beta\,(r_m-r_f)=2\%+2\times4\%=10\%$$
 </tbody>
 </table>
 
-<p>贝塔不只看股票自身波动多大，还要看它与市场<strong>同向</strong>的程度。相关系数越高、自身波动越大，贝塔越大。</p>
+<p>贝塔不只看股票自身波动多大，<mark>还要看它与市场<strong>同向</strong>的程度。相关系数越高、自身波动越大，贝塔越大</mark>。</p>
 <p class="key">答案：β 甲=1.0，乙=2.0，丙=0.5；组合 β=1.0；组合期望收益率 12%。</p>
 
 <h3>公式与符号</h3>
@@ -2746,11 +2825,11 @@ $$E(r_p)=4\%+1.0\times(12\%-4\%)=12\%$$
 <h3>白话讲解</h3>
 <div class="box">
 <div class="b-h">为什么组合贝塔可以加权，组合波动率却不行？</div>
-<p>贝塔是<strong>线性</strong>的风险度量：组合对市场的敏感度，就是各资产敏感度的加权平均。但组合的波动率 $\sigma_p$ 不是各股票波动率的加权平均，它还取决于股票之间的相关系数——分散化能降低波动，却不能降低贝塔。</p>
+<p><mark>贝塔是<strong>线性</strong>的风险度量：组合对市场的敏感度，就是各资产敏感度的加权平均。但组合的波动率 $\sigma_p$ 不是各股票波动率的加权平均，它还取决于股票之间的相关系数——分散化能降低波动，却不能降低贝塔</mark>。</p>
 <p>本题中，乙的贝塔 2.0 被丙的 0.5 和甲的 1.0 平均掉，组合贝塔恰好等于 1.0，与市场同步。因此 CAPM 给出的组合期望收益率就是市场期望收益率 12%。注意：这里只算了期望收益率；若要算组合波动率，还需要甲、乙、丙两两之间的相关系数，题目没有给，所以算不出来。</p>
 </div>
 
-<div class="pitfall">① 组合贝塔是加权平均，权重之和必须为 1（本题 25%+25%+50%=100%）。② 不要把组合波动率写成 $0.25\times20\%+0.25\times20\%+0.5\times10\%=15\%$——这是错的，波动率不可线性相加。③ $\beta=\rho\sigma_i/\sigma_m$ 中的 $\sigma_m$ 是市场波动率 10%，别用股票的 20%。④ CAPM 用的是期望市场收益率 12%，不是历史数据。</div>
+<div class="pitfall">① 组合贝塔是加权平均，权重之和必须为 1（本题 25%+25%+50%=100%）。② 不要把组合波动率写成 $0.25\times20\%+0.25\times20\%+0.5\times10\%=15\%$——这是错的，<mark>波动率不可线性相加</mark>。③ $\beta=\rho\sigma_i/\sigma_m$ 中的 $\sigma_m$ 是市场波动率 10%，别用股票的 20%。④ CAPM 用的是期望市场收益率 12%，不是历史数据。</div>
 
 <div class="takeaway"><div class="t-h">带走这一点</div>$\beta_i=\rho_{i,m}\sigma_i/\sigma_m$；组合贝塔线性加权。贝塔衡量系统性风险，分散化只能消除非系统性风险，不能消除贝塔。</div>
 </section>
@@ -2759,7 +2838,7 @@ $$E(r_p)=4\%+1.0\times(12\%-4\%)=12\%$$
 <h2>题 18 · 一年期债券：发行价决定到期收益率</h2>
 <div class="q-stem"><span class="q-tag">题目</span>某公司拟发行一年期债券，每张面值 100 元、票面利率 20%，期末一次还本付息。分别计算发行价为 100 元、110 元、80 元时的到期收益率。</div>
 
-<p>本题只有一笔期末现金流：到期拿到"本金 + 利息"共 120 元。到期收益率就是让这 120 元的现值等于发行价的折现率——本质上是债券的 IRR。</p>
+<p>本题只有一笔期末现金流：到期拿到"本金 + 利息"共 120 元。<mark>到期收益率就是让这 120 元的现值等于发行价的折现率——本质上是债券的 IRR</mark>。</p>
 <p class="key">答案：平价发行 20%；溢价发行 9.09%；折价发行 50%。</p>
 
 <h3>公式与符号</h3>
@@ -2789,13 +2868,13 @@ $$100\times(1+20\%)=120\ \text{元}$$
 <h3>白话讲解</h3>
 <div class="box">
 <div class="b-h">价格与收益率为什么反向？</div>
-<p>债券的到期现金流是固定的 120 元。你付的价格越高，同样的 120 元换来的回报率就越低；价格越低，回报率越高。这是所有固定收益资产的铁律：<strong>价格涨，收益率跌</strong>。</p>
-<p>三种发行方式的含义：平价发行时，票面利率恰好等于市场要求的收益率；溢价发行说明票面利率（20%）高于市场要求（9.09%），债券太抢手，发行人可以把价格抬到 110 元；折价发行说明票面利率低于市场要求，发行人只能折价 80 元才卖得出去。对公司而言，YTM 就是税前债务成本 $r_B$；若有所得税，税后成本再乘 $(1-t)$。</p>
+<p>债券的到期现金流是固定的 120 元。你付的价格越高，同样的 120 元换来的回报率就越低；价格越低，回报率越高。这是所有固定收益资产的铁律：<strong><mark>价格涨，收益率跌</mark></strong>。</p>
+<p>三种发行方式的含义：<mark>平价发行时，票面利率恰好等于市场要求的收益率；溢价发行说明票面利率（20%）高于市场要求（9.09%）；折价发行说明票面利率低于市场要求</mark>，发行人只能折价 80 元才卖得出去。<mark>对公司而言，YTM 就是税前债务成本 $r_B$</mark>；若有所得税，税后成本再乘 $(1-t)$。</p>
 </div>
 
-<div class="pitfall">① 本题"期末一次还本付息"，所以只有一笔现金流；若改为"每年付息、到期还本"，就是多期现金流，不能再用 $120/P_0-1$。② 票面利率 20% 只决定利息大小，不等于 YTM；溢价/折价时两者不等。③ 溢价发行时 YTM 低于票面利率，折价时高于票面利率，方向别记反。④ 算债务成本时，YTM 是税前口径，WACC 中要用税后 $YTM(1-t)$。</div>
+<div class="pitfall">① 本题"期末一次还本付息"，所以只有一笔现金流；若改为"每年付息、到期还本"，就是多期现金流，不能再用 $120/P_0-1$。② 票面利率 20% 只决定利息大小，不等于 YTM；溢价/折价时两者不等。③ <mark>溢价发行时 YTM 低于票面利率，折价时高于票面利率</mark>，方向别记反。④ <mark>算债务成本时，YTM 是税前口径，WACC 中要用税后 $YTM(1-t)$</mark>。</div>
 
-<div class="takeaway"><div class="t-h">带走这一点</div>YTM 是债券的 IRR：让未来本息现值等于发行价的折现率。平价发行 YTM=票面利率，溢价则低，折价则高。</div>
+<div class="takeaway"><div class="t-h">带走这一点</div><mark>YTM 是债券的 IRR：让未来本息现值等于发行价的折现率。平价发行 YTM=票面利率，溢价则低，折价则高</mark>。</div>
 </section>
 
 <section id="q19">
@@ -2810,7 +2889,7 @@ $$100\times(1+20\%)=120\ \text{元}$$
 </tbody>
 </table>
 
-<p>有资金上限、项目又不可拆分时，不能简单按单个项目的 NPV 或 PI 排序就下结论，必须把所有预算内的可行组合列出来，比较总 NPV。</p>
+<p>有资金上限、项目又不可拆分时，<mark>不能简单按单个项目的 NPV 或 PI 排序就下结论，必须把所有预算内的可行组合列出来，比较总 NPV</mark>。</p>
 <p class="key">答案：NPV_A=20，NPV_B=18，NPV_C=24 万元；最优组合 A+C，总投资 300 万元，总 NPV=44 万元。</p>
 
 <h3>公式与符号</h3>
@@ -2846,12 +2925,12 @@ $$NPV_C=-200+(360-80)\times0.80=-200+224=24\ \text{万元}$$
 <div class="box">
 <div class="b-h">为什么不能只按 PI 排序？</div>
 <p>三个项目的 PI 分别为：A $=20/100=0.20$，B $=18/150=0.12$，C $=24/200=0.12$。按 PI 排序，A 第一；B 与 C 并列第二。如果贪心选 A+B，投资 250 万元，还剩 50 万元，但没有任何项目能用 50 万元投进去（不可拆分），这 50 万元只能闲置。A+C 虽然把预算用满，总 NPV 44 万元，高于 A+B 的 38 万元。</p>
-<p>如果项目<strong>可拆分</strong>，按 PI 从高到低装满是正确做法；但项目不可拆分时，PI 排序只是启发式，必须枚举组合。这也是资本限额决策与普通 NPV 排序的区别：约束变了，决策方法也要变。</p>
+<p><mark>如果项目<strong>可拆分</strong>，按 PI 从高到低装满是正确做法；但项目不可拆分时，PI 排序只是启发式，必须枚举组合</mark>。这也是资本限额决策与普通 NPV 排序的区别：约束变了，决策方法也要变。</p>
 </div>
 
 <div class="pitfall">① B+C 投资 350 万元，超出 300 万元预算，不可行，别因为 NPV 加起来高就选。② A+B 虽然可行，但剩 50 万元闲置，总 NPV 低于 A+C。③ 项目不可拆分，不能假设"按比例投资 C 的一部分"。④ 本题独立项目、无其他约束；若项目之间有互斥或依存关系，组合枚举还要加约束条件。</div>
 
-<div class="takeaway"><div class="t-h">带走这一点</div>资本限额 + 不可拆分：列出预算内所有可行组合，取总 NPV 最大。PI 排序只在项目可拆分时才是可靠的最优规则。</div>
+<div class="takeaway"><div class="t-h">带走这一点</div>资本限额 + 不可拆分：<mark>列出预算内所有可行组合，取总 NPV 最大。PI 排序只在项目可拆分时才是可靠的最优规则</mark>。</div>
 </section>
 
 <section id="q20">
@@ -2868,7 +2947,7 @@ $$NPV_C=-200+(360-80)\times0.80=-200+224=24\ \text{万元}$$
 </tbody>
 </table>
 
-<p><span class="term">相对估值法</span>的核心是"用可比公司的价格倍数，乘目标公司的对应指标"。市盈率法的分子是股价、分母是每股收益，所以要先算 EPS，再算 P/E，最后净化样本、取平均、乘目标 EPS。</p>
+<p><span class="term">相对估值法</span>的核心是<mark>"用可比公司的价格倍数，乘目标公司的对应指标"</mark>。市盈率法的分子是股价、分母是每股收益，所以要先算 EPS，再算 P/E，最后净化样本、取平均、乘目标 EPS。</p>
 <p class="key">答案：A：EPS=−1，P/E=−10；B：EPS=2，P/E=10；C：EPS=1.5，P/E=20；D：EPS=1，P/E=100。剔除 A 与 D 后平均 P/E=15；甲公司估计股价 30 元/股。</p>
 
 <h3>公式与符号</h3>
@@ -2902,13 +2981,13 @@ $$\text{估计股价}=15\times2=30\ \text{元/股}$$
 <h3>白话讲解</h3>
 <div class="box">
 <div class="b-h">为什么要先剔除 A 和 D？</div>
-<p>A 亏损，EPS 为负，P/E 也是负数。负市盈率没有经济意义——你不能说"市场愿意为每 1 元亏损付 −10 元"，它只会污染平均值。D 的 P/E 高达 100 倍，远高于同行的 10–20 倍：可能是市场给了极高的成长预期，也可能是价格泡沫或盈利暂时偏低；按题目给定的规则（P/E &gt; 30 视为异常），也要剔除。</p>
+<p>A 亏损，EPS 为负，P/E 也是负数。<mark>负市盈率没有经济意义——你不能说"市场愿意为每 1 元亏损付 −10 元"，它只会污染平均值</mark>。D 的 P/E 高达 100 倍，远高于同行的 10–20 倍：可能是市场给了极高的成长预期，也可能是价格泡沫或盈利暂时偏低；按题目给定的规则（P/E &gt; 30 视为异常），也要剔除。</p>
 <p>净化后只剩 B 和 C，平均 P/E=15 倍。甲公司 EPS=2 元，按 15 倍估值就是 30 元/股。注意最后乘的是 <strong>EPS</strong>，不是净利润 200 百万元——市盈率是"每股"价格与"每股"盈利的比值，单位必须匹配。</p>
 </div>
 
-<div class="pitfall">① A 的 EPS 为负，P/E=−10，不能因为"绝对值不大"就保留。② D 的 P/E=100&gt;30，按规则剔除；若不剔除，平均值会被拉到 $(10+20+100)/3=43.33$，严重高估。③ 平均 P/E 用简单平均（题目明确要求），不是按市值加权。④ 目标股价 = 平均 P/E × 目标 EPS；甲股数 100 百万股、净利润 200 百万元，EPS=2 元，别拿 200 百万元直接乘。⑤ 相对估值依赖可比公司的市场定价，市场整体高估时结果也会偏高。</div>
+<div class="pitfall">① A 的 EPS 为负，P/E=−10，不能因为"绝对值不大"就保留。② D 的 P/E=100&gt;30，按规则剔除；若不剔除，平均值会被拉到 $(10+20+100)/3=43.33$，严重高估。③ 平均 P/E 用简单平均（题目明确要求），不是按市值加权。④ 目标股价 = 平均 P/E × 目标 EPS；甲股数 100 百万股、净利润 200 百万元，EPS=2 元，别拿 200 百万元直接乘。⑤ <mark>相对估值依赖可比公司的市场定价，市场整体高估时结果也会偏高</mark>。</div>
 
-<div class="takeaway"><div class="t-h">带走这一点</div>P/E 估值三步：算 EPS 与 P/E → 剔除负 EPS 与畸高 P/E → 平均倍数 × 目标 EPS。单位（每股 vs 总量）是这类题最常见的失分点。</div>
+<div class="takeaway"><div class="t-h">带走这一点</div><mark>P/E 估值三步：算 EPS 与 P/E → 剔除负 EPS 与畸高 P/E → 平均倍数 × 目标 EPS</mark>。单位（每股 vs 总量）是这类题最常见的失分点。</div>
 </section>
 
 <section id="final">
@@ -2917,30 +2996,30 @@ $$\text{估计股价}=15\times2=30\ \text{元/股}$$
 
 <h3>一、数现金流：只数"会变"的</h3>
 <ul>
-<li><strong>沉没成本不计</strong>：已经花掉、收不回来的调研费、前期费用，不进入增量现金流（题 12）。</li>
-<li><strong>机会成本要计</strong>：自有厂房放弃的租金、自有资金放弃的利息，视同流出（题 12）。</li>
-<li><strong>折旧是账面费用</strong>：$OCF=NOPAT+D$，折旧要加回；同时折旧抵税 $tD$（题 5、13）。</li>
-<li><strong>利息不进 OCF</strong>：利息的影响在折现率里，扣了就是双重计算（题 5、7）。</li>
-<li><strong>营运资本看增量</strong>：$\Delta NWC$ 是现金流，余额不是；期末回收不交税（题 14）。</li>
-<li><strong>残值要税后</strong>：税后残值 = 变现收入 − (变现收入 − 账面价值) × 税率（题 13）。</li>
+<li><strong><mark>沉没成本不计</mark></strong>：已经花掉、收不回来的调研费、前期费用，不进入增量现金流（题 12）。</li>
+<li><strong><mark>机会成本要计</mark></strong>：自有厂房放弃的租金、自有资金放弃的利息，视同流出（题 12）。</li>
+<li><strong><mark>折旧是账面费用</mark></strong>：$OCF=NOPAT+D$，折旧要加回；同时折旧抵税 $tD$（题 5、13）。</li>
+<li><strong><mark>利息不进 OCF</mark></strong>：利息的影响在折现率里，扣了就是双重计算（题 5、7）。</li>
+<li><strong><mark>营运资本看增量</mark></strong>：$\Delta NWC$ 是现金流，余额不是；期末回收不交税（题 14）。</li>
+<li><strong><mark>残值要税后</mark></strong>：税后残值 = 变现收入 − (变现收入 − 账面价值) × 税率（题 13）。</li>
 </ul>
 
 <h3>二、选折现率：风险与口径匹配</h3>
 <ul>
-<li><strong>债务成本用税后</strong>：$r_B(1-t)$，因为利息抵税（题 7、18）。</li>
-<li><strong>股权成本用 CAPM</strong>：$r_S=r_f+\beta(r_m-r_f)$；β 是系统性风险（题 16、17）。</li>
-<li><strong>杠杆推高股权成本</strong>：$r_S=r_U+(B/S)(1-t)(r_U-r_B)$，注意是 $B/S$ 不是 $B/(B+S)$（题 15）。</li>
-<li><strong>全投资现金流配 WACC</strong>，股权现金流配 $r_S$；口径不能错配。</li>
+<li><strong><mark>债务成本用税后</mark></strong>：$r_B(1-t)$，因为利息抵税（题 7、18）。</li>
+<li><strong><mark>股权成本用 CAPM</mark></strong>：$r_S=r_f+\beta(r_m-r_f)$；β 是系统性风险（题 16、17）。</li>
+<li><strong><mark>杠杆推高股权成本</mark></strong>：$r_S=r_U+(B/S)(1-t)(r_U-r_B)$，注意是 $B/S$ 不是 $B/(B+S)$（题 15）。</li>
+<li><strong><mark>全投资现金流配 WACC</mark></strong>，<mark>股权现金流配 $r_S$</mark>；口径不能错配。</li>
 </ul>
 
 <h3>三、做判断：不同场景用不同尺子</h3>
 <ul>
-<li><strong>独立项目</strong>：NPV ≥ 0（等价 IRR ≥ 折现率）即可行。</li>
-<li><strong>互斥项目</strong>：NPV 最大是最终准则；IRR 冲突时看增量 IRR（题 6）。</li>
-<li><strong>资本限额</strong>：不可拆分时枚举可行组合，取总 NPV 最大；PI 排序只在可拆分时可靠（题 19）。</li>
-<li><strong>保本分析</strong>：会计保本看 $(f+D)$，NPV 保本看 $EAA$，三层门槛依次升高（题 8–10）。</li>
-<li><strong>不确定性</strong>：决策树逆向归纳，机会点算期望、决策点取最大；选择权价值 = 允许相机决策的 NPV − 静态 NPV（题 11）。</li>
-<li><strong>相对估值</strong>：先净化样本（剔除负 EPS、畸高 P/E），再平均，再乘目标 EPS（题 20）。</li>
+<li><strong><mark>独立项目</mark></strong>：NPV ≥ 0（等价 IRR ≥ 折现率）即可行。</li>
+<li><strong><mark>互斥项目</mark></strong>：NPV 最大是最终准则；IRR 冲突时看增量 IRR（题 6）。</li>
+<li><strong><mark>资本限额</mark></strong>：不可拆分时枚举可行组合，取总 NPV 最大；PI 排序只在可拆分时可靠（题 19）。</li>
+<li><strong><mark>保本分析</mark></strong>：会计保本看 $(f+D)$，NPV 保本看 $EAA$，三层门槛依次升高（题 8–10）。</li>
+<li><strong><mark>不确定性</mark></strong>：决策树逆向归纳，机会点算期望、决策点取最大；选择权价值 = 允许相机决策的 NPV − 静态 NPV（题 11）。</li>
+<li><strong><mark>相对估值</mark></strong>：先净化样本（剔除负 EPS、畸高 P/E），再平均，再乘目标 EPS（题 20）。</li>
 </ul>
 
 <div class="takeaway"><div class="t-h">最后一条</div>所有公式都可以忘，但这句不能忘：<mark>项目价值 = 未来各期现金流按与风险匹配的折现率折回今天的总和</mark>。其余都是这句话的零件。</div>
@@ -7369,25 +7448,10 @@ $$\text{估计股价}=15\times2=30\ \text{元/股}$$
     const tooltip = document.getElementById('term-tooltip');
     if (!article || !tooltip) return;
 
-    const ttBadge = tooltip.querySelector('.tt-badge');
-    const ttSupp = tooltip.querySelector('.tt-supp');
-    const ttTitle = tooltip.querySelector('.tt-title');
     const ttClose = tooltip.querySelector('.tt-close');
-    const ttEn = tooltip.querySelector('.tt-en');
-    const ttDef = tooltip.querySelector('.tt-def');
-    const ttFormulaBox = tooltip.querySelector('.tt-formula');
-    const ttTex = tooltip.querySelector('.tt-tex');
-    const ttSymbolsBox = tooltip.querySelector('.tt-symbols');
-    const ttSymbolsBody = tooltip.querySelector('.tt-symbols-body');
-    const ttRuleBox = tooltip.querySelector('.tt-rule');
-    const ttRuleBody = tooltip.querySelector('.tt-rule-body');
-    const ttExampleBox = tooltip.querySelector('.tt-example');
-    const ttExampleBody = tooltip.querySelector('.tt-example-body');
-    const ttExamBox = tooltip.querySelector('.tt-exam');
-    const ttExamBody = tooltip.querySelector('.tt-exam-body');
-    const ttDisambigBox = tooltip.querySelector('.tt-disambig');
-    const ttDisambigBody = tooltip.querySelector('.tt-disambig-body');
-    const ttRelated = tooltip.querySelector('.tt-related');
+    const ttPin = tooltip.querySelector('.tt-pin');
+    const pinnedLayer = document.getElementById('pinned-layer');
+    const PIN_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>';
 
     let isTouch = false;
     let hideTimer = null;
@@ -8056,48 +8120,93 @@ $$\text{估计股价}=15\times2=30\ \text{元/股}$$
       clearActiveTrigger();
     }
 
-    function renderCard(data, key, sectionIds) {
+    const CARD_BODY_HTML =
+      '<div class="tt-header">' +
+        '<span class="tt-badge"></span>' +
+        '<span class="tt-supp" hidden>核心补充</span>' +
+        '<span class="tt-title"></span>' +
+        '<button class="tt-close" type="button" aria-label="关闭浮窗">×</button>' +
+        '<button class="tt-pin is-pinned" type="button" aria-label="取消钉住" title="取消钉住">' + PIN_SVG + '</button>' +
+      '</div>' +
+      '<div class="tt-en"></div>' +
+      '<div class="tt-def"></div>' +
+      '<div class="tt-block tt-formula"><span class="tt-lbl">公式</span><div class="tt-tex"></div></div>' +
+      '<div class="tt-block tt-symbols"><span class="tt-lbl">符号</span><div class="tt-symbols-body"></div></div>' +
+      '<div class="tt-block tt-rule"><span class="tt-lbl">准则</span><div class="tt-rule-body"></div></div>' +
+      '<div class="tt-block tt-example"><span class="tt-lbl">例</span><div class="tt-example-body"></div></div>' +
+      '<div class="tt-block tt-exam"><span class="tt-lbl">考点</span><div class="tt-exam-body"></div></div>' +
+      '<div class="tt-block tt-disambig"><span class="tt-lbl">易混</span><div class="tt-disambig-body"></div></div>' +
+      '<div class="tt-related"></div>';
+
+    function tooltipRefs(root) {
+      return {
+        badge: root.querySelector('.tt-badge'),
+        supp: root.querySelector('.tt-supp'),
+        title: root.querySelector('.tt-title'),
+        en: root.querySelector('.tt-en'),
+        def: root.querySelector('.tt-def'),
+        formulaBox: root.querySelector('.tt-formula'),
+        tex: root.querySelector('.tt-tex'),
+        symbolsBox: root.querySelector('.tt-symbols'),
+        symbolsBody: root.querySelector('.tt-symbols-body'),
+        ruleBox: root.querySelector('.tt-rule'),
+        ruleBody: root.querySelector('.tt-rule-body'),
+        exampleBox: root.querySelector('.tt-example'),
+        exampleBody: root.querySelector('.tt-example-body'),
+        examBox: root.querySelector('.tt-exam'),
+        examBody: root.querySelector('.tt-exam-body'),
+        disambigBox: root.querySelector('.tt-disambig'),
+        disambigBody: root.querySelector('.tt-disambig-body'),
+        related: root.querySelector('.tt-related')
+      };
+    }
+
+    function renderCard(data, key, sectionIds, root) {
+      root = root || tooltip;
+      const R = tooltipRefs(root);
       const currentKey = key || Object.keys(GLOSSARY_DB).find(k => GLOSSARY_DB[k] === data) || '';
-      const activeSections = sectionIds || (activeTrigger ? sectionIdsOf(activeTrigger) : []);
-      ttBadge.textContent = data.badge || '专业考点';
-      ttSupp.hidden = !data.external;
-      ttTitle.textContent = data.title || '';
+      const activeSections = sectionIds || (root === tooltip
+        ? (activeTrigger ? sectionIdsOf(activeTrigger) : [])
+        : (root._sectionIds || []));
+      R.badge.textContent = data.badge || '专业考点';
+      R.supp.hidden = !data.external;
+      R.title.textContent = data.title || '';
 
       if (data.en) {
-        ttEn.textContent = data.en;
-        ttEn.style.display = 'block';
+        R.en.textContent = data.en;
+        R.en.style.display = 'block';
       } else {
-        ttEn.style.display = 'none';
+        R.en.style.display = 'none';
       }
 
-      ttDef.innerHTML = data.def || '';
+      R.def.innerHTML = data.def || '';
 
       // 公式：优先 KaTeX 渲染 tex，离线回退纯文本
-      ttTex.textContent = '';
+      R.tex.textContent = '';
       const texLines = data.tex ? (Array.isArray(data.tex) ? data.tex : [data.tex]) : null;
       if (texLines && window.katex) {
         texLines.forEach(line => {
           const div = document.createElement('div');
           div.className = 'tt-tex-line';
           renderTexInto(div, line);
-          ttTex.appendChild(div);
+          R.tex.appendChild(div);
         });
-        ttFormulaBox.style.display = 'flex';
+        R.formulaBox.style.display = 'flex';
       } else if (data.formula) {
         data.formula.split(/<br\s*\/?>/).forEach(line => {
           const div = document.createElement('div');
           div.className = 'tt-tex-line tt-tex-fallback';
           div.textContent = line;
-          ttTex.appendChild(div);
+          R.tex.appendChild(div);
         });
-        ttFormulaBox.style.display = 'flex';
+        R.formulaBox.style.display = 'flex';
       } else {
-        ttFormulaBox.style.display = 'none';
+        R.formulaBox.style.display = 'none';
       }
 
       // 符号释义：逐项解析公式符号并建立跨考点联动
-      if (ttSymbolsBody) {
-        ttSymbolsBody.textContent = '';
+      if (R.symbolsBody) {
+        R.symbolsBody.textContent = '';
         if (data.symbols && typeof data.symbols === 'object') {
           const symEntries = Object.entries(data.symbols);
           if (symEntries.length > 0) {
@@ -8115,9 +8224,13 @@ $$\text{估计股价}=15\times2=30\ \text{元/股}$$
                 tag.title = '点击查看关联考点：' + GLOSSARY_DB[targetKey].title;
                 tag.addEventListener('click', function(e) {
                   e.stopPropagation();
-                  renderCard(GLOSSARY_DB[targetKey], targetKey);
-                  if (activeTrigger) positionTooltip(activeTrigger);
-                  armMoveCheck();
+                  if (root === tooltip) {
+                    renderCard(GLOSSARY_DB[targetKey], targetKey);
+                    if (activeTrigger) positionTooltip(activeTrigger);
+                    armMoveCheck();
+                  } else {
+                    renderCard(GLOSSARY_DB[targetKey], targetKey, undefined, root);
+                  }
                 });
               }
 
@@ -8126,63 +8239,63 @@ $$\text{估计股价}=15\times2=30\ \text{元/股}$$
               desc.textContent = sDesc;
               row.appendChild(tag);
               row.appendChild(desc);
-              ttSymbolsBody.appendChild(row);
+              R.symbolsBody.appendChild(row);
             });
-            ttSymbolsBox.style.display = 'flex';
+            R.symbolsBox.style.display = 'flex';
           } else {
-            ttSymbolsBox.style.display = 'none';
+            R.symbolsBox.style.display = 'none';
           }
         } else {
-          ttSymbolsBox.style.display = 'none';
+          R.symbolsBox.style.display = 'none';
         }
       }
 
       if (data.rule) {
-        ttRuleBody.innerHTML = data.rule;
-        ttRuleBox.style.display = 'flex';
+        R.ruleBody.innerHTML = data.rule;
+        R.ruleBox.style.display = 'flex';
       } else {
-        ttRuleBox.style.display = 'none';
+        R.ruleBox.style.display = 'none';
       }
 
       if (data.example) {
-        ttExampleBody.textContent = data.example;
-        ttExampleBox.style.display = 'flex';
+        R.exampleBody.textContent = data.example;
+        R.exampleBox.style.display = 'flex';
       } else {
-        ttExampleBox.style.display = 'none';
+        R.exampleBox.style.display = 'none';
       }
 
       if (data.exam) {
-        ttExamBody.innerHTML = data.exam;
-        ttExamBox.style.display = 'flex';
+        R.examBody.innerHTML = data.exam;
+        R.examBox.style.display = 'flex';
       } else {
-        ttExamBox.style.display = 'none';
+        R.examBox.style.display = 'none';
       }
 
       // 同符异义辨析：仅对跨章重名符号显示，优先突出当前章节语境
-      if (ttDisambigBox && ttDisambigBody) {
+      if (R.disambigBox && R.disambigBody) {
         const hm = HOMONYM_NOTES[currentKey];
         if (hm) {
-          ttDisambigBody.textContent = '';
+          R.disambigBody.textContent = '';
           if (hm.ctx && activeSections.length) {
             const matchedSec = activeSections.find(sid => hm.ctx[sid]);
             if (matchedSec) {
               const ctxSpan = document.createElement('span');
               ctxSpan.className = 'tt-ctx-now';
               ctxSpan.textContent = hm.ctx[matchedSec];
-              ttDisambigBody.appendChild(ctxSpan);
+              R.disambigBody.appendChild(ctxSpan);
             }
           }
           const noteSpan = document.createElement('span');
           noteSpan.textContent = hm.note;
-          ttDisambigBody.appendChild(noteSpan);
-          ttDisambigBox.style.display = 'flex';
+          R.disambigBody.appendChild(noteSpan);
+          R.disambigBox.style.display = 'flex';
         } else {
-          ttDisambigBox.style.display = 'none';
+          R.disambigBox.style.display = 'none';
         }
       }
 
       // 关联考点 chips：原地换卡（支持别名归一化与去重，自动融合公式符号中的关联概念）
-      ttRelated.textContent = '';
+      R.related.textContent = '';
       const autoSymbolKeys = data.symbols ? Object.keys(data.symbols).map(s => {
         const hit = lookupSymbol(s);
         return hit ? hit.key : null;
@@ -8195,7 +8308,7 @@ $$\text{估计股价}=15\times2=30\ \text{元/股}$$
         const lbl = document.createElement('span');
         lbl.className = 'tt-related-lbl';
         lbl.textContent = '关联';
-        ttRelated.appendChild(lbl);
+        R.related.appendChild(lbl);
         uniqueRelated.forEach(k => {
           const chip = document.createElement('button');
           chip.type = 'button';
@@ -8204,15 +8317,26 @@ $$\text{估计股价}=15\times2=30\ \text{元/股}$$
           chip.setAttribute('aria-label', '查看关联考点：' + GLOSSARY_DB[k].title);
           chip.addEventListener('click', function(e) {
             e.stopPropagation();
-            renderCard(GLOSSARY_DB[k], k);
-            if (activeTrigger) positionTooltip(activeTrigger);
-            armMoveCheck();
+            if (root === tooltip) {
+              renderCard(GLOSSARY_DB[k], k);
+              if (activeTrigger) positionTooltip(activeTrigger);
+              armMoveCheck();
+            } else {
+              renderCard(GLOSSARY_DB[k], k, undefined, root);
+            }
           });
-          ttRelated.appendChild(chip);
+          R.related.appendChild(chip);
         });
-        ttRelated.style.display = 'flex';
+        R.related.style.display = 'flex';
       } else {
-        ttRelated.style.display = 'none';
+        R.related.style.display = 'none';
+      }
+
+      root._cardState = { data, key: currentKey, sectionIds: activeSections };
+      if (root !== tooltip) {
+        root.dataset.termKey = currentKey;
+        root.setAttribute('aria-label', (data.title || currentKey || '术语卡片') + '（已钉住，可拖动）');
+        clampPinnedCard(root);
       }
     }
 
@@ -8240,6 +8364,101 @@ $$\text{估计股价}=15\times2=30\ \text{元/股}$$
       tooltip.style.left = left + 'px';
       tooltip.style.top = top + 'px';
     }
+
+    let pinnedZ = 0;
+
+    function clampPinnedCard(card) {
+      const margin = 8;
+      const w = card.offsetWidth;
+      const h = card.offsetHeight;
+      let left = parseFloat(card.style.left);
+      let top = parseFloat(card.style.top);
+      if (isNaN(left)) left = margin;
+      if (isNaN(top)) top = margin;
+      const maxLeft = Math.max(margin, window.innerWidth - w - margin);
+      const maxTop = Math.max(margin, window.innerHeight - h - margin);
+      card.style.left = Math.min(Math.max(margin, left), maxLeft) + 'px';
+      card.style.top = Math.min(Math.max(margin, top), maxTop) + 'px';
+    }
+
+    function initPinnedCard(card) {
+      const header = card.querySelector('.tt-header');
+      const closeBtn = card.querySelector('.tt-close');
+      const pinBtn = card.querySelector('.tt-pin');
+      function removeCard(e) {
+        if (e) e.stopPropagation();
+        card.remove();
+      }
+      if (closeBtn) closeBtn.addEventListener('click', removeCard);
+      if (pinBtn) pinBtn.addEventListener('click', removeCard);
+      if (!header) return;
+      header.addEventListener('pointerdown', function(e) {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        if (e.target.closest('button')) return;
+        e.preventDefault();
+        card.style.zIndex = String(++pinnedZ);
+        const rect = card.getBoundingClientRect();
+        const dx = e.clientX - rect.left;
+        const dy = e.clientY - rect.top;
+        card.classList.add('is-dragging');
+        document.body.classList.add('tt-card-dragging');
+        try { header.setPointerCapture(e.pointerId); } catch (err) {}
+        function onMove(ev) {
+          const margin = 8;
+          const w = card.offsetWidth;
+          const h = card.offsetHeight;
+          const maxLeft = Math.max(margin, window.innerWidth - w - margin);
+          const maxTop = Math.max(margin, window.innerHeight - h - margin);
+          card.style.left = Math.min(Math.max(margin, ev.clientX - dx), maxLeft) + 'px';
+          card.style.top = Math.min(Math.max(margin, ev.clientY - dy), maxTop) + 'px';
+        }
+        function onEnd(ev) {
+          card.classList.remove('is-dragging');
+          document.body.classList.remove('tt-card-dragging');
+          try { header.releasePointerCapture(ev.pointerId); } catch (err) {}
+          header.removeEventListener('pointermove', onMove);
+          header.removeEventListener('pointerup', onEnd);
+          header.removeEventListener('pointercancel', onEnd);
+        }
+        header.addEventListener('pointermove', onMove);
+        header.addEventListener('pointerup', onEnd);
+        header.addEventListener('pointercancel', onEnd);
+      });
+    }
+
+    function pinCurrentCard() {
+      if (!pinnedLayer) return;
+      const state = tooltip._cardState;
+      if (!state) return;
+      let existing = null;
+      pinnedLayer.querySelectorAll('.tt-pinned').forEach(c => {
+        if (c.dataset.termKey === state.key) existing = c;
+      });
+      if (existing) {
+        existing.style.zIndex = String(++pinnedZ);
+        hideTooltip();
+        return;
+      }
+      const rect = tooltip.getBoundingClientRect();
+      const card = document.createElement('div');
+      card.className = 'term-card tt-pinned show';
+      card.setAttribute('role', 'dialog');
+      card.innerHTML = CARD_BODY_HTML;
+      card._sectionIds = state.sectionIds || [];
+      card.style.width = Math.min(rect.width, window.innerWidth - 16) + 'px';
+      card.style.left = rect.left + 'px';
+      card.style.top = rect.top + 'px';
+      pinnedLayer.appendChild(card);
+      renderCard(state.data, state.key, state.sectionIds, card);
+      clampPinnedCard(card);
+      initPinnedCard(card);
+      hideTooltip();
+    }
+
+    window.addEventListener('resize', function() {
+      if (!pinnedLayer) return;
+      pinnedLayer.querySelectorAll('.tt-pinned').forEach(clampPinnedCard);
+    });
 
     // 术语提示模式：'all'（始终显示，默认）| 'first'（每节首次）| 'off'（不显示）
     let termMode = 'all';
@@ -8349,6 +8568,7 @@ $$\text{估计股价}=15\times2=30\ \text{元/股}$$
 
     document.addEventListener('mouseover', function(e) {
       if (isTouch || awaitingMoveCheck) return;
+      if (e.target.closest('#pinned-layer')) return;
       const target = e.target.closest(TERM_SELECTOR);
       if (target && isTermTriggerActive(target)) {
         showTooltipFor(target);
@@ -8395,6 +8615,7 @@ $$\text{估计股价}=15\times2=30\ \text{元/股}$$
     }, { passive: true });
 
     document.addEventListener('click', function(e) {
+      if (e.target.closest('#pinned-layer')) return;
       const target = e.target.closest(TERM_SELECTOR);
       if (target && isTermTriggerActive(target)) {
         if (e.target.tagName.toLowerCase() === 'a') return;
@@ -8406,6 +8627,12 @@ $$\text{估计股价}=15\times2=30\ \text{元/股}$$
 
     if (ttClose) {
       ttClose.addEventListener('click', hideTooltip);
+    }
+    if (ttPin) {
+      ttPin.addEventListener('click', function(e) {
+        e.stopPropagation();
+        pinCurrentCard();
+      });
     }
 
     // F. 三模式切换与样式隔离（每节首次 / 始终显示 / 不显示）

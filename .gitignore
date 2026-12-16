@@ -1,0 +1,4 @@
+sync-map.local.json
+.sync-state.json
+__pycache__/
+*.pyc

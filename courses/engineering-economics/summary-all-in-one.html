@@ -517,7 +517,7 @@ article h4[id] {
 /* =======================================================
  * 富文本提示卡片
  * ======================================================= */
-#term-tooltip {
+.term-card {
   position: absolute;
   z-index: 10000;
   max-width: 420px;
@@ -539,7 +539,7 @@ article h4[id] {
   transform: translateY(6px);
   transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
 }
-#term-tooltip::before {
+.term-card::before {
   content: "";
   position: absolute;
   top: 0;
@@ -549,18 +549,18 @@ article h4[id] {
   border-radius: 0 0 3px 3px;
   background: linear-gradient(90deg, var(--cc-amber), var(--cc-amber-bright));
 }
-#term-tooltip.show {
+.term-card.show {
   visibility: visible;
   opacity: 1;
   transform: translateY(0);
 }
-#term-tooltip .tt-header {
+.term-card .tt-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 4px;
 }
-#term-tooltip .tt-badge {
+.term-card .tt-badge {
   display: inline-block;
   font-size: 10.5px;
   font-weight: 700;
@@ -573,7 +573,7 @@ article h4[id] {
   margin-right: 8px;
   white-space: nowrap;
 }
-#term-tooltip .tt-supp {
+.term-card .tt-supp {
   display: inline-block;
   font-size: 10px;
   font-weight: 700;
@@ -587,10 +587,10 @@ article h4[id] {
   white-space: nowrap;
 }
 /* 作者样式 display:inline-block 会压过 UA 的 [hidden]{display:none}，须显式补回 */
-#term-tooltip .tt-supp[hidden] {
+.term-card .tt-supp[hidden] {
   display: none;
 }
-#term-tooltip .tt-title {
+.term-card .tt-title {
   font-family: var(--cc-serif);
   font-weight: 700;
   color: var(--cc-ink);
@@ -598,7 +598,7 @@ article h4[id] {
   flex: 1;
   line-height: 1.35;
 }
-#term-tooltip .tt-close {
+.term-card .tt-close {
   display: none;
   background: none;
   border: none;
@@ -608,20 +608,20 @@ article h4[id] {
   padding: 0 4px;
   line-height: 1;
 }
-#term-tooltip .tt-en {
+.term-card .tt-en {
   font-size: 11.5px;
   color: var(--cc-ink-faint);
   margin-top: -2px;
   margin-bottom: 8px;
   font-style: italic;
 }
-#term-tooltip .tt-def {
+.term-card .tt-def {
   color: var(--cc-ink-soft);
   line-height: 1.6;
   margin-bottom: 8px;
   font-size: 13px;
 }
-#term-tooltip .tt-block {
+.term-card .tt-block {
   margin-top: 7px;
   padding: 7px 10px;
   border-radius: 7px;
@@ -630,7 +630,7 @@ article h4[id] {
   display: flex;
   gap: 8px;
 }
-#term-tooltip .tt-lbl {
+.term-card .tt-lbl {
   font-weight: 700;
   font-size: 11px;
   padding: 1px 6px;
@@ -640,17 +640,17 @@ article h4[id] {
   margin-top: 1px;
   letter-spacing: 0.06em;
 }
-#term-tooltip .tt-symbols {
+.term-card .tt-symbols {
   background: rgba(70, 88, 108, 0.05);
   border-left: 3px solid var(--cc-ink-soft);
   color: var(--cc-ink);
   padding: 6px 10px;
 }
-#term-tooltip .tt-symbols .tt-lbl {
+.term-card .tt-symbols .tt-lbl {
   background: rgba(70, 88, 108, 0.15);
   color: var(--cc-ink-soft);
 }
-#term-tooltip .tt-symbols-body {
+.term-card .tt-symbols-body {
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -658,12 +658,12 @@ article h4[id] {
   font-size: 11.5px;
   line-height: 1.45;
 }
-#term-tooltip .tt-sym-item {
+.term-card .tt-sym-item {
   display: inline-flex;
   align-items: baseline;
   gap: 5px;
 }
-#term-tooltip .tt-sym-tag {
+.term-card .tt-sym-tag {
   font-family: Consolas, Monaco, "Courier New", monospace;
   font-weight: 700;
   color: var(--cc-amber);
@@ -673,57 +673,57 @@ article h4[id] {
   border: 1px solid rgba(183, 121, 31, 0.25);
   font-size: 11px;
 }
-#term-tooltip .tt-sym-tag.is-link {
+.term-card .tt-sym-tag.is-link {
   cursor: pointer;
   text-decoration: underline;
   text-decoration-color: rgba(183, 121, 31, 0.5);
   transition: background 0.12s, color 0.12s;
 }
-#term-tooltip .tt-sym-tag.is-link:hover {
+.term-card .tt-sym-tag.is-link:hover {
   background: var(--cc-amber);
   color: #fff;
 }
-#term-tooltip .tt-sym-desc {
+.term-card .tt-sym-desc {
   color: var(--cc-ink-soft);
 }
-#term-tooltip .tt-formula {
+.term-card .tt-formula {
   background: var(--cc-amber-wash);
   border-left: 3px solid var(--cc-amber);
   color: var(--cc-ink);
 }
-#term-tooltip .tt-formula .tt-lbl {
+.term-card .tt-formula .tt-lbl {
   background: rgba(183, 121, 31, 0.16);
   color: var(--cc-amber);
 }
-#term-tooltip .tt-tex {
+.term-card .tt-tex {
   flex: 1;
   min-width: 0;
 }
-#term-tooltip .tt-tex-line {
+.term-card .tt-tex-line {
   margin: 2px 0;
   overflow-x: auto;
   overflow-y: hidden;
 }
-#term-tooltip .tt-tex-line .katex {
+.term-card .tt-tex-line .katex {
   font-size: 1.02em;
 }
-#term-tooltip .tt-tex-fallback {
+.term-card .tt-tex-fallback {
   font-family: Consolas, Monaco, "Courier New", monospace;
   color: var(--cc-amber);
   font-size: 12px;
   word-break: break-all;
 }
-#term-tooltip .tt-rule {
+.term-card .tt-rule {
   background: rgba(28, 43, 58, 0.045);
   border-left: 3px solid var(--cc-ink);
   color: var(--cc-ink-soft);
 }
-#term-tooltip .tt-rule .tt-lbl {
+.term-card .tt-rule .tt-lbl {
   background: rgba(28, 43, 58, 0.1);
   color: var(--cc-ink);
 }
-#term-tooltip .tt-rule b.ok,
-#term-tooltip .tt-example b.ok {
+.term-card .tt-rule b.ok,
+.term-card .tt-example b.ok {
   font-weight: 700;
   color: var(--cc-ok);
   background: var(--cc-ok-wash);
@@ -731,7 +731,7 @@ article h4[id] {
   border-radius: 4px;
   border: 1px solid rgba(47, 133, 90, 0.25);
 }
-#term-tooltip .tt-rule b.no {
+.term-card .tt-rule b.no {
   font-weight: 700;
   color: var(--cc-no);
   background: var(--cc-no-wash);
@@ -739,42 +739,42 @@ article h4[id] {
   border-radius: 4px;
   border: 1px solid rgba(192, 57, 43, 0.25);
 }
-#term-tooltip .tt-example {
+.term-card .tt-example {
   background: var(--cc-ok-wash);
   border-left: 3px solid var(--cc-ok);
   color: #2c4a3b;
 }
-#term-tooltip .tt-example .tt-lbl {
+.term-card .tt-example .tt-lbl {
   background: rgba(47, 133, 90, 0.16);
   color: var(--cc-ok);
 }
-#term-tooltip .tt-example-body {
+.term-card .tt-example-body {
   flex: 1;
   min-width: 0;
 }
-#term-tooltip .tt-exam {
+.term-card .tt-exam {
   background: #fdf6ec;
   border-left: 3px solid var(--cc-amber-bright);
   color: #6b4a17;
 }
-#term-tooltip .tt-exam .tt-lbl {
+.term-card .tt-exam .tt-lbl {
   background: rgba(217, 154, 43, 0.2);
   color: #8a5a12;
 }
-#term-tooltip .tt-disambig {
+.term-card .tt-disambig {
   background: rgba(28, 43, 58, 0.045);
   border-left: 3px solid var(--cc-ink-soft);
   color: var(--cc-ink-soft);
 }
-#term-tooltip .tt-disambig .tt-lbl {
+.term-card .tt-disambig .tt-lbl {
   background: rgba(28, 43, 58, 0.12);
   color: var(--cc-ink);
 }
-#term-tooltip .tt-disambig-body {
+.term-card .tt-disambig-body {
   flex: 1;
   min-width: 0;
 }
-#term-tooltip .tt-ctx-now {
+.term-card .tt-ctx-now {
   display: block;
   margin-bottom: 3px;
   color: var(--cc-ink);
@@ -861,7 +861,7 @@ article h4[id] {
   background: var(--cc-amber);
   color: #fff;
 }
-#term-tooltip .tt-related {
+.term-card .tt-related {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -870,13 +870,13 @@ article h4[id] {
   padding-top: 9px;
   border-top: 1px dashed var(--cc-line);
 }
-#term-tooltip .tt-related-lbl {
+.term-card .tt-related-lbl {
   font-size: 10.5px;
   font-weight: 700;
   color: var(--cc-ink-faint);
   letter-spacing: 0.08em;
 }
-#term-tooltip .tt-chip {
+.term-card .tt-chip {
   border: 1px solid rgba(183, 121, 31, 0.4);
   background: transparent;
   color: var(--cc-amber);
@@ -888,14 +888,85 @@ article h4[id] {
   transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
   font-family: var(--cc-sans);
 }
-#term-tooltip .tt-chip:hover {
+.term-card .tt-chip:hover {
   background: var(--cc-amber-wash);
   transform: translateY(-1px);
   box-shadow: 0 2px 6px rgba(183, 121, 31, 0.2);
 }
-#term-tooltip .tt-chip:focus-visible {
+.term-card .tt-chip:focus-visible {
   outline: 2px solid var(--cc-amber-bright);
   outline-offset: 1px;
+}
+
+/* 钉住浮窗：可多张并存、拖动、常驻不自动消失 */
+#pinned-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  pointer-events: none;
+}
+#pinned-layer .tt-pinned {
+  pointer-events: auto;
+  box-shadow: 0 2px 4px rgba(28, 43, 58, 0.1), 0 18px 44px rgba(28, 43, 58, 0.24);
+  animation: tt-pin-in 0.18s ease;
+}
+#pinned-layer .tt-pinned.is-dragging {
+  box-shadow: 0 3px 6px rgba(28, 43, 58, 0.12), 0 24px 56px rgba(28, 43, 58, 0.3);
+  transition: none;
+}
+#pinned-layer .tt-pinned .tt-header {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+#pinned-layer .tt-pinned.is-dragging .tt-header {
+  cursor: grabbing;
+}
+#pinned-layer .tt-pinned .tt-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+@keyframes tt-pin-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.term-card .tt-pin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  border-radius: 4px;
+  color: var(--cc-ink-faint);
+  cursor: pointer;
+  line-height: 1;
+  padding: 3px 4px;
+  margin-left: 2px;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.term-card .tt-pin:hover {
+  color: var(--cc-amber);
+  background: var(--cc-amber-wash);
+}
+.term-card .tt-pin:focus-visible {
+  outline: 2px solid var(--cc-amber-bright);
+  outline-offset: 1px;
+}
+.term-card .tt-pin svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+.term-card .tt-pin.is-pinned {
+  color: var(--cc-amber);
+  background: var(--cc-amber-wash);
+}
+body.tt-card-dragging {
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 /* =======================================================
@@ -1645,6 +1716,7 @@ body.fc-open #flashcard-modal {
 @media print {
   .reader-control-bar,
   #term-tooltip,
+  #pinned-layer,
   #term-search,
   #flashcard-modal,
   .formula-sym-btn,
@@ -1728,6 +1800,10 @@ body.fc-open #flashcard-modal {
   #term-tooltip .tt-close {
     display: block;
   }
+  #pinned-layer .tt-pinned {
+    max-width: 90vw;
+    min-width: 0;
+  }
   #term-search .ts-panel {
     width: 100vw;
   }
@@ -1745,6 +1821,7 @@ body.fc-open #flashcard-modal {
   .rc-content,
   .rc-toggle-btn,
   #term-tooltip,
+  .tt-pinned,
   #term-search .ts-panel,
   #term-search .ts-backdrop,
   #formula-sheet,
@@ -1797,12 +1874,13 @@ body.fc-open #flashcard-modal {
     <span class="rc-toggle-text">工具</span>
   </button>
 </div>
-<div id="term-tooltip" role="tooltip" aria-hidden="true">
+<div id="term-tooltip" class="term-card" role="tooltip" aria-hidden="true">
   <div class="tt-header">
     <span class="tt-badge"></span>
     <span class="tt-supp" hidden>核心补充</span>
     <span class="tt-title"></span>
-    <button class="tt-close" aria-label="关闭提示">×</button>
+    <button class="tt-close" type="button" aria-label="关闭提示">×</button>
+    <button class="tt-pin" type="button" aria-label="钉住浮窗" title="钉住浮窗（可拖动，方便对比）"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg></button>
   </div>
   <div class="tt-en"></div>
   <div class="tt-def"></div>
@@ -1814,6 +1892,7 @@ body.fc-open #flashcard-modal {
   <div class="tt-block tt-disambig"><span class="tt-lbl">易混</span><div class="tt-disambig-body"></div></div>
   <div class="tt-related"></div>
 </div>
+<div id="pinned-layer"></div>
 
 <!-- 术语速查面板 -->
 <div id="term-search" aria-hidden="true">
@@ -1973,7 +2052,7 @@ body.fc-open #flashcard-modal {
 <section id="intro">
 <h2>开篇 · 第一公理与全书版图</h2>
 
-<p><span class="term">第一公理</span>说：项目价值等于它未来各期现金流的折现值之和。写成式子：</p>
+<p><span class="term">第一公理</span>说：<mark>项目价值等于它未来各期现金流的折现值之和</mark>。写成式子：</p>
 $$PV=\sum_{i=1}^{T}\frac{CF_i}{(1+r)^i}$$
 <dl class="symbols">
   <dt>$CF_i$</dt><dd>第 $i$ 期期末项目实际流入（或流出）的现金。看的是钱，不是账面利润（第4章专门讲怎么算）。</dd>
@@ -1987,7 +2066,7 @@ $$PV=\frac{CF}{r}$$
   <dt>$CF$</dt><dd>每期相同的永续现金流。</dd>
   <dt>$\dfrac{1}{r}$</dt><dd>"每期 1 元、永远拿下去"今天值多少。$r=10\%$ 时值 10 元：存 10 元、每年利息正好 1 元，所以两者等价。</dd>
 </dl>
-<p>估值因此只剩两件事：预测分子、测准分母。估值核心可概括为<span class="term">鹦鹉估值三步曲</span>：给出现金流预测，给出折现率，再折现。第三步谁都会算，难的是前两步。第1章的<span class="mark">投融资分离定理</span>把这两件事分给两个决策：投资决策假定折现率已知、研究分子；融资决策假定现金流已知、研究分母。</p>
+<p>估值因此只剩两件事：预测分子、测准分母。估值核心可概括为<span class="term">鹦鹉估值三步曲</span>：<mark>给出现金流预测，给出折现率，再折现</mark>。第三步谁都会算，难的是前两步。第1章的<span class="mark">投融资分离定理</span>把这两件事分给两个决策：<mark>投资决策假定折现率已知、研究分子；融资决策假定现金流已知、研究分母</mark>。</p>
 
 <figure>
 <pre class="mermaid">
@@ -2092,24 +2171,24 @@ flowchart LR
 <h2>第1章 · 什么是工程经济学<span class="role">坐标系 ★</span></h2>
 <p class="prereq">承接：全书起点。输出给：第2章的投资决策 / 融资决策分工；全书"项目价值最大化"的目标假设。</p>
 
-<p>工程经济学是经济学理论在工程项目中的应用。它碰到的第一个难题是两件事缠在一起：要不要投，取决于收益能否超过成本，而成本又取决于钱怎么筹（自己出的股权和借来的债权成本不同）；反过来，只有项目本身可行，才谈得上筹钱。</p>
-<p>经济学处理这类缠绕的老办法是分开研究：供给与需求分开、个体与总体分开、效率与公平分开。照此把项目决策拆成两步，先问收益能不能超过投资成本（<span class="term">投资决策</span>），再问股权与债权各出多少（<span class="term">融资决策</span>）。这种拆法叫<span class="term">投融资分离定理</span>。它是简化分析的办法，实际上两种决策相互影响，第2章第四节和第10章会深入讨论。</p>
+<p><mark>工程经济学是经济学理论在工程项目中的应用</mark>。它碰到的第一个难题是两件事缠在一起：要不要投，取决于收益能否超过成本，而成本又取决于钱怎么筹（自己出的股权和借来的债权成本不同）；反过来，只有项目本身可行，才谈得上筹钱。</p>
+<p>经济学处理这类缠绕的老办法是分开研究：供给与需求分开、个体与总体分开、效率与公平分开。照此把项目决策拆成两步，先问收益能不能超过投资成本（<span class="term">投资决策</span>），再问股权与债权各出多少（<span class="term">融资决策</span>）。这种拆法叫<span class="term"><mark>投融资分离定理</mark></span>。它是简化分析的办法，实际上两种决策相互影响，第2章第四节和第10章会深入讨论。</p>
 
 <table>
   <thead><tr><th>经济学概念</th><th>在工程经济学里对应</th><th>对应的理由</th></tr></thead>
   <tbody>
-    <tr><td>需求</td><td>投资决策</td><td>能实现的需要才叫需求；项目通过收益成本的可行性研究，才形成资本需求</td></tr>
-    <tr><td>供给</td><td>融资决策</td><td>资本有两个来源：自有资本形成股权，借入资本形成债权；二者的配比就是融资决策</td></tr>
-    <tr><td>价格水平决定（经济学的中心问题）</td><td>项目价值评估（工程经济学的中心问题）</td><td>投资方与融资方对项目价值看法一致时的价值就是均衡价值，此时谁也无法低买高卖套利</td></tr>
+    <tr><td>需求</td><td><mark>投资决策</mark></td><td>能实现的需要才叫需求；项目通过收益成本的可行性研究，才形成资本需求</td></tr>
+    <tr><td>供给</td><td><mark>融资决策</mark></td><td>资本有两个来源：自有资本形成股权，借入资本形成债权；二者的配比就是融资决策</td></tr>
+    <tr><td>价格水平决定（经济学的中心问题）</td><td><mark>项目价值评估（工程经济学的中心问题）</mark></td><td>投资方与融资方对项目价值看法一致时的价值就是均衡价值，此时谁也无法低买高卖套利</td></tr>
     <tr><td>个体与总体</td><td>单个项目与项目集群</td><td>总预算固定时如何在子项目间分配；子项目互斥时尤其难</td></tr>
-    <tr><td>效率</td><td>项目评价</td><td><span class="term">福利经济学第一定理</span>：均衡价格下经济实现<span class="term">帕累托有效</span>，即任何一方变好都要以另一方变差为代价</td></tr>
+    <tr><td>效率</td><td><mark>项目评价</mark></td><td><span class="term">福利经济学第一定理</span>：均衡价格下经济实现<span class="term">帕累托有效</span>，即任何一方变好都要以另一方变差为代价</td></tr>
   </tbody>
 </table>
 
 <div class="box"><div class="b-h">"价格"的两层含义（后文反复出现）</div>
 <p>一是绝对值：把项目看成整体，价格就是项目总价值，对应第10章的 $V$。二是相对值：把项目拆成股权和债权，股权里 1 元钱的"价格"是股权收益率，债权里的是债权收益率，二者加权得到项目投资收益率，对应第7章起的 $r_S$、$r_B$ 和 $WACC$。</p></div>
 
-<p>本章还提出工程经济学的<span class="mark">两个核心问题</span>。第一是项目目标界定：目标若能客观量化（如价值最大），就能做定量分析；若涉及控制权收益、社会效益等难以量化的主观目标，就进入工程伦理学范畴。<mark>本书假设项目追求价值最大化这一可量化的单一目标</mark>。第二是项目价值评估，也就是鹦鹉估值三步曲。由于未来不确定，100 个评估者可能估出 100 个结果：从方法论看估值是科学，从"估"字看又是艺术；但理论上项目只有唯一的价值，分歧来自各自假设不同。</p>
+<p>本章还提出工程经济学的<span class="mark">两个核心问题</span>。第一是<mark>项目目标界定</mark>：目标若能客观量化（如价值最大），就能做定量分析；若涉及控制权收益、社会效益等难以量化的主观目标，就进入工程伦理学范畴。<mark>本书假设项目追求价值最大化这一可量化的单一目标</mark>。第二是<mark>项目价值评估，也就是鹦鹉估值三步曲</mark>。由于未来不确定，100 个评估者可能估出 100 个结果：从方法论看估值是科学，从"估"字看又是艺术；但理论上项目只有唯一的价值，分歧来自各自假设不同。</p>
 
 <p class="pitfall">"投融资分离"不等于"投资与融资无关"。分开是为了把问题变简单，第10章把分子和分母重新合起来时，正是在处理二者的相互影响。</p>
 
@@ -2118,7 +2197,7 @@ flowchart LR
 <p><strong>2. 经济学的"价格"对应工程经济学的什么？有哪两层含义？</strong>对应项目价值评估。绝对值层面是项目总价值；相对值层面是股权收益率、债权收益率及其加权。</p>
 <p><strong>3. 本书对项目目标做了什么假设？</strong>可量化的单一目标：项目价值最大化，不讨论难以量化的主观目标。</p>
 </details>
-<div class="takeaway"><div class="t-h">带走这一点</div><p>工程经济学是给工程项目定价的经济学；它借经济学"分开研究"的办法，把决策拆成投资（管现金流）和融资（管折现率）两半。</p></div>
+<div class="takeaway"><div class="t-h">带走这一点</div><p><mark>工程经济学是给工程项目定价的经济学</mark>；它借经济学"分开研究"的办法，<mark>把决策拆成投资（管现金流）和融资（管折现率）两半</mark>。</p></div>
 </section>
 
 <section id="c2">
@@ -2160,8 +2239,8 @@ flowchart LR
 <h2>第3章 · 规则的现金流结构<span class="role">折现工具 ★★</span></h2>
 <p class="prereq">承接：第2章母公式里的 $r$ 与"规则现金流"。输出给：第5章 NPV 与 EAA 用的 $PVIFA$；第8章股利折现模型（永续增长年金）；第9章有效年利率（复利）；第8章 CAPM（风险补偿）。</p>
 
-<p>为什么未来的钱要打折？核心源于两种价值。<span class="term">时间价值</span>：钱今天到手可以拿去生息，所以今天的 1 元比明年的 1 元值钱。<span class="term">风险价值</span>："高风险、高收益"有两层意思，追求高收益就得承担高风险，承担了高风险就会要求高收益。</p>
-<p>风险怎么度量？主要沿两条线索：奈特区分了可度量客观概率的"风险"和不可度量的"不确定性"（本书不严格区分，统称风险）；马科维茨用期望收益率表示收益、用方差或标准差表示风险。补偿多少？风险分两类：所有项目共同面临的<span class="term">系统性风险</span>，和单个项目特有、可以靠多样化投资分散掉的<span class="term">非系统性风险</span>。<mark>只有系统性风险需要补偿</mark>，补偿是线性的：</p>
+<p>为什么未来的钱要打折？核心源于两种价值。<span class="term">时间价值</span>：<mark>钱今天到手可以拿去生息，所以今天的 1 元比明年的 1 元值钱</mark>。<span class="term">风险价值</span>：<mark>"高风险、高收益"有两层意思，追求高收益就得承担高风险，承担了高风险就会要求高收益</mark>。</p>
+<p>风险怎么度量？主要沿两条线索：奈特区分了可度量客观概率的"风险"和不可度量的"不确定性"（本书不严格区分，统称风险）；马科维茨用期望收益率表示收益、用方差或标准差表示风险。补偿多少？风险分两类：<mark>所有项目共同面临的<span class="term">系统性风险</span>，和单个项目特有、可以靠多样化投资分散掉的<span class="term">非系统性风险</span></mark>。<mark>只有系统性风险需要补偿</mark>，补偿是线性的：</p>
 $$r_i=r_f+\beta_i(r_m-r_f)$$
 <dl class="symbols">
   <dt>$r_i$</dt><dd>项目 $i$ 要求的期望收益率，即它的折现率。</dd>
@@ -2175,13 +2254,13 @@ $$r_i=r_f+\beta_i(r_m-r_f)$$
 <table>
   <thead><tr><th>方式</th><th>终值公式</th><th>含义</th><th>例 3-3 / 3-5：1 万元、5%、3 年</th></tr></thead>
   <tbody>
-    <tr><td><span class="term">单利</span></td><td>$FV=PV(1+rT)$</td><td>只有本金生息，利息不再生息（若永续求和会调和发散，故学术与估值不用）</td><td>11,500 元</td></tr>
-    <tr><td><span class="term">复利</span></td><td>$FV=PV(1+r)^T$</td><td>每期利息并入本金继续生息；<mark>本书默认复利</mark></td><td>11,576.25 元</td></tr>
-    <tr><td><span class="term">连续复利</span></td><td>$FV=PV\,e^{rT}$</td><td>计息间隔无限缩短时复利的极限</td><td>11,618.34 元</td></tr>
+    <tr><td><span class="term">单利</span></td><td>$FV=PV(1+rT)$</td><td><mark>只有本金生息，利息不再生息</mark>（若永续求和会调和发散，故学术与估值不用）</td><td>11,500 元</td></tr>
+    <tr><td><span class="term">复利</span></td><td>$FV=PV(1+r)^T$</td><td><mark>每期利息并入本金继续生息</mark>；<mark>本书默认复利</mark></td><td>11,576.25 元</td></tr>
+    <tr><td><span class="term">连续复利</span></td><td>$FV=PV\,e^{rT}$</td><td><mark>计息间隔无限缩短时复利的极限</mark></td><td>11,618.34 元</td></tr>
   </tbody>
 </table>
 <h3 id="c3-ear">有效年利率（EAR）与报价名义利率换算</h3>
-<p>实务合同与银行贷款中常给出<strong>报价名义利率（Nominal Rate $r$）</strong>，但当一年内计息频次 $m > 1$（如按半年、季度、按月甚至连续复利）时，利息利滚利会导致借款人实际承担的成本或投资者实际取得的回报显著高于名义利率。必须换算为统一口径的<strong>有效年利率（EAR, Effective Annual Rate）</strong>：</p>
+<p>实务合同与银行贷款中常给出<strong>报价名义利率（Nominal Rate $r$）</strong>，但当一年内计息频次 $m > 1$（如按半年、季度、按月甚至连续复利）时，利息利滚利会导致借款人实际承担的成本或投资者实际取得的回报显著高于名义利率。必须换算为统一口径的<strong><mark>有效年利率（EAR, Effective Annual Rate）</mark></strong>：</p>
 
 <table>
   <thead><tr><th>计息方式</th><th>换算公式</th><th>数学极限与说明</th><th>典型场景实例（报价年利率 12%）</th></tr></thead>
@@ -2189,7 +2268,7 @@ $$r_i=r_f+\beta_i(r_m-r_f)$$
     <tr>
       <td><strong>离散复利</strong><br>（每年计息 $m$ 次）</td>
       <td>$$EAR = \left(1 + \frac{r}{m}\right)^m - 1$$</td>
-      <td>周期实际利率为 $i = r/m$；计息期数越密集，$EAR$ 越大</td>
+      <td>周期实际利率为 $i = r/m$；<mark>计息期数越密集，$EAR$ 越大</mark></td>
       <td>
         • 按半年计息（$m=2$）：$EAR = (1+6\%)^2 - 1 = 12.36\%$<br>
         • 按月度计息（$m=12$）：$EAR = (1+1\%)^{12} - 1 \approx 12.68\%$
@@ -2211,36 +2290,44 @@ $$r_i=r_f+\beta_i(r_m-r_f)$$
 
 <h3>底层推导：高中等比数列如何推出一切规则现金流</h3>
 <details class="quiz"><summary>公式推导：等比数列求和 → 年金现值 / 终值、永续年金、增长年金</summary>
-<p>大学工程经济学所有的规则现金流折现公式，<strong>底层全部来自高中的等比数列求和公式</strong>，无需死记硬背复杂步骤：</p>
+<p>大学工程经济学里所有规则现金流的折现公式，<strong>底层全部来自等比数列求和公式</strong>。下面先把高中公式自己推一遍，再逐一代入，不用死记硬背。</p>
 <div class="box">
-  <div class="b-h">高中基石：等比数列求和公式</div>
-  <p>首项为 $a_1$、公比为 $q$ 的前 $n$ 项和为：$S_n = \dfrac{a_1(1-q^n)}{1-q}$。当 $|q| &lt; 1$ 且 $n \to \infty$ 时，无穷等比数列之和极限为：$S_{\infty} = \dfrac{a_1}{1-q}$。</p>
+  <div class="b-h">第一步：等比数列求和公式是怎么来的</div>
+  <p>设首项为 $a_1$、公比为 $q$，前 $n$ 项和 $S_n = a_1 + a_1 q + \dots + a_1 q^{n-1}$。两边同乘 $q$ 得 $qS_n = a_1 q + a_1 q^2 + \dots + a_1 q^n$。两式相减，中间项全部抵消：</p>
+  $$(1-q)S_n = a_1 - a_1 q^n = a_1(1-q^n)$$
+  <p>当 $q \ne 1$ 时，两边除以 $1-q$ 得：</p>
+  $$S_n = \frac{a_1(1-q^n)}{1-q}$$
+  <p>当 $q = 1$ 时，每一项都等于 $a_1$，直接有 $S_n = n a_1$。当 $|q| &lt; 1$ 且 $n \to \infty$ 时，$q^n \to 0$，无穷等比数列收敛于：</p>
+  $$S_{\infty} = \frac{a_1}{1-q}$$
 </div>
 
 <ol>
-  <li><strong>普通年金现值推导</strong>：每年末收入 $C$，折现回今天是一串现金流之和：
+  <li><strong>普通年金现值推导（每年末收入 $C$，共 $T$ 年）</strong>：把每笔现金流分别折现回第 0 期，再相加：
   $$PV = \frac{C}{1+r} + \frac{C}{(1+r)^2} + \dots + \frac{C}{(1+r)^T}$$
-  这正是一个首项 $a_1 = \dfrac{C}{1+r}$、公比 $q = \dfrac{1}{1+r}$、项数为 $T$ 的等比数列。套用高中求和公式：
+  这是首项 $a_1 = \dfrac{C}{1+r}$、公比 $q = \dfrac{1}{1+r}$、项数 $T$ 的等比数列。套用上面的求和公式：
   $$PV = \frac{\frac{C}{1+r}\left[1 - \left(\frac{1}{1+r}\right)^T\right]}{1 - \frac{1}{1+r}} = \frac{\frac{C}{1+r}\left[1 - (1+r)^{-T}\right]}{\frac{r}{1+r}} = \frac{C}{r}\left[1 - (1+r)^{-T}\right] = C \cdot \frac{1 - (1+r)^{-T}}{r}$$
-  式中去除现金流 $C$ 后的因子 $\dfrac{1 - (1+r)^{-T}}{r}$ 即为<strong>年金现值系数 $PVIFA(r,T)$</strong>。</li>
+  分子分母同乘 $(1+r)$ 后，分母中的 $1+r$ 正好与首项分母约掉，得到 $PV = C \cdot \dfrac{1-(1+r)^{-T}}{r}$，其中 $\dfrac{1-(1+r)^{-T}}{r}$ 就是<strong>年金现值系数 $PVIFA(r,T)$</strong>。</li>
 
-  <li><strong>永续年金现值推导</strong>：当支付永远持续（$T \to \infty$）时，由于折现率 $r &gt; 0$，公比 $q = \dfrac{1}{1+r} &lt; 1$，其 $T$ 次方趋于零，公式直接化简为：
-  $$PV = \frac{a_1}{1-q} = \frac{\frac{C}{1+r}}{1 - \frac{1}{1+r}} = \frac{C}{r}$$
+  <li><strong>永续年金现值推导（$T \to \infty$）</strong>：因为 $r &gt; 0$，公比 $q = \dfrac{1}{1+r} \in (0,1)$，所以 $\left(\dfrac{1}{1+r}\right)^T \to 0$，年金现值公式中的 $[1-(1+r)^{-T}] \to 1$：
+  $$PV = \frac{C}{r}$$
+  也可用“一期递归”验证：站在第 1 期末看，永续年金的价值仍是 $PV$，所以今天的价值等于一年后的 $C+PV$ 按 $r$ 折现：
+  $$PV = \frac{C + PV}{1+r} \;\Longrightarrow\; (1+r)PV = C + PV \;\Longrightarrow\; rPV = C \;\Longrightarrow\; PV = \frac{C}{r}$$
   这就是第2章反复出现的第一公式。</li>
 
-  <li><strong>年金终值推导</strong>：每年末存入 $C$ 元，到第 $T$ 年末算账户本利和总额。最后一笔刚存入无利息为 $C$，倒数第二笔计息 1 期为 $C(1+r)$，……第一笔计息 $T-1$ 期为 $C(1+r)^{T-1}$：
+  <li><strong>年金终值推导（每年末存入 $C$，第 $T$ 年末本利和）</strong>：最后一笔刚存入，计息 0 期，终值为 $C$；倒数第二笔计息 1 期，终值 $C(1+r)$；……第一笔计息 $T-1$ 期，终值 $C(1+r)^{T-1}$。把它们倒序相加：
   $$FV = C + C(1+r) + C(1+r)^2 + \dots + C(1+r)^{T-1}$$
-  首项 $a_1 = C$、公比 $q = 1+r$。套用高中求和公式：
-  $$FV = \frac{C\left[(1+r)^T - 1\right]}{(1+r) - 1} = C \cdot \frac{(1+r)^T - 1}{r}$$
-  后面的因子即为<strong>年金终值系数 $FVIFA(r,T)$</strong>。</li>
+  这是首项 $a_1 = C$、公比 $q = 1+r$、项数 $T$ 的等比数列，套用求和公式时把分母 $1-(1+r)=-r$ 的负号一并约掉：
+  $$FV = \frac{C\left[1-(1+r)^T\right]}{1-(1+r)} = \frac{C\left[(1+r)^T - 1\right]}{r} = C \cdot \frac{(1+r)^T - 1}{r}$$
+  其中 $\dfrac{(1+r)^T-1}{r}$ 为<strong>年金终值系数 $FVIFA(r,T)$</strong>。它与年金现值也自洽：$PV(1+r)^T = C\dfrac{1-(1+r)^{-T}}{r}(1+r)^T = C\dfrac{(1+r)^T-1}{r}=FV$。</li>
 
-  <li><strong>增长年金推导（有限期与永续 Gordon 模型）</strong>：首期现金流为 $C_1$，此后每期增长 $g$。各期折现首项 $a_1 = \dfrac{C_1}{1+r}$，公比 $q = \dfrac{1+g}{1+r}$。
+  <li><strong>增长年金推导（有限期 $T$ 与永续 Gordon 模型）</strong>：首期现金流为 $C_1$，此后每期增长 $g$，第 $t$ 期现金流为 $C_1(1+g)^{t-1}$。折现到期初为 $\dfrac{C_1(1+g)^{t-1}}{(1+r)^t}$，这是首项 $a_1 = \dfrac{C_1}{1+r}$、公比 $q = \dfrac{1+g}{1+r}$ 的等比数列。
   <ul>
-    <li><strong>有限期 $T$ 期</strong>：套用等比数列求和公式（当 $r \ne g$ 时）：
-    $$PV = \frac{\frac{C_1}{1+r}\left[1 - \left(\frac{1+g}{1+r}\right)^T\right]}{1 - \frac{1+g}{1+r}} = \frac{C_1}{r - g}\left[1 - \left(\frac{1+g}{1+r}\right)^T\right]$$
-    （注：若 $r = g$，公比为 1，现金流增长效应与时间折现效应发生完全对冲，每期贴现到期初的价值均恒等于 $\frac{C_1}{1+r}$，公式退化为常数乘法：$PV = \frac{T \cdot C_1}{1+r}$。常规分母 $(r-g)=0$ 除零失效，必须切换为此退化式）。</li>
-    <li><strong>永续期 $T \to \infty$（Gordon 模型）</strong>：只要 $r &gt; g$（公比 $q &lt; 1$），上式中 $\left(\frac{1+g}{1+r}\right)^T \to 0$，直接收敛为经典第一公式变体：
-    $$PV = \frac{C_1}{r - g}$$</li>
+    <li><strong>有限期 $T$ 期（$r \ne g$）</strong>：代入求和公式并化简分母 $1 - \dfrac{1+g}{1+r} = \dfrac{r-g}{1+r}$：
+    $$PV = \frac{\frac{C_1}{1+r}\left[1 - \left(\frac{1+g}{1+r}\right)^T\right]}{\frac{r-g}{1+r}} = \frac{C_1}{r - g}\left[1 - \left(\frac{1+g}{1+r}\right)^T\right]$$
+    若 $r = g$，公比 $q=1$，每期贴现到期初的价值都等于 $\dfrac{C_1}{1+r}$，$T$ 项相加为 $PV = \dfrac{T \cdot C_1}{1+r}$（此时不能用 $r-g$ 作分母）。</li>
+    <li><strong>永续期（$T \to \infty$，Gordon 模型）</strong>：只要 $r &gt; g$，就有 $0 &lt; q = \dfrac{1+g}{1+r} &lt; 1$，于是 $q^T \to 0$，括号项趋于 1：
+    $$PV = \frac{C_1}{r - g}$$
+    若 $r \le g$，公比 $q \ge 1$，级数发散，模型不成立（现实中也意味着增长率不可能长期高于折现率）。</li>
   </ul></li>
 </ol>
 </details>
@@ -2248,11 +2335,11 @@ $$r_i=r_f+\beta_i(r_m-r_f)$$
 <h3>其他形式年金：即付年金与递延年金</h3>
 <p>除普通年金（期末等额付款）外，试卷中常考另外两类重要变体：</p>
 <ul>
-  <li><strong>即付年金（先付年金 / 预付年金，期初付款）</strong>：各期款项均在期初发生，比普通年金少折现 1 期（或多生息 1 期），因此其现值和终值公式均在普通年金基础上严格乘以 $(1+r)$：
+  <li><strong>即付年金（先付年金 / 预付年金，期初付款）</strong>：<mark>各期款项均在期初发生，比普通年金少折现 1 期（或多生息 1 期）</mark>，因此其现值和终值公式均在普通年金基础上严格乘以 $(1+r)$：
   $$PV_{\text{即付}} = PV_{\text{普通}} \times (1+r) = C \cdot PVIFA(r, T) \cdot (1+r)$$
   $$FV_{\text{即付}} = FV_{\text{普通}} \times (1+r) = C \cdot FVIFA(r, T) \cdot (1+r)$$
   （系数查表等价记号：即付年金现值期数减 1 系数加 1，终值期数加 1 系数减 1）。</li>
-  <li><strong>递延年金（延期付款）</strong>：前 $m$ 期无现金流（递延期），自第 $m+1$ 期至第 $m+n$ 期连续支付 $n$ 期等额款项 $C$：
+  <li><strong>递延年金（延期付款）</strong>：<mark>前 $m$ 期无现金流（递延期）</mark>，自第 $m+1$ 期至第 $m+n$ 期连续支付 $n$ 期等额款项 $C$：
   <ul>
     <li><em>两段折现法</em>：先按普通年金折现到递延期末（第 $m$ 期末），再用复利现值系数贴回期初：$PV = C \cdot PVIFA(r, n) \cdot PVIF(r, m)$；</li>
     <li><em>两期相减法</em>：看作 $m+n$ 期大年金扣减前 $m$ 期空白年金：$PV = C \cdot [PVIFA(r, m+n) - PVIFA(r, m)]$；</li>
@@ -2384,7 +2471,7 @@ $$r_i=r_f+\beta_i(r_m-r_f)$$
 <p>当现金流按固定比率 $g$ 增长时：</p>
 <ul>
   <li><strong>永续增长年金公式</strong>：$PV = \dfrac{C_1}{r - g}$。分母的增长率 $g$ 抵消了部分折现率 $r$，因此估值比普通永续年金更高。</li>
-  <li><strong>为什么永续期增长率 $g$ 一般只能取 2%~3% 的低速水平？</strong>在企业估值与股利折现模型（DDM）中，永续期的增长率假定是企业能够永远持续下去的速度。现实中，任何企业的长期复合增速都不可能超过一个经济体的长期潜在名义 GDP 增速（通常以长期国债无风险利率 $r_f$ 为天花板，在成熟经济体一般保守取 2%~3% 的通胀或低速增长水平）。若在 Excel 估值模型里填入 $g = 5\%$，数学上意味着假以时日，这家企业创造的财富将超越整个国家的 GDP 甚至全球经济总量，模型即刻宣告失真。</li>
+  <li><strong>为什么永续期增长率 $g$ 一般只能取 2%~3% 的低速水平？</strong>在企业估值与股利折现模型（DDM）中，永续期的增长率假定是企业能够永远持续下去的速度。现实中，<mark>任何企业的长期复合增速都不可能超过一个经济体的长期潜在名义 GDP 增速</mark>（通常以长期国债无风险利率 $r_f$ 为天花板，在成熟经济体一般保守取 2%~3% 的通胀或低速增长水平）。若在 Excel 估值模型里填入 $g = 5\%$，数学上意味着假以时日，这家企业创造的财富将超越整个国家的 GDP 甚至全球经济总量，模型即刻宣告失真。</li>
 </ul>
 
 <h3>Excel 财务函数场景速查（一分钟上手）</h3>
@@ -2443,7 +2530,7 @@ $$r_i=r_f+\beta_i(r_m-r_f)$$
 <h2>第4章 · 经营现金流量预测基础<span class="role">算分子 ★★</span></h2>
 <p class="prereq">承接：第2章母公式的分子 $CF$。输出给：第5章所有指标的输入；第6章盈亏平衡中的 $OCF$ 表达式；第7、10章永续情形下 $OCF=EBIT(1-t)$。</p>
 
-<p>要折现的是钱，不是利润。会计利润按权责发生制记账，里面有不付现的费用（折旧、摊销），也有收入确认和收款不同步的问题。工程经济学用<strong>管理用财务报表</strong>，核心是<span class="term">经营现金流量</span>，即项目生产运营自身创造的现金。它和传统现金流量表里的"经营活动产生的现金流量"不同：后者不含生产性资产投资。</p>
+<p><mark>要折现的是钱，不是利润</mark>。会计利润按权责发生制记账，里面有不付现的费用（折旧、摊销），也有收入确认和收款不同步的问题。工程经济学用<strong>管理用财务报表</strong>，核心是<mark><span class="term">经营现金流量</span>，即项目生产运营自身创造的现金</mark>。它和传统现金流量表里的"经营活动产生的现金流量"不同：<mark>后者不含生产性资产投资</mark>。</p>
 
 <p>先定几个层层递进的利润口径：</p>
 $$EBITDA=\text{营业收入}-\text{营业成本}-\text{销售费用}-\text{管理费用}-\text{研发费用}$$
@@ -2455,14 +2542,14 @@ $$OCF=EBIT(1-t)+D+A-\Delta NWC-Capex$$
   <thead><tr><th>项</th><th>是什么</th><th>为什么这样加减</th></tr></thead>
   <tbody>
     <tr><td>$EBIT(1-t)$</td><td>$NOPAT$</td><td>经营本身赚的税后利润；用 $EBIT$ 而不是 $EBIT-I$，所以不受负债多少影响</td></tr>
-    <tr><td>$+D+A$</td><td>加回折旧、摊销</td><td>计算利润时扣过，但并没有付出现金，还原现金时要加回；它们扣在税前，已经让税变少了</td></tr>
-    <tr><td>$-\Delta NWC$</td><td>减经营营运资本增加</td><td>业务扩张时垫进存货、应收账款的钱，是实打实的现金流出</td></tr>
+    <tr><td>$+D+A$</td><td>加回折旧、摊销</td><td><mark>计算利润时扣过，但并没有付出现金，还原现金时要加回</mark>；它们扣在税前，已经让税变少了</td></tr>
+    <tr><td>$-\Delta NWC$</td><td>减经营营运资本增加</td><td><mark>业务扩张时垫进存货、应收账款的钱，是实打实的现金流出</mark></td></tr>
     <tr><td>$-Capex$</td><td>减资本支出</td><td>买设备、厂房、专利的现金当期就付出去了，利润表却只分期计提折旧</td></tr>
   </tbody>
 </table>
 
 <h3 id="c4-ocf">税盾：折旧、摊销、利息都能少交税，为何只有利息不进 OCF</h3>
-<p>折旧、摊销和利息都在税前扣除，都能让税变少，统称为<span class="term">税盾效应</span>。但计算 $OCF$ 时折旧摊销加回、利息不扣，主要有三点理由：没有负债的项目，用 $NOPAT$ 还是用 $NI$ 算出的 $OCF$ 一样；折旧摊销只是账面处理，现金还在项目里，利息却要实际付给债权人，属于财务费用；扣完折旧摊销后的 $EBIT$，除了交税，是在债权人和股东之间分配的，债权价值和股权价值一起构成项目价值。<mark>利息归融资决策，它的影响体现在折现率上。</mark></p>
+<p>折旧、摊销和利息都在税前扣除，都能让税变少，统称为<span class="term">税盾效应</span>。但计算 $OCF$ 时折旧摊销加回、利息不扣，主要有三点理由：没有负债的项目，用 $NOPAT$ 还是用 $NI$ 算出的 $OCF$ 一样；<mark>折旧摊销只是账面处理，现金还在项目里，利息却要实际付给债权人，属于财务费用</mark>；扣完折旧摊销后的 $EBIT$，除了交税，是在债权人和股东之间分配的，债权价值和股权价值一起构成项目价值。<mark>利息归融资决策，它的影响体现在折现率上。</mark></p>
 
 <p class="pitfall">如果在 $OCF$ 里扣了利息，又用含债务成本的 $WACC$ 去折现，债务成本就被算了两次，项目价值被低估。分子不扣利息、分母体现债务，二者分工不能交叉。</p>
 
@@ -2488,9 +2575,9 @@ $$OCF=EBIT(1-t)+D+A-\Delta NWC-Capex$$
 <table>
   <thead><tr><th>准则</th><th>处理规则</th><th>判断理由与典型题型陷阱</th></tr></thead>
   <tbody>
-    <tr><td><strong>沉没成本</strong></td><td><mark>坚决不计入</mark></td><td>过去已经发生且无法收回的成本（如前期发生的市场调研费、研发论证费、可行性研究咨询费）。无论本项目投还是不投，这笔钱都无法挽回，不属于增量现金流。</td></tr>
-    <tr><td><strong>机会成本</strong></td><td><mark>必须计入流出</mark></td><td>将现有闲置资源（如企业自有的闲置厂房、土地或设备）用于本项目时，所丧失的潜在最优替代收益（如对外出租的租金或当期公允变现收入），必须计为现金流出。</td></tr>
-    <tr><td><strong>附带效应 / 侵蚀</strong></td><td><mark>必须计入扣减</mark></td><td>新项目上线抢夺了企业现有老产品的客户（自相残杀侵蚀效应），导致老产品净现金流减少的部分，必须作为新项目的现金流出；反之若带动老产品增销（协同效应），则计为现金流入。</td></tr>
+    <tr><td><strong>沉没成本</strong></td><td><mark>坚决不计入</mark></td><td><mark>过去已经发生且无法收回的成本</mark>（如前期发生的市场调研费、研发论证费、可行性研究咨询费）。无论本项目投还是不投，这笔钱都无法挽回，不属于增量现金流。</td></tr>
+    <tr><td><strong>机会成本</strong></td><td><mark>必须计入流出</mark></td><td>将现有闲置资源（如企业自有的闲置厂房、土地或设备）用于本项目时，<mark>所丧失的潜在最优替代收益</mark>（如对外出租的租金或当期公允变现收入），必须计为现金流出。</td></tr>
+    <tr><td><strong>附带效应 / 侵蚀</strong></td><td><mark>必须计入扣减</mark></td><td><mark>新项目上线抢夺了企业现有老产品的客户（自相残杀侵蚀效应），导致老产品净现金流减少的部分，必须作为新项目的现金流出</mark>；反之若带动老产品增销（协同效应），则计为现金流入。</td></tr>
     <tr><td><strong>口径匹配原则</strong></td><td><mark>折现率与现金流口径一致</mark></td><td>名义现金流必须用名义折现率折现，实际现金流必须用实际折现率折现；税后现金流配税后折现率。</td></tr>
   </tbody>
 </table>
@@ -2531,15 +2618,15 @@ $$\text{税后残值净流入} = Sal - (Sal - BV) \times t = Sal(1-t) + BV \time
 <table>
   <thead><tr><th>指标</th><th>公式</th><th>符号与含义</th><th>决策规则</th><th>特点</th></tr></thead>
   <tbody>
-    <tr><td><span class="term">净现值</span></td><td>$NPV=\sum_{i=1}^{T}\dfrac{OCF_i}{(1+r)^i}-C_0$</td><td>未来现金流现值减初始投资，即投资多创造的价值，单位是元</td><td>$NPV&gt;0$ 接受</td><td>绝对值；给定 $r$ 时结果唯一；投资决策<mark>"第一法则"</mark></td></tr>
-    <tr><td><span class="term">内部收益率</span></td><td>令 $\sum_{i=1}^{T}\dfrac{OCF_i}{(1+IRR)^i}-C_0=0$，解出 $IRR$</td><td>让 $NPV$ 恰为 0 的折现率，只取决于现金流结构，与 $r$ 无关</td><td>投资项目：$IRR&gt;r$ 接受</td><td>相对值；有四个问题（见下）</td></tr>
-    <tr><td><span class="term">盈利倍数</span></td><td>$PI=\dfrac{PV}{C_0}$</td><td>现值与初始投资之比；$NPV$ 是二者之差</td><td>$PI&gt;1$ 接受（等价于 $NPV&gt;0$）</td><td>相对值；结果唯一，但依赖 $r$</td></tr>
+    <tr><td><span class="term">净现值</span></td><td>$NPV=\sum_{i=1}^{T}\dfrac{OCF_i}{(1+r)^i}-C_0$</td><td><mark>未来现金流现值减初始投资，即投资多创造的价值，单位是元</mark></td><td>$NPV&gt;0$ 接受</td><td>绝对值；<mark>给定 $r$ 时结果唯一</mark>；投资决策<mark>"第一法则"</mark></td></tr>
+    <tr><td><span class="term">内部收益率</span></td><td>令 $\sum_{i=1}^{T}\dfrac{OCF_i}{(1+IRR)^i}-C_0=0$，解出 $IRR$</td><td><mark>让 $NPV$ 恰为 0 的折现率，只取决于现金流结构，与 $r$ 无关</mark></td><td>投资项目：$IRR&gt;r$ 接受</td><td>相对值；有四个问题（见下）</td></tr>
+    <tr><td><span class="term">盈利倍数</span></td><td>$PI=\dfrac{PV}{C_0}$</td><td><mark>现值与初始投资之比；$NPV$ 是二者之差</mark></td><td>$PI&gt;1$ 接受（等价于 $NPV&gt;0$）</td><td>相对值；结果唯一，但依赖 $r$</td></tr>
     <tr><td><span class="term">回收期</span></td><td>$PP=(h-1)+\dfrac{|AOCF(h-1)|}{OCF_h}$</td><td>$AOCF(h)$ 是到第 $h$ 年的累计 $OCF$ 减 $C_0$；$h$ 是它首次转正的年份；分数项是最后那一年用了几分之一</td><td>$PP$ 小于要求的年限 $a$ 接受</td><td>只看回本快慢</td></tr>
     <tr><td><span class="term">动态投资回收期</span></td><td>$DPP=(h-1)+\dfrac{|ADCF(h-1)|}{DCF_h}$</td><td>各期现金流先折现为 $DCF_i=\dfrac{OCF_i}{(1+r)^i}$，$ADCF$ 为累计折现值，$h$ 为其首年转正年份</td><td>$DPP$ 小于要求年限接受</td><td>考虑资金时间价值</td></tr>
   </tbody>
 </table>
 <p><strong>例 5-8 / 5-10</strong>（第4章的六年项目，$r=10\%$）：$PV=4{,}868{,}245$ 元，$PI = \dfrac{4{,}868{,}245}{3{,}080{,}000} \approx 1.58$；累计 $OCF$ 第 3 年为 $-661{,}040$、第 4 年为 $454{,}114$，所以 $PP=3+\dfrac{661040}{1115154}\approx3.59$ 年。</p>
-<p>回收期有三点不足：不看回收期之后的现金流（例 5-11：两项目各投 300 万，回收期 2.5 年的项目 1 胜过 3.125 年的项目 2，但项目 2 第 4、5 年现金流高得多）；要求的年限 $a$ 由人主观设定；不考虑时间价值，可以改用折现回收期 $DPP$。周期长的运输、制造、基础设施项目一般不以它为主要指标，对环境变化敏感的 IT 项目常用。</p>
+<p>回收期有三点不足：<mark>不看回收期之后的现金流</mark>（例 5-11：两项目各投 300 万，回收期 2.5 年的项目 1 胜过 3.125 年的项目 2，但项目 2 第 4、5 年现金流高得多）；<mark>要求的年限 $a$ 由人主观设定</mark>；<mark>不考虑时间价值</mark>，可以改用折现回收期 $DPP$。周期长的运输、制造、基础设施项目一般不以它为主要指标，对环境变化敏感的 IT 项目常用。</p>
 
 <div class="box"><div class="b-h">手算必备：试错线性内插法（Interpolation）</div>
 <p>手算求 IRR 及债券到期收益率 YTM 无法直接反解，必须通过试错插值法逼近：</p>
@@ -2548,21 +2635,21 @@ $$r = r_1 + \frac{NPV_1}{NPV_1 - NPV_2} \times (r_2 - r_1)$$
 
 <h3 id="c5-irr">IRR 的四个问题</h3>
 <ol>
-  <li><strong>不区分投资与融资。</strong>投资项目 $(-200,110,121)$ 与融资项目 $(200,-110,-121)$ 的 $IRR$ 都是 10%（例 5-5）。$r=8\%$ 时前者 $NPV=5.59$、后者 $-5.59$。<mark>融资项目的规则反过来：$IRR&lt;r$ 才接受。</mark></li>
-  <li><strong>可能有多个。</strong>矿产开发项目 $(-200,500,-312)$ 的现金流符号变了两次，得到 $IRR_1=20\%$、$IRR_2=30\%$（例 5-6），规则失效；而 $NPV$ 给定 $r$ 时唯一，$r$ 在 20%–30% 之间时 $NPV&gt;0$。符号只变一次时 $IRR$ 唯一。</li>
-  <li><strong>可能不存在。</strong>$(-500,1800,-1700)$ 对应 $5x^2-8x+4=0$，无实数解，无论 $r$ 取多少 $NPV$ 都为负（例 5-7）。</li>
-  <li><strong>可能与 NPV 冲突。</strong>$IRR$ 是相对值、$NPV$ 是绝对值，比较互斥项目时可能结论相反，见下文。</li>
+  <li><strong><mark>不区分投资与融资</mark>。</strong>投资项目 $(-200,110,121)$ 与融资项目 $(200,-110,-121)$ 的 $IRR$ 都是 10%（例 5-5）。$r=8\%$ 时前者 $NPV=5.59$、后者 $-5.59$。<mark>融资项目的规则反过来：$IRR&lt;r$ 才接受。</mark></li>
+  <li><strong><mark>可能有多个</mark>。</strong>矿产开发项目 $(-200,500,-312)$ 的现金流符号变了两次，得到 $IRR_1=20\%$、$IRR_2=30\%$（例 5-6），规则失效；而 $NPV$ 给定 $r$ 时唯一，$r$ 在 20%–30% 之间时 $NPV&gt;0$。<mark>符号只变一次时 $IRR$ 唯一</mark>。</li>
+  <li><strong><mark>可能不存在</mark>。</strong>$(-500,1800,-1700)$ 对应 $5x^2-8x+4=0$，无实数解，无论 $r$ 取多少 $NPV$ 都为负（例 5-7）。</li>
+  <li><strong><mark>可能与 NPV 冲突</mark>。</strong>$IRR$ 是相对值、$NPV$ 是绝对值，比较互斥项目时可能结论相反，见下文。</li>
 </ol>
 <p>实务中有一种修正 $IRR$：用某个折现率先把相邻的正负现金流合并成正值，保证只有一个解，但这让 $IRR$ 失去了"只取决于现金流"的本义。</p>
 
 <div class="box"><div class="b-h">修正内部收益率（MIRR）</div>
-<p>为克服常规 IRR 的多根问题与不合理的再投资假设，<strong>修正内部收益率（MIRR）</strong>将项目未来的全部现金流出按融资成本贴现到期初，将未来的全部现金流入按资本成本（再投资率）复利滚存到期末终值 $FV$，求解单一折现率使期初流出现值等于期末流入终值：$PV(\text{流出}) = \dfrac{FV(\text{流入})}{(1+MIRR)^T}$。MIRR 解唯一且消除了虚高的再投资假设。</p></div>
+<p>为克服常规 IRR 的多根问题与不合理的再投资假设，<strong>修正内部收益率（MIRR）</strong>将项目未来的全部现金流出按融资成本贴现到期初，将未来的全部现金流入按资本成本（再投资率）复利滚存到期末终值 $FV$，求解单一折现率使期初流出现值等于期末流入终值：$PV(\text{流出}) = \dfrac{FV(\text{流入})}{(1+MIRR)^T}$。<mark>MIRR 解唯一且消除了虚高的再投资假设</mark>。</p></div>
 
 <div class="box"><div class="b-h">理论辨析：NPV 与 IRR 再投资收益率假设差异（简答题核心得分点）</div>
 <p>两者冲突的深层经济学根源在于<strong>对项目存续期内中间现金流再投资能力的隐含假设不同</strong>：</p>
 <ul>
-  <li><strong>NPV 指标</strong>：假定中间现金流能够按<strong>资本成本（基准折现率 $r$）</strong>进行再投资。由于资本市场中随时可以按市场利率获取资金或投资同等风险资产，这个再投资假设完全符合资本市场机会成本，理论上真实客观、现实可行。</li>
-  <li><strong>IRR 指标</strong>：隐含假定中间现金流能够按<strong>该项目自身的超高内部收益率 $IRR$</strong> 继续滚动再投资。现实中企业极难在生命周期内持续找到与该高收益项目同等回报的投资机会，因而严重虚高评价了高收益项目的价值。</li>
+  <li><strong>NPV 指标</strong>：<mark>假定中间现金流能够按<strong>资本成本（基准折现率 $r$）</strong>进行再投资</mark>。由于资本市场中随时可以按市场利率获取资金或投资同等风险资产，这个再投资假设完全符合资本市场机会成本，理论上真实客观、现实可行。</li>
+  <li><strong>IRR 指标</strong>：<mark>隐含假定中间现金流能够按<strong>该项目自身的超高内部收益率 $IRR$</strong> 继续滚动再投资</mark>。现实中企业极难在生命周期内持续找到与该高收益项目同等回报的投资机会，因而严重虚高评价了高收益项目的价值。</li>
 </ul>
 <p><strong>最终准则</strong>：在互斥方案比选中，当 NPV 与 IRR 产生排序冲突时，<mark>必须无条件以净现值 NPV 准则为准</mark>。NPV 衡量财富创造的绝对增量，直接对应股东财富最大化目标。</p></div>
 
@@ -2572,18 +2659,18 @@ $$r = r_1 + \frac{NPV_1}{NPV_1 - NPV_2} \times (r_2 - r_1)$$
   <thead><tr><th>情形</th><th>方法</th><th>做法</th><th>经典算例</th><th>前提与注意</th></tr></thead>
   <tbody>
     <tr><td>周期相同</td><td>增量经营现金流量法（IOCF）</td><td>投资额大的减投资额小的，得到增量现金流，问"值不值得多投这笔钱"</td><td>例 5-16（$r=15\%$）：项目 1 $(-300,250,150)$ 的 $NPV=31$、$IRR=24\%$；项目 2 $(-180,150,100)$ 的 $NPV=26$、$IRR=27\%$。$IOCF=(-120,100,50)$ 的 $NPV=5&gt;0$、$IRR=18\%&gt;15\%$，选项目 1</td><td>增量的 $NPV$ 恒等于两项目 $NPV$ 之差，所以<mark>增量法必然支持 NPV 高的项目</mark>；增量的 $IRR$ 只能和 $r$ 比</td></tr>
-    <tr><td>周期不同</td><td><span class="term">约当年金</span>法</td><td>$EAA=\dfrac{NPV}{PVIFA(r,T)}$，把各自的 $NPV$ 摊成每年等额，比年均值</td><td>例 5-18（$r=15\%$）：项目 1 $(-100,-40,-40)$，$NPV=-165$，$EAA=\dfrac{-165}{1.6257}\approx-101$；项目 2 $(-160,-10,-10,-10)$，$NPV=-183$，$EAA=\dfrac{-183}{2.2832}\approx-80$。项目 2 年均成本更低</td><td>隐含"到期后可无限重置"的假设，所以多用于成本类决策，也叫约当年均成本 EAC；无法重置时不能用</td></tr>
+    <tr><td>周期不同</td><td><span class="term">约当年金</span>法</td><td>$EAA=\dfrac{NPV}{PVIFA(r,T)}$，把各自的 $NPV$ 摊成每年等额，比年均值</td><td>例 5-18（$r=15\%$）：项目 1 $(-100,-40,-40)$，$NPV=-165$，$EAA=\dfrac{-165}{1.6257}\approx-101$；项目 2 $(-160,-10,-10,-10)$，$NPV=-183$，$EAA=\dfrac{-183}{2.2832}\approx-80$。项目 2 年均成本更低</td><td><mark>隐含"到期后可无限重置"的假设</mark>，所以多用于成本类决策，也叫约当年均成本 EAC；无法重置时不能用</td></tr>
     <tr><td>周期不同（并列法）</td><td>最小公倍数寿命法（重置链法）</td><td>取两方案寿命期的最小公倍数（如 2 年与 3 年方案取 6 年），假定方案到期后按原现金流形态不断复制重置，比较公共周期内的总 NPV</td><td>结论与约当年金法（EAA）严格等价</td><td>同样基于"到期后可按原状态无限重置"的前提；项目不可重置时不能用。（注：EAA 既是设备更新重置决策的工具，也是融资租赁租金比较的直觉模型）</td></tr>
   </tbody>
 </table>
 
-<p><strong>Fisher 交叉折现率</strong>：两方案 NPV 曲线在坐标系中的交点对应的折现率 $r^*$，在数值上严格等于两项目增量现金流的内部收益率 $\Delta IRR$。在典型投资型方案比较中（增量现金流为投资型、初始投资大且常规 IRR 较低）：若资本成本 $r < \Delta IRR$，NPV 与 IRR 排序冲突；若 $r > \Delta IRR$，结论一致。</p>
+<p><strong>Fisher 交叉折现率</strong>：两方案 NPV 曲线在坐标系中的交点对应的折现率 $r^*$，<mark>在数值上严格等于两项目增量现金流的内部收益率 $\Delta IRR$</mark>。在典型投资型方案比较中（增量现金流为投资型、初始投资大且常规 IRR 较低）：<mark>若资本成本 $r < \Delta IRR$，NPV 与 IRR 排序冲突；若 $r > \Delta IRR$，结论一致</mark>。</p>
 <p>例 5-17 用 $PI$ 也出现同样的冲突（$r=15\%$ 时项目 1 的 $PI$ 为 1.10、项目 2 为 1.14），增量法同样支持项目 1（$IOCF$ 的 $PI=1.04&gt;1$）。折现率改为 20% 时，三个指标都支持项目 2，可见冲突会随 $r$ 变化。冲突的直接表面原因在于相对值指标去掉了规模（深层理论根源见上文再投资假设差异）：把项目 1 的现金流都放大 10 倍，$PI$ 与 $IRR$ 不变，$NPV$ 放大 10 倍。</p>
 
 <p class="pitfall">寿命不同的互斥项目不能直接比总 NPV。例 5-18 中项目 1 的总成本现值更低，但它只用 2 年；按年平均，项目 2 每年 80 万比项目 1 每年 101 万更省。</p>
 
 <h3 id="c5-capital-rationing">资本限额条件下的投资组合决策</h3>
-<p>当企业面临<strong><span class="term">资本限额</span>（Capital Rationing，即总投资预算上限 $Budget$）</strong>约束时，无法对所有 $NPV > 0$ 的独立项目全部投资，必须在预算限额内寻求使企业总净现值 $\sum NPV$ 最大的投资组合。根据项目是否具备物理可分性，适用两种截然不同的决策机制：</p>
+<p>当企业面临<strong><span class="term">资本限额</span>（Capital Rationing，即总投资预算上限 $Budget$）</strong>约束时，无法对所有 $NPV > 0$ 的独立项目全部投资，<mark>必须在预算限额内寻求使企业总净现值 $\sum NPV$ 最大的投资组合</mark>。根据项目是否具备物理可分性，适用两种截然不同的决策机制：</p>
 
 <table>
   <thead><tr><th>项目属性</th><th>决策方法</th><th>操作逻辑</th><th>适用条件与陷阱</th></tr></thead>
@@ -2592,13 +2679,13 @@ $$r = r_1 + \frac{NPV_1}{NPV_1 - NPV_2} \times (r_2 - r_1)$$
       <td><strong>项目可连续拆分</strong><br>（可分数化投资）</td>
       <td><strong>盈利指数（PI）贪心排序法</strong></td>
       <td>计算各项目的 $PI = PV / C_0$；按 $PI$ 从大到小降序排列；由高到低依次选取项目，直至资本预算耗尽（最后一项按剩余资金比例分数投资）。</td>
-      <td><strong>严格仅适用于项目允许分数化拆分</strong>（如证券组合、原材料采购）。单位资金现值产出最高，总 NPV 达理论上限。</td>
+      <td><mark><strong>严格仅适用于项目允许分数化拆分</strong></mark>（如证券组合、原材料采购）。单位资金现值产出最高，总 NPV 达理论上限。</td>
     </tr>
     <tr>
       <td><strong>项目不可拆分</strong><br>（0-1 整数决策）</td>
       <td><strong>可行组合穷举比较法</strong><br>（全排列法）</td>
       <td>列出总投资额不超过限额的<strong>所有互斥可行组合</strong>；分别计算各可行组合的总净现值 $\sum NPV$；选取<strong>总净现值最大的可行组合</strong>。</td>
-      <td><strong>严禁单纯按 PI 或单项目 NPV 贪心排序！</strong>不可拆分时，高 PI 项目单体规模可能偏小，剩余资金无法利用导致闲置，反而不如若干规模适宜、总净现值更大的项目组合。</td>
+      <td><strong><mark>严禁单纯按 PI 或单项目 NPV 贪心排序！</mark></strong>不可拆分时，高 PI 项目单体规模可能偏小，剩余资金无法利用导致闲置，反而不如若干规模适宜、总净现值更大的项目组合。</td>
     </tr>
   </tbody>
 </table>
@@ -2615,7 +2702,7 @@ $$r = r_1 + \frac{NPV_1}{NPV_1 - NPV_2} \times (r_2 - r_1)$$
 <h2>第6章 · 投资决策的其他方法<span class="role">应对不确定 ★★</span></h2>
 <p class="prereq">承接：第5章的 NPV 判据；第3章的 $PVIFA$。输出给：第10章期权估值法（决策树里"灵活性有价值"的思想）；第11章可转债的期权属性。</p>
 
-<p>第5章把参数都当成确定的数。实际上价格、销量、成本都是随机变量，$NPV$ 等指标作为它们的函数也会变。本章三种方法从不同角度处理这一点：盈亏平衡分析找结论翻转的临界值，灵敏度分析描述参数在整个范围内变动的影响，决策树分析考虑分阶段做决定。其核心逻辑可概括为：<mark>盈亏平衡分析看质变，灵敏度分析看量变</mark>。</p>
+<p>第5章把参数都当成确定的数。实际上价格、销量、成本都是随机变量，$NPV$ 等指标作为它们的函数也会变。本章三种方法从不同角度处理这一点：<mark>盈亏平衡分析找结论翻转的临界值</mark>，<mark>灵敏度分析描述参数在整个范围内变动的影响</mark>，<mark>决策树分析考虑分阶段做决定</mark>。其核心逻辑可概括为：<mark>盈亏平衡分析看质变，灵敏度分析看量变</mark>。</p>
 
 <h3 id="c6-bep">盈亏平衡分析</h3>
 <p>设初始投资 $C_0$、存续 $T$ 年、直线折旧无残值（$D=C_0/T$）、不考虑负债。单价 $p$、销量 $Q$、固定成本 $f$、平均可变成本 $c$，则 $EBITDA=pQ-f-cQ$。</p>
@@ -2643,7 +2730,7 @@ $$Q_{NPV}=\frac{EAA+(1-t)f-tD}{(1-t)(p-c)},\qquad EAA=\frac{C_0}{PVIFA(r,T)}$$
 
 <p><strong>三层次盈亏平衡点大小序列</strong>：在相同参数下，严格满足：</p>
 $$Q_{\text{cash}} < Q_{NI} < Q_{NPV}$$
-<p>现金平衡只保当期现金不亏；会计平衡只保账面利润为零（未补偿时间价值）；现值平衡还必须补偿投资者的资本成本 $r$（财富创造门槛最高）。</p>
+<p><mark>现金平衡只保当期现金不亏；会计平衡只保账面利润为零（未补偿时间价值）；现值平衡还必须补偿投资者的资本成本 $r$（财富创造门槛最高）</mark>。</p>
 <p><strong>例 6-3（酒精消毒液生产线，同一项目两种口径）</strong>：设备 380,000 元用 5 年，$D=76{,}000$；租金 $f=30{,}000$；$p=10$，$c=5$；$r=10\%$，$PVIFA(10\%,5)=3.8$，$t=25\%$；预计年销量 24,000 瓶。</p>
 $$Q_{NI}=\frac{30000+76000}{10-5}=21{,}200\ \text{瓶}$$
 $$EAA=\frac{380000}{3.8}=100{,}000,\qquad Q_{NPV}=\frac{100000+0.75\times30000-0.25\times76000}{0.75\times(10-5)}=\frac{103500}{3.75}=27{,}600\ \text{瓶}$$
@@ -2655,12 +2742,12 @@ $$EAA=\frac{380000}{3.8}=100{,}000,\qquad Q_{NPV}=\frac{100000+0.75\times30000-0
 <ul>
   <li><strong>敏感度系数（Sensitivity Coefficient）</strong>：衡量评价指标对不确定因素变动的敏锐程度：
   $$S_{Ai} = \frac{\Delta A / A}{\Delta F_i / F_i}$$
-  其中 $A$ 为评价指标（如 $NPV$），$F_i$ 为不确定因素（如单价、投资额、经营成本）。$|S_{Ai}|$ 的绝对值越大，说明该因素波动对项目经济效果的影响越剧烈，即为项目的<strong>最敏感主导因素</strong>。</li>
-  <li><strong>临界点（极限允许变动率）</strong>：在其他参数不变时，使方案净现值恰好降为零（$NPV=0$，等价于 $IRR=i_c$）时，该不确定因素允许恶化的临界百分比。临界点绝对值越小，说明该因素抗风险容限越窄。</li>
+  其中 $A$ 为评价指标（如 $NPV$），$F_i$ 为不确定因素（如单价、投资额、经营成本）。<mark>$|S_{Ai}|$ 的绝对值越大，说明该因素波动对项目经济效果的影响越剧烈，即为项目的<strong>最敏感主导因素</strong></mark>。</li>
+  <li><strong>临界点（极限允许变动率）</strong>：在其他参数不变时，使方案净现值恰好降为零（$NPV=0$，等价于 $IRR=i_c$）时，该不确定因素允许恶化的临界百分比。<mark>临界点绝对值越小，说明该因素抗风险容限越窄</mark>。</li>
 </ul>
 <div class="box"><div class="b-h">它有什么用</div><p>管理者对参数的判断来自经验和调研，难免不准。灵敏度分析衡量"判断偏了会怎样"，是描述项目风险的一种手段。</p></div>
 <h3 id="c6-decision-tree">决策树分析</h3>
-<p>很多项目分阶段进行，前一阶段的结果出来后还能再决定。决策树把"等信息出来再决定"这一选择权算进价值，用逆向归纳从末端往回推：每个决策点取最大值，每个机会点取期望。</p>
+<p>很多项目分阶段进行，前一阶段的结果出来后还能再决定。决策树<mark>把"等信息出来再决定"这一选择权算进价值</mark>，<mark>用逆向归纳从末端往回推：每个决策点取最大值，每个机会点取期望</mark>。</p>
 <p><strong>例 6-7（奶茶店扩张）</strong>：开一家店投入 500 万，之后每年永续现金流 60 万或 120 万，各 50%；$r=20\%$。</p>
 <ul>
   <li>单阶段：两种情况的 $NPV$ 分别为 $\dfrac{60}{0.2}-500=-200$ 和 $\dfrac{120}{0.2}-500=100$，$E(NPV)=-50$ 万，拒绝。</li>
@@ -2683,7 +2770,7 @@ $$E(NPV)=50\%\times\left(100+\frac{400}{1+20\%}\right)+50\%\times(-200)\approx11
 <p class="prereq">承接：第2章 $WACC$ 的定义；第4章 $OCF$。输出给：第8章 MM 第二定理（由本章推出）；第9章税后债务成本 $r_B(1-t)$；第10章 MM 第一定理法。</p>
 
 <p>从本章起进入分母。项目一旦完成出资，未来现金流主要由经营和行业决定；最可能影响折现率的是初始投资怎么筹：股权出多少，债权出多少。</p>
-<p>先定两条：<span class="mark">债权价值 $B$ 是分给债权人的现金流用 $r_B$ 折现</span>，<span class="mark">股权价值 $S$ 是分给股东的现金流用 $r_S$ 折现</span>，所以 $B$、$S$ 都是<strong>市场价值</strong>，不是账面价值。<span class="term">资本结构</span>就是二者之比。项目价值 $V_L=B+S$，项目的折现率是 $r_S$ 与 $r_B$ 的加权，即<span class="term">加权平均资本成本</span>。融资决策的核心问题因此是：$B/S$ 会不会影响 $WACC$，会不会影响 $V_L$？</p>
+<p>先定两条：<span class="mark">债权价值 $B$ 是分给债权人的现金流用 $r_B$ 折现</span>，<span class="mark">股权价值 $S$ 是分给股东的现金流用 $r_S$ 折现</span>，所以 <mark>$B$、$S$ 都是<strong>市场价值</strong>，不是账面价值</mark>。<span class="term">资本结构</span>就是二者之比。项目价值 $V_L=B+S$，项目的折现率是 $r_S$ 与 $r_B$ 的加权，即<span class="term">加权平均资本成本</span>。融资决策的核心问题因此是：$B/S$ 会不会影响 $WACC$，会不会影响 $V_L$？</p>
 
 <h3 id="c7-structure">无税：资本结构无关</h3>
 <p>莫迪利安尼和米勒 1958 年给出<span class="term">MM 第一定理</span>：</p>
@@ -2694,33 +2781,56 @@ $$V_L=V_U=\frac{OCF}{r_U}$$
   <dt>$r_U$</dt><dd><span class="term">无杠杆股权成本</span>：全股权出资时股东要求的回报，只反映经营风险。</dd>
 </dl>
 <details class="quiz"><summary>公式推导：无税 MM 第一定理的前置假设与自制杠杆套利证明</summary>
-<p><strong>前置假设</strong>：无税收、无套利、无交易成本、无代理成本、无破产成本、个人与企业借贷利率相同、投资者具有同质预期。</p>
-<p><strong>自制杠杆（Homemade Leverage）与套利证明</strong>：为什么无税时借债不能提高公司价值？MM 证明了投资者可以自制杠杆：若有负债公司（L）的市值由于加杠杆而高于无负债公司（U）（$V_L > V_U$），理性投资者完全可以卖掉手中的 L 公司股票，转而在个人账户按相同利率借款（个人自制杠杆），并买入 U 公司股票。通过个人借债复制完全相同的未来现金流与风险敞口，投资者不仅能拿到等额净现金，还能套取两家公司的股价差额。套利行为会促使 L 公司股票被抛售、U 公司股票被买进，直至两家公司总价值完全相等：$V_L = V_U$。</p>
+<p><strong>第一步：写清前置假设</strong>。无税 MM 第一定理依赖一组保证“现金流可以被完全复制”的完美市场假设：无企业所得税与个人所得税、无交易成本与发行费用、无破产成本与代理成本、个人投资者与公司能以相同利率 $r_B$ 借贷、所有投资者对未来经营现金流和风险具有同质预期、无套利机会。</p>
+<p><strong>第二步：设两家公司只差资本结构</strong>。U 公司全股权融资，每年永续经营现金流 $OCF$，按全股权要求回报率 $r_U$ 折现，价值 $V_U=\dfrac{OCF}{r_U}$。L 公司经营完全相同，但每年支付债务利息 $r_B B$，债务市场价值 $B$，股权市场价值 $S$，总价值 $V_L=B+S$。两家公司的经营风险相同，所以每年可供全体资本提供者分配的 $OCF$ 相同。</p>
+<p><strong>第三步：用自制杠杆复制 L 的现金流</strong>。假设 $V_L &gt; V_U$（加杠杆公司被市场高估）。任取比例 $\alpha \in (0,1]$，某投资者可以：</p>
+<ul>
+  <li><strong>卖空</strong> $\alpha$ 比例的 L 公司股票，今日收入 $\alpha S$，未来每年需支付 L 的股权现金流 $\alpha(OCF - r_B B)$；</li>
+  <li><strong>买入</strong> $\alpha$ 比例的 U 公司股票，今日支出 $\alpha V_U$，未来每年收到 $\alpha OCF$；</li>
+  <li><strong>个人借款</strong> $\alpha B$（利率同为 $r_B$），今日收入 $\alpha B$，未来每年支付利息 $\alpha r_B B$。</li>
+</ul>
+<p><strong>第四步：比较今日净现金与未来净现金流</strong>。未来每年的净现金流为</p>
+$$-\alpha(OCF - r_B B) + \alpha OCF - \alpha r_B B = 0$$
+<p>未来现金流被完全对冲，但今日的净收入为</p>
+$$\alpha S + \alpha B - \alpha V_U = \alpha(V_L - V_U) &gt; 0$$
+<p>这是一个无风险、无净投入的套利机会：投资者抛售 L 股票、买入 U 股票并自行借款，就能锁定正收益。套利力量会压低 L 的股价、抬高 U 的股价，直到 $V_L=V_U$。反过来若 $V_L&lt;V_U$，做多 L、做空 U 并在个人账户放贷即可反向套利。</p>
+<p><strong>第五步：结论与 WACC 推论</strong>。套利均衡必然要求</p>
+$$V_L = V_U = \frac{OCF}{r_U}$$
+<p>由 $V_L=\dfrac{OCF}{WACC}$ 也可立刻得到 $WACC=\dfrac{OCF}{V_L}=\dfrac{OCF}{V_U}=r_U$，即无税时 $WACC$ 与资本结构无关。这里每一种假设都对应套利链条中的一个环节：例如存在交易成本会吃掉套利收益，个人与公司借款利率不同会破坏现金流复制，税收则会引出后面的利息税盾。</p>
 </details>
-<p>MM 第一定理的核心启示：①前提假设很强；②项目价值只由未来现金流决定，<mark>估值更重要的是预测现金流，而不是设计资本结构</mark>；③不能靠借债增加价值；④决定价值的两个基本因素是 $OCF$ 和 $r_U$。米勒经典比喻：项目价值是一块馅饼，资本结构是切法，馅饼大小与切法无关。</p>
+<p>MM 第一定理的核心启示：①前提假设很强；②项目价值只由未来现金流决定，<mark>估值更重要的是预测现金流，而不是设计资本结构</mark>；③<mark>不能靠借债增加价值</mark>；④决定价值的两个基本因素是 $OCF$ 和 $r_U$。<mark>米勒经典比喻：项目价值是一块馅饼，资本结构是切法，馅饼大小与切法无关</mark>。</p>
 <p>直接推论：$WACC$ 也与资本结构无关。成本率可以看成"现金所得 ÷ 期初投入"，所以 $WACC=\dfrac{OCF}{V_L}$，它只与 $B+S$ 有关，等于 $r_U$。<mark>$V_L$ 与 $WACC$ 是一枚硬币的两面，二者乘积就是 $OCF$</mark>，知道一个就能算出另一个。MM 还指出第三条无关性：投资决策与融资决策无关，投资的前提是回报率不低于 $r_U$。</p>
 
 <h3>有税：利息税盾让负债增值</h3>
-<p>利息在税前支付，股利在税后支付。于是有<strong>有税的 MM 第一定理</strong>：</p>
+<p><mark>利息在税前支付，股利在税后支付</mark>。于是有<strong>有税的 MM 第一定理</strong>：</p>
 $$V_L=B+S=V_U+tB=\frac{EBIT(1-t)}{r_U}+tB$$
 <details class="quiz"><summary>公式推导：税盾现值为什么等于 tB</summary>
-<p>$tB$ 怎么来的：每期利息 $r_B B$，因为在税前扣除，每期少交税 $t\,r_B B$。假设项目永续经营、负债 $B$ 不变，这笔税盾和债务风险相同，按 $r_B$ 折现：</p>
-$$PV(\text{税盾})=\frac{t\,r_B B}{r_B}=tB$$
+<p><strong>第一步：先算每期能省多少税</strong>。设公司每期息税前利润为 $EBIT$，所得税率 $t$，债务市场价值 $B$ 保持不变、债务利率 $r_B$。有利息时，应税利润为 $EBIT - r_B B$，所得税为 $t(EBIT - r_B B)$；无杠杆时应税利润为 $EBIT$，所得税为 $t\,EBIT$。两者相减，每年少交的税为</p>
+$$\text{每期税盾} = t\,EBIT - t(EBIT - r_B B) = t\,r_B B$$
+<p>这一步假定公司每期有足够的应税利润，利息能够真正抵税。</p>
+<p><strong>第二步：把税盾看成一条永续现金流</strong>。利息按合同每年固定支付，只要负债 $B$ 永续不变，税盾每年都是 $t\,r_B B$，形成一条永续年金。由于这笔现金只有在负债存续并支付利息时才产生，风险与债务本身相同，所以用债务成本 $r_B$ 折现：</p>
+$$PV(\text{税盾}) = \frac{t\,r_B B}{r_B} = tB$$
+<p>若只考虑 $n$ 年，税盾是 $n$ 期普通年金：$PV_n = t\,r_B B \cdot \dfrac{1-(1+r_B)^{-n}}{r_B} = tB\left[1-(1+r_B)^{-n}\right]$，令 $n\to\infty$ 同样收敛到 $tB$。</p>
+<p><strong>第三步：拼出有税 MM 第一定理</strong>。项目每年可供债权人和股东分配的总现金流为“无杠杆税后经营现金流 + 利息税盾”：</p>
+$$EBIT - t(EBIT - r_B B) = EBIT(1-t) + t\,r_B B$$
+<p>其中前一项 $EBIT(1-t)$ 的经营风险与全股权公司相同，按 $r_U$ 折现得到 $V_U = \dfrac{EBIT(1-t)}{r_U}$；后一项税盾按 $r_B$ 折现得到 $tB$。两部分相加：</p>
+$$V_L = B + S = V_U + tB = \frac{EBIT(1-t)}{r_U} + tB$$
+<p>这就是<strong>有税 MM 第一定理</strong>。注意 $tB$ 里没有 $r_B$，正是因为分子中的 $r_B$ 与分母的折现率 $r_B$ 约掉了。</p>
 </details>
 <p>同理，$WACC$ 要改为用税后债务成本 $r_B(1-t)$ 加权，于是 $WACC$ 下降、价值上升，与 $V_L=V_U+tB$ 一致。此后全书默认考虑税收。</p>
 
 <h3>破产成本、代理成本：负债不能无限加</h3>
-<p>按有税 MM 第一定理，负债越多价值越大，100% 负债最好，但实践中很少见。原因之一是<strong>破产成本</strong>：债务要按法定清偿，付不出利息就破产。<mark>税盾大于破产成本时应增加负债；超过某个额度后，破产成本超过税盾，继续借债会让 $WACC$ 上升、价值下降</mark>。破产成本只在破产时才发生，很难度量。原因之二是<strong>代理成本</strong>：股东和债权人目标不一致，员工与二者之间也有利益冲突，这些冲突的成本可以放在博弈论框架里分析。此外，现实中的税也不只有企业所得税。</p>
+<p>按有税 MM 第一定理，负债越多价值越大，100% 负债最好，但实践中很少见。原因之一是<strong><mark>破产成本</mark></strong>：<mark>债务要按法定清偿，付不出利息就破产</mark>。<mark>税盾大于破产成本时应增加负债；超过某个额度后，破产成本超过税盾，继续借债会让 $WACC$ 上升、价值下降</mark>。破产成本只在破产时才发生，很难度量。原因之二是<strong><mark>代理成本</mark></strong>：<mark>股东和债权人目标不一致，员工与二者之间也有利益冲突</mark>，这些冲突的成本可以放在博弈论框架里分析。此外，现实中的税也不只有企业所得税。</p>
 
 <h3>权衡理论：最优资本结构的存在性</h3>
-<p><strong>权衡理论（Trade-off Theory）</strong>将负债的正面效应（利息税盾）与负面效应（破产成本/财务困境成本与代理成本）置于同一方程权衡：</p>
+<p><strong>权衡理论（Trade-off Theory）</strong>将<mark>负债的正面效应（利息税盾）与负面效应（破产成本/财务困境成本与代理成本）置于同一方程权衡</mark>：</p>
 $$V_L = V_U + PV(\text{利息税盾}) - PV(\text{财务困境成本}) - PV(\text{代理成本})$$
 <p>当负债较少时，税盾收益占主导，企业价值随负债上升；超过临界点后，财务困境成本和代理成本呈指数级上升，吞噬税盾收益。<mark>在边际税盾收益等于边际财务困境成本时，企业总价值最大、$WACC$ 降至最低，达到最优资本结构</mark>。</p>
 
 <h3>优序融资理论（Pecking Order Theory）</h3>
-<p>基于信息不对称与逆向选择理论（Myers & Majluf），管理层比外部投资者掌握更多内部经营信息。外部投资者将“增发新股”视作“管理层认为当前股价被高估”的利空信号，导致股价下跌。为规避信号折价，企业融资严格遵循<strong>标准三档顺序</strong>：</p>
+<p><mark>基于信息不对称与逆向选择理论（Myers & Majluf），管理层比外部投资者掌握更多内部经营信息。外部投资者将“增发新股”视作“管理层认为当前股价被高估”的利空信号，导致股价下跌</mark>。为规避信号折价，企业融资严格遵循<strong><mark>标准三档顺序</mark></strong>：</p>
 $$\text{内部留存收益} \;\longrightarrow\; \text{债权融资（低风险债优先）} \;\longrightarrow\; \text{外部股权融资}$$
-<p>优序融资理论认为企业不存在一个恒定的“最优目标资本结构”，当前的资产负债率仅是历年盈利积累与外部投资缺口差额的历史沉淀结果。</p>
+<p>优序融资理论认为<mark>企业不存在一个恒定的“最优目标资本结构”</mark>，当前的资产负债率仅是历年盈利积累与外部投资缺口差额的历史沉淀结果。</p>
 <p class="pitfall">有税 MM 第一定理并不推出"负债越多越好"。它的前提是没有破产成本和代理成本；加入这两项后，负债的好处有上限，存在使价值最大的资本结构（本章习题 3、4）。</p>
 
 <details class="quiz"><summary>回想题</summary>
@@ -2735,25 +2845,67 @@ $$\text{内部留存收益} \;\longrightarrow\; \text{债权融资（低风险�
 <h2>第8章 · 股权资本成本<span class="role">分母最难测的一半 ★★★</span></h2>
 <p class="prereq">承接：第7章 MM 定理；第3章 CAPM 与贝塔。输出给：第10章 WACC 法中的 $r_S$、股权现金流法的折现率。</p>
 
-<p><span class="term">股权资本成本</span>是投资者对项目做股权投资时，期望获得的、与所承担风险相匹配的报酬率。它在不同场景里叫法不同：投资决策里是股权现金流的折现率，融资决策里是融资方付出的股权成本，股票市场里是股票收益率。三者本质一致：投资方要求的回报就是融资方承担的成本，这反映了无套利思想。它有两个特征：<strong>预期</strong>（折现的是未来现金流，不管融资与否它都客观存在）和<strong>理性</strong>（风险越高要求越高；外部因素如宏观经济、行业，内部因素如经营业绩、管理水平）。</p>
+<p><span class="term">股权资本成本</span>是<mark>投资者对项目做股权投资时，期望获得的、与所承担风险相匹配的报酬率</mark>。它在不同场景里叫法不同：投资决策里是股权现金流的折现率，融资决策里是融资方付出的股权成本，股票市场里是股票收益率。三者本质一致：<mark>投资方要求的回报就是融资方承担的成本，这反映了无套利思想</mark>。它有两个特征：<strong><mark>预期</mark></strong>（折现的是未来现金流，不管融资与否它都客观存在）和<strong><mark>理性</mark></strong>（<mark>风险越高要求越高</mark>；外部因素如宏观经济、行业，内部因素如经营业绩、管理水平）。</p>
 
 <p>难点在于<mark>股权资本成本无法直接观测</mark>。债权的回报写在借贷合同里，正常经营时照付即可；股东的回报无法用书面契约确定，即使写了承诺也不可信。正如统计学中的回归分析：真实的回归系数客观存在但不可直接观测，只能用样本数据算出估计值去逼近它。之所以非测不可，是因为它是一串计算的起点：$r_S$ → 股权价值 $S$ → 加上债权价值得到资本结构 → 加上 $r_S$、$r_B$ 得到 $WACC$ → 项目价值。</p>
 
-<p>测算原理分两类：<strong>事前估计法</strong>用预期财务指标，预测未来现金流，再找使其现值等于当前股价或投入的折现率，好处是贴合"预期"特征，坏处是结果几乎完全取决于财务假设；<strong>事后估计法</strong>用已实现的历史收益率算风险溢价，数据客观易得，但要求投资者理性、市场有效，历史收益又混有噪音。</p>
+<p>测算原理分两类：<strong>事前估计法</strong><mark>用预期财务指标，预测未来现金流，再找使其现值等于当前股价或投入的折现率</mark>，<mark>好处是贴合"预期"特征，坏处是结果几乎完全取决于财务假设</mark>；<strong>事后估计法</strong><mark>用已实现的历史收益率算风险溢价</mark>，<mark>数据客观易得，但要求投资者理性、市场有效，历史收益又混有噪音</mark>。</p>
 
 <h3 id="c8-capm">四种测算方法</h3>
 <table>
   <thead><tr><th>方法</th><th>公式</th><th>符号与关键项</th><th>前提与局限</th><th>经典算例</th></tr></thead>
   <tbody>
-    <tr><td>股利折现模型（DDM）</td><td>$r_S=\dfrac{Div_1}{P_0}+g$</td><td>由永续增长年金 $P_0=\dfrac{Div_1}{r_S-g}$ 反解。$\dfrac{Div_1}{P_0}$ 是股利收益率，$g$ 是股利增长带来的回报（增长率 $g$ 常由内生增长模型 $g = b \times ROE$ 计算，$b$ 为利润留存率）</td><td>股利永续稳定增长、$r_S&gt;g$。依赖股利政策：许多公司（包括互联网公司）不发或少发现金股利；股价是否等于股权现值、增长率是否稳定都有争议</td><td>例 8-2：$\dfrac{1}{20}+10\%=15\%$</td></tr>
+    <tr><td>股利折现模型（DDM）</td><td>$r_S=\dfrac{Div_1}{P_0}+g$</td><td>由永续增长年金 $P_0=\dfrac{Div_1}{r_S-g}$ 反解。$\dfrac{Div_1}{P_0}$ 是股利收益率，$g$ 是股利增长带来的回报（增长率 $g$ 常由内生增长模型 $g = b \times ROE$ 计算，$b$ 为利润留存率）</td><td>股利永续稳定增长、$r_S&gt;g$。依赖股利政策：<mark>许多公司（包括互联网公司）不发或少发现金股利</mark>；股价是否等于股权现值、增长率是否稳定都有争议</td><td>例 8-2：$\dfrac{1}{20}+10\%=15\%$</td></tr>
     <tr><td>MM 第二定理</td><td>无税 $r_S=r_U+\dfrac{B}{S}(r_U-r_B)$；有税 $r_S=r_U+\dfrac{B}{S}(1-t)(r_U-r_B)$</td><td>见下方释义</td><td>关键在于确定 $r_U$</td><td>例 8-3：$r_U=7\%$、$r_B=5\%$、$B/S=1$，无税 9%，税率 25% 时 8.5%</td></tr>
-    <tr><td>资本资产定价模型（CAPM）</td><td>$r_S=r_f+\beta_S(r_m-r_f)$</td><td>$r_f$、$r_m-r_f$ 由市场给定，<mark>关键是测 $\beta_S$</mark></td><td>假设条件严苛；市场组合难以观测，用历史数据回归求 $\beta$ 往往难以进行，更常用可比公司法</td><td>例 8-5 至 8-9</td></tr>
-    <tr><td>套利定价理论（APT）</td><td>$r_S=\alpha_S+\beta_{S1}F_1+\dots+\beta_{Sn}F_n+e_S$</td><td>$F_k$：风险因子（宏观如 GDP、利率、通胀，微观如财务杠杆、账面市值比）；$\beta_{Sk}$：对各因子的敏感度</td><td>只需少数精明投资者消除套利机会，比 CAPM 假设弱；但残差风险大时精度下降</td><td>Fama-French 三因子是其特例</td></tr>
+    <tr><td>资本资产定价模型（CAPM）</td><td>$r_S=r_f+\beta_S(r_m-r_f)$</td><td>$r_f$、$r_m-r_f$ 由市场给定，<mark>关键是测 $\beta_S$</mark></td><td><mark>假设条件严苛；市场组合难以观测</mark>，用历史数据回归求 $\beta$ 往往难以进行，更常用可比公司法</td><td>例 8-5 至 8-9</td></tr>
+    <tr><td>套利定价理论（APT）</td><td>$r_S=\alpha_S+\beta_{S1}F_1+\dots+\beta_{Sn}F_n+e_S$</td><td>$F_k$：风险因子（宏观如 GDP、利率、通胀，微观如财务杠杆、账面市值比）；$\beta_{Sk}$：对各因子的敏感度</td><td><mark>只需少数精明投资者消除套利机会，比 CAPM 假设弱</mark>；但残差风险大时精度下降</td><td>Fama-French 三因子是其特例</td></tr>
   </tbody>
 </table>
 
 <details class="quiz"><summary>公式推导：MM 第二定理（无税与有税）</summary>
-<p>MM 第二定理的推导：无税时 $r_U=WACC$，与 $WACC$ 定义联立即得。有税时由 $V_L=V_U+tB$ 得 $V_U=S+(1-t)B$；两边每期现金流相等，$S\,r_S+B\,r_B=V_U\,r_U+tB\,r_B$，代入整理得有税版本。</p>
+<p>MM 第二定理回答的是：<strong>杠杆提高后，股东要求的回报率 $r_S$ 会变成多少？</strong>下面先推无税版本，再推有税版本，每一步都从定义和 MM 第一定理出发。</p>
+
+<p><strong>一、无税 MM 第二定理</strong></p>
+<ol>
+  <li><strong>写出 WACC 定义</strong>：公司总价值 $V_L = S + B$，加权平均资本成本是股权成本和债务成本的市值加权：
+  $$WACC = \frac{S}{V_L}\,r_S + \frac{B}{V_L}\,r_B$$
+  在永续现金流 $OCF$ 不变时，公司价值满足 $V_L = \dfrac{OCF}{WACC}$，所以 $WACC = \dfrac{OCF}{V_L}$。</li>
+  <li><strong>代入无税 MM 第一定理</strong>：无税时 $V_L = V_U = \dfrac{OCF}{r_U}$，而 $V_U$ 全部用股权融资，故 $\dfrac{OCF}{V_L}=\dfrac{OCF}{V_U}=r_U$。于是
+  $$r_U = WACC = \frac{S}{S+B}\,r_S + \frac{B}{S+B}\,r_B$$</li>
+  <li><strong>两边同乘 $S+B$ 并移项</strong>：
+  $$r_U(S+B) = S\,r_S + B\,r_B$$
+  $$S\,r_S = r_U S + B(r_U - r_B)$$
+  两边除以 $S$，得到<strong>无税 MM 第二定理</strong>：
+  $$r_S = r_U + \frac{B}{S}(r_U - r_B)$$</li>
+  <li><strong>用现金流视角再验证一遍</strong>：股东每年拿到 $OCF - r_B B$，永续条件下 $S = \dfrac{OCF - r_B B}{r_S}$，故 $S\,r_S = OCF - r_B B$。又因 $OCF = r_U V_L = r_U(S+B)$，代入得
+  $$S\,r_S = r_U(S+B) - r_B B = r_U S + (r_U - r_B)B \;\Longrightarrow\; r_S = r_U + \frac{B}{S}(r_U - r_B)$$
+  两种算法完全一致。</li>
+</ol>
+<p><strong>理解与检验</strong>：$r_U$ 只反映经营风险（全股权基准），$\dfrac{B}{S}(r_U-r_B)$ 是财务风险溢价。负债越多、权益占比越小，同样的经营风险由更少的股权承担，股东要求的补偿越高，$r_S$ 随 $B/S$ 线性上升。但这恰好被更多低成本的债务加权抵消，所以 $WACC$ 仍恒等于 $r_U$：把上式代回 $WACC$ 可得
+$$WACC = \frac{S}{S+B}\left[r_U+\frac{B}{S}(r_U-r_B)\right] + \frac{B}{S+B}r_B = \frac{S\,r_U + B\,r_U}{S+B} = r_U$$
+以例 8-3（$r_U=7\%$、$r_B=5\%$、$B/S=1$）检验：$r_S = 7\% + 1\times(7\%-5\%) = 9\%$，$WACC = \frac12\times9\%+\frac12\times5\%=7\%=r_U$。</p>
+
+<p><strong>二、有税 MM 第二定理</strong></p>
+<ol>
+  <li><strong>从有税 MM 第一定理出发</strong>：有税时 $V_L = V_U + tB$，其中 $V_U = \dfrac{OCF}{r_U}$（$OCF=EBIT(1-t)$ 为无杠杆税后经营现金流）。将 $V_L = S+B$ 代入 $V_L = V_U+tB$：
+  $$V_U = V_L - tB = S + B - tB = S + (1-t)B$$
+  因此
+  $$OCF = r_U V_U = r_U\left[S + (1-t)B\right]$$</li>
+  <li><strong>写出股东的年度现金流</strong>：利息 $r_B B$ 在税前支付，公司少交税 $t\,r_B B$，所以股东实际拿到的现金流为
+  $$OCF - r_B B + t\,r_B B = OCF - (1-t)r_B B$$
+  永续条件下股权价值 $S = \dfrac{\text{股东现金流}}{r_S}$，即
+  $$S\,r_S = OCF - (1-t)r_B B$$</li>
+  <li><strong>把 $OCF = r_U[S+(1-t)B]$ 代入</strong>：
+  $$S\,r_S = r_U\left[S + (1-t)B\right] - (1-t)r_B B = r_U S + (1-t)B(r_U - r_B)$$
+  两边同除以 $S$，得到<strong>有税 MM 第二定理</strong>：
+  $$r_S = r_U + \frac{B}{S}(1-t)(r_U - r_B)$$</li>
+  <li><strong>用 WACC 定义再核对</strong>：有税时 $WACC = \dfrac{S}{V_L}r_S + \dfrac{B}{V_L}r_B(1-t)$。将上式代入：
+  $$WACC = \frac{S}{V_L}r_U + \frac{B}{V_L}(1-t)(r_U-r_B) + \frac{B}{V_L}(1-t)r_B = r_U\frac{S+(1-t)B}{V_L} = r_U\frac{V_L-tB}{V_L}$$
+  其中 $r_B$ 项正好抵消；又由 MM 第一定理 $V_L - tB = V_U$，所以 $WACC = r_U\dfrac{V_U}{V_L}$，与“税盾降低了实际资本成本”一致。同时 $WACC\,V_L = r_U V_U = OCF$，两法必然等价（详见后文推导）。</li>
+</ol>
+<p><strong>理解与检验</strong>：与无税版本相比，财务风险溢价多乘了 $(1-t)$——利息税盾替股东分担了一部分负债风险，税率越高，$r_S$ 上升得越平缓。用例 8-3 的同一组数（$r_U=7\%$、$r_B=5\%$、$B/S=1$、$t=25\%$）检验：</p>
+$$r_S = 7\% + \frac{1}{1}\times(1-25\%)\times(7\%-5\%) = 7\% + 1.5\% = 8.5\%$$
+<p>此时 $S:B=1:1$，$V_L=2S$，$WACC = 50\%\times8.5\% + 50\%\times5\%\times75\% = 4.25\% + 1.875\% = 6.125\%$；而公式 $r_U\dfrac{V_L-tB}{V_L} = 7\%\times\dfrac{2S-0.25S}{2S}=7\%\times0.875=6.125\%$，完全吻合。注意 $B/S$ 必须用<strong>市场价值</strong>之比，且 $r_U$ 是经营风险的基准标尺，整套推导都以它为前提。</p>
 </details>
 <dl class="symbols">
   <dt>$r_U$</dt><dd>没有负债时股东要求的回报，犹如一把基准"标尺"，其他资本结构下的 $r_S$ 均以它为基底推算。</dd>
@@ -2767,28 +2919,92 @@ $$\text{内部留存收益} \;\longrightarrow\; \text{债权融资（低风险�
 
 <details class="quiz"><summary>公式推导：组合贝塔与必要收益率的线性加权定理</summary>
 <ol>
-  <li><strong>单项资产贝塔与相关系数</strong>：单项资产的系统性风险不仅取决于其自身的收益率波动率 $\sigma_i$ 与市场波动率 $\sigma_m$，更取决于其与市场组合的相关系数 $\rho_{im}$：
-  $$\beta_i = \frac{Cov(r_i, r_m)}{\sigma_m^2} = \rho_{im} \cdot \frac{\sigma_i}{\sigma_m}$$
-  高波动率资产（$\sigma_i$ 很大）若与市场组合相关度低（$\rho_{im}$ 较小），其对组合系统性风险的边际贡献可能依然很低。</li>
-  <li><strong>组合贝塔的线性加权性</strong>：由 $n$ 种资产构成的投资组合，其组合贝塔 $\beta_p$ 严格等于各单项资产贝塔按投资市值的加权平均值：
-  $$\beta_p = \sum_{i=1}^n w_i \beta_i \qquad (\sum w_i = 1)$$
-  系统性风险不产生非线性对冲，在组合层面完全保持线性。</li>
-  <li><strong>组合期望收益率（组合 CAPM）</strong>：将组合贝塔代入 CAPM，直接测算该资产组合的期望收益率：
-  $$E(r_p) = r_f + \beta_p [E(r_m) - r_f] = \sum_{i=1}^n w_i E(r_i)$$</li>
-</ol></details>
+  <li><strong>起点：贝塔的定义</strong>。资产 $i$ 的贝塔衡量其收益率相对市场组合的系统性风险：
+  $$\beta_i = \frac{Cov(r_i, r_m)}{Var(r_m)} = \frac{Cov(r_i, r_m)}{\sigma_m^2}$$
+  由相关系数定义 $\rho_{im} = \dfrac{Cov(r_i,r_m)}{\sigma_i \sigma_m}$，可得 $Cov(r_i,r_m)=\rho_{im}\sigma_i\sigma_m$，代回即得
+  $$\beta_i = \frac{\rho_{im}\sigma_i\sigma_m}{\sigma_m^2} = \rho_{im}\cdot\frac{\sigma_i}{\sigma_m}$$
+  所以高波动率（$\sigma_i$ 大）的资产若与市场相关度低（$\rho_{im}$ 小），对组合系统性风险的边际贡献不一定高。</li>
+  <li><strong>组合贝塔的推导</strong>：设组合由 $n$ 种资产构成，第 $i$ 种资产的投资市值权重为 $w_i$（$\sum_{i=1}^n w_i = 1$），组合收益率为 $r_p = \sum_{i=1}^n w_i r_i$，市场收益率为 $r_m$。由协方差的双线性性质：
+  $$Cov(r_p, r_m) = Cov\left(\sum_{i=1}^n w_i r_i,\; r_m\right) = \sum_{i=1}^n w_i Cov(r_i, r_m)$$
+  两边同除以 $Var(r_m)=\sigma_m^2$：
+  $$\beta_p = \frac{Cov(r_p,r_m)}{Var(r_m)} = \sum_{i=1}^n w_i \frac{Cov(r_i,r_m)}{Var(r_m)} = \sum_{i=1}^n w_i \beta_i$$
+  可见组合贝塔是单项贝塔的线性加权平均，系统性风险不产生非线性对冲；分散化抵消的是非系统性风险，而非贝塔所度量的系统性风险。</li>
+  <li><strong>组合必要收益率（组合 CAPM）的推导</strong>：先由期望的线性性，组合期望收益率等于各资产期望收益率的加权平均：
+  $$E(r_p) = E\left(\sum_{i=1}^n w_i r_i\right) = \sum_{i=1}^n w_i E(r_i)$$
+  对每种资产套用 CAPM：$E(r_i) = r_f + \beta_i[E(r_m)-r_f]$，代入：
+  $$E(r_p) = \sum_{i=1}^n w_i\left\{r_f + \beta_i[E(r_m)-r_f]\right\} = r_f\sum_{i=1}^n w_i + \left(\sum_{i=1}^n w_i\beta_i\right)[E(r_m)-r_f]$$
+  利用 $\sum w_i = 1$ 和 $\beta_p=\sum w_i\beta_i$，得到
+  $$E(r_p) = r_f + \beta_p[E(r_m)-r_f]$$
+  即组合的期望收益率也只由组合贝塔决定，可直接用组合 CAPM 计算；反过来，各资产期望收益按权重加权也会得到同一个数 $\sum w_i E(r_i)$。</li>
+</ol>
+<p><strong>小例子</strong>：组合中资产 A 占 60%（$\beta_A=1.2$）、资产 B 占 40%（$\beta_B=0.6$），则 $\beta_p = 0.6\times1.2 + 0.4\times0.6 = 0.96$。若 $r_f=4\%$、$E(r_m)-r_f=7\%$，则 $E(r_p)=4\%+0.96\times7\%=10.72\%$，与 $0.6\times(4\%+1.2\times7\%)+0.4\times(4\%+0.6\times7\%) = 10.72\%$ 相同。</p>
+</details>
 
 <details class="quiz"><summary>公式推导：样本贝塔的离差手算法与四步流程</summary>
-<p><strong>样本时间序列离差手算法</strong>：当持有某标的股票与市场组合连续 $T$ 期的历史收益率样本数据时，按两列离差相乘法手算样本贝塔：</p>
-$$\beta = \frac{Cov(r_i, r_m)}{Var(r_m)} = \frac{\sum_{t=1}^T (r_{i,t} - \bar{r}_i)(r_{m,t} - \bar{r}_m)}{\sum_{t=1}^T (r_{m,t} - \bar{r}_m)^2}$$
-<p>规范解法分为四步：① 分别计算标的收益率样本均值 $\bar{r}_i$ 与市场收益率样本均值 $\bar{r}_m$；② 逐期计算两列离差；③ 计算离差乘积之和（协方差分子）与市场离差平方之和（市场方差分母）；④ 两项相除即得该股票对市场的回归斜率 $\beta$。</p>
+<p><strong>先看这个公式从哪来</strong>。用历史数据估计贝塔，相当于把股票收益率对市场收益率做一元线性回归（特征线）：</p>
+$$r_{i,t} = \alpha_i + \beta_i\,r_{m,t} + \varepsilon_t$$
+<p>普通最小二乘法（OLS）选择 $\alpha_i,\beta_i$ 使残差平方和最小：$\min\sum_{t=1}^T (r_{i,t}-\alpha_i-\beta_i r_{m,t})^2$。对 $\alpha_i$ 求偏导并令其为零，得 $\bar{r}_i = \alpha_i + \beta_i\bar{r}_m$，即回归直线必过样本均值点 $(\bar r_m,\bar r_i)$；把 $\alpha_i = \bar r_i - \beta_i \bar r_m$ 代回，再对 $\beta_i$ 求偏导并令其为零，就解出回归斜率：</p>
+$$\hat\beta = \frac{\sum_{t=1}^T (r_{m,t}-\bar r_m)(r_{i,t}-\bar r_i)}{\sum_{t=1}^T (r_{m,t}-\bar r_m)^2}$$
+<p>而样本协方差 $Cov(r_i,r_m)=\dfrac{1}{T-1}\sum (r_i-\bar r_i)(r_m-\bar r_m)$ 除以市场样本方差 $Var(r_m)=\dfrac{1}{T-1}\sum (r_m-\bar r_m)^2$ 时，$\dfrac{1}{T-1}$ 正好约掉，所以</p>
+$$\beta = \frac{Cov(r_i,r_m)}{Var(r_m)} = \frac{\sum_{t=1}^T (r_{i,t}-\bar r_i)(r_{m,t}-\bar r_m)}{\sum_{t=1}^T (r_{m,t}-\bar r_m)^2}$$
+<p>（用 $1/T$ 或 $1/(T-1)$ 都不影响比值。）</p>
+<p><strong>规范解法四步</strong></p>
+<ol>
+  <li>计算两列样本均值：$\bar r_i = \dfrac{1}{T}\sum r_{i,t}$，$\bar r_m = \dfrac{1}{T}\sum r_{m,t}$；</li>
+  <li>逐期计算离差 $r_{i,t}-\bar r_i$ 与 $r_{m,t}-\bar r_m$（两列离差各自相加应为 0，可用于检查）；</li>
+  <li>分子：把每期两个离差相乘再求和 $\sum (r_{i,t}-\bar r_i)(r_{m,t}-\bar r_m)$（协方差的分子）；分母：把市场离差平方再求和 $\sum (r_{m,t}-\bar r_m)^2$（市场方差的分子）；</li>
+  <li>分子除以分母，即得该股票对市场的回归斜率 $\beta$。</li>
+</ol>
+<p><strong>三期完整手算示例</strong></p>
+<table>
+  <thead><tr><th>期数 $t$</th><th>$r_m$</th><th>$r_i$</th><th>$r_m-\bar r_m$</th><th>$r_i-\bar r_i$</th><th>离差乘积</th><th>市场离差平方</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>-10%</td><td>-15%</td><td>-10%</td><td>-15%</td><td>150</td><td>100</td></tr>
+    <tr><td>2</td><td>0%</td><td>5%</td><td>0%</td><td>5%</td><td>0</td><td>0</td></tr>
+    <tr><td>3</td><td>10%</td><td>10%</td><td>10%</td><td>10%</td><td>100</td><td>100</td></tr>
+    <tr><td>合计</td><td></td><td></td><td></td><td></td><td>250</td><td>200</td></tr>
+  </tbody>
+</table>
+<p>（表中收益率以百分点计，两列均值分别为 $\bar r_m=0$、$\bar r_i=0$，离差数值同样是百分点；分子分母的“百分点平方”单位相除后约掉。）于是</p>
+$$\beta = \frac{250}{200} = 1.25$$
+<p>含义：市场收益率每变动 1 个百分点，该股票平均同向变动 1.25 个百分点，系统性风险高于市场；截距 $\alpha = \bar r_i - \beta\bar r_m = 0$。实际计算中通常取较长历史期（周/月收益率，如 3–5 年），并需注意样本区间、收益率频率会改变估计结果。</p>
 </details>
 
 <h3>可比公司法测 β：哈马达方程（Hamada）四步全链路</h3>
 <details class="quiz"><summary>公式推导：含债务系统性风险的资产贝塔一般式</summary>
-<p>若债务资本也承担系统性风险（$\beta_B > 0$），资产贝塔的一般加权关系由有税 MM 第二定理推导出：</p>
-$$\beta_U = \frac{\beta_S S + \beta_B(1-t)B}{S + (1-t)B}$$
+<p><strong>思路</strong>：把有税 MM 第二定理中的各个回报率，用 CAPM 写成“无风险利率 + 贝塔 × 市场风险溢价”的形式，再消去无风险利率和市场风险溢价，就能得到贝塔之间的关系。</p>
+<ol>
+  <li><strong>写出三个收益率的 CAPM 表达</strong>：记市场风险溢价为 $\lambda = E(r_m)-r_f$。若债务也承担系统性风险（$\beta_B &gt; 0$），则
+  $$r_S = r_f + \beta_S\lambda,\qquad r_B = r_f + \beta_B\lambda,\qquad r_U = r_f + \beta_U\lambda$$
+  其中 $\beta_S$ 为权益贝塔（杠杆贝塔 $\beta_L$），$\beta_B$ 为债务贝塔，$\beta_U$ 为无杠杆资产贝塔（资产贝塔）。</li>
+  <li><strong>代入有税 MM 第二定理</strong>：有税 MM 第二定理为
+  $$r_S = r_U + \frac{B}{S}(1-t)(r_U - r_B)$$
+  把三个 CAPM 表达式代入：
+  $$r_f + \beta_S\lambda = r_f + \beta_U\lambda + \frac{B}{S}(1-t)\left[(r_f+\beta_U\lambda)-(r_f+\beta_B\lambda)\right]$$
+  右边中括号内 $r_f$ 抵消，得 $(r_f+\beta_U\lambda)-(r_f+\beta_B\lambda)=(\beta_U-\beta_B)\lambda$。两边同时消去 $r_f$，再除以 $\lambda$（通常 $\lambda &gt; 0$）：
+  $$\beta_S = \beta_U + \frac{B}{S}(1-t)(\beta_U - \beta_B)$$</li>
+  <li><strong>反解资产贝塔 $\beta_U$</strong>：两边同乘 $S$：
+  $$\beta_S S = \beta_U S + (1-t)B\beta_U - (1-t)B\beta_B$$
+  把含 $\beta_U$ 的项移到一边：
+  $$\beta_S S + \beta_B(1-t)B = \beta_U\left[S + (1-t)B\right]$$
+  于是得到<strong>含债务系统性风险的资产贝塔一般式</strong>：
+  $$\beta_U = \frac{\beta_S S + \beta_B(1-t)B}{S + (1-t)B}$$</li>
+  <li><strong>看结构</strong>：分子是权益贝塔按市值 $S$、债务贝塔按税后债务市值 $(1-t)B$ 加权；分母 $S+(1-t)B$ 正好等于 $V_L-tB=V_U$（有税 MM 第一定理），所以它确实是“资产端”的风险加权平均。$(1-t)$ 来自债务利息的税盾：税盾降低了债务实际承担的风险，因此债务贝塔按 $(1-t)$ 打折计入。</li>
+</ol>
+<p><strong>特例与推导链</strong>：</p>
+<ul>
+  <li><strong>债务无系统性风险</strong>：若假定 $\beta_B = 0$（国债式无违约风险债务，或债务收益率与市场无关），代入一般式：
+  $$\beta_U = \frac{\beta_S S}{S+(1-t)B} = \frac{\beta_S}{1+(1-t)\dfrac{B}{S}}$$
+  反解 $\beta_S$ 即得经典<strong>哈马达方程（Hamada Equation）</strong>：
+  $$\beta_L = \beta_S = \beta_U\left[1 + (1-t)\frac{B}{S}\right]$$
+  去杠杆用 $\beta_U=\dfrac{\beta_{\text{可比}}}{1+(1-t)(B/S)_{\text{可比}}}$，加杠杆用 $\beta_{\text{目标}}=\beta_U\left[1+(1-t)(B_{\text{目标}}/S_{\text{目标}})\right]$，互为逆运算。</li>
+  <li><strong>无税情形</strong>：令 $t=0$，一般式退化为 $\beta_U=\dfrac{\beta_S S+\beta_B B}{S+B}$，即权益与债务贝塔按市值权重平均。</li>
+  <li><strong>数值验证（例 8-8）</strong>：可比公司 B 的 $\beta_S=1.2$、$B/S=5/6$、$t=25\%$、$\beta_B=0$：
+  $$\beta_U = \frac{1.2}{1+0.75\times\frac{5}{6}} = \frac{1.2}{1.625} \approx 0.7385$$
+  用一般式核对：$\dfrac{1.2\,S}{S+0.75\times(5/6)S}=\dfrac{1.2}{1.625}$ 结果一致；再加杠杆到目标 $B/S=3/4$，得 $\beta_L=0.7385\times(1+0.75\times0.75)\approx1.1538$。</li>
+</ul>
 </details>
-<p>若假定债务无违约风险（$\beta_B = 0$），代入上式即严格退化为经典的<strong>哈马达方程（Hamada Equation）</strong>：$\beta_L = \beta_U \left[1 + (1-t)\dfrac{B}{S}\right]$。它把 $\beta$ 拆为纯业务经营风险（$\beta_U$）与财务杠杆风险：先去杠杆剔除可比公司的负债结构，再加上目标项目自身的资本结构：</p>
+<p>若假定债务无违约风险（$\beta_B = 0$），代入上式即严格退化为经典的<strong>哈马达方程（Hamada Equation）</strong>：$\beta_L = \beta_U \left[1 + (1-t)\dfrac{B}{S}\right]$。它把 $\beta$ 拆为<mark>纯业务经营风险（$\beta_U$）与财务杠杆风险</mark>：先去杠杆剔除可比公司的负债结构，再加上目标项目自身的资本结构：</p>
 
 <div class="box"><div class="b-h">可比公司法求 WACC 的大题标准四步链</div>
 <ol>
@@ -2802,8 +3018,8 @@ $$\beta_U=\frac{\beta_{\text{可比}}}{1+(1-t)\dfrac{B_{\text{可比}}}{S_{\text
 <p>多家可比公司时，取平均的无杠杆贝塔作为行业的 $\beta_U$。<strong>例 8-8</strong>：家电企业 A 进入汽车业，A 的负债权益比 $B/S=3/4$；可比公司 B 的 $B/S=5/6$、$\beta=1.2$；$t=25\%$，$r_f=4\%$，市场风险溢价 7%。</p>
 $$\beta_U=\frac{1.2}{1+0.75\times\frac{5}{6}}\approx0.7385,\qquad \beta_A=0.7385\times\left(1+0.75\times\tfrac{3}{4}\right)\approx1.1538$$
 <p>再代入 CAPM：$r_S=4\%+1.1538\times7\%\approx12.08\%$。</p>
-<p>APT 与 CAPM 的关系：<mark>CAPM 是只含市场因子的单因子 APT</mark>。但二者前提不同，形式相同不等于理论相同；APT 是近似定价，CAPM 是精确定价。</p>
-<p class="pitfall">$\beta=0$ 只说明没有系统性风险，不等于无风险，可能还有非系统性风险。$\beta$ 可正可负，负值表示与市场反向波动，常见于做空类资产。</p>
+<p>APT 与 CAPM 的关系：<mark>CAPM 是只含市场因子的单因子 APT</mark>。但二者前提不同，形式相同不等于理论相同；<mark>APT 是近似定价，CAPM 是精确定价</mark>。</p>
+<p class="pitfall"><mark>$\beta=0$ 只说明没有系统性风险，不等于无风险</mark>，可能还有非系统性风险。$\beta$ 可正可负，负值表示与市场反向波动，常见于做空类资产。</p>
 
 <details class="quiz"><summary>回想题</summary>
 <p><strong>1. 股权资本成本为什么只能测算？</strong>股东回报无法用合同确定；债权回报写在合同里，可以直接观测。</p>
@@ -2817,11 +3033,11 @@ $$\beta_U=\frac{1.2}{1+0.75\times\frac{5}{6}}\approx0.7385,\qquad \beta_A=0.7385
 <h2>第9章 · 债权资本成本<span class="role">分母较易测的一半 ★★</span></h2>
 <p class="prereq">承接：第8章（与股权成本对照）；第3章单利与复利。输出给：第10章 WACC 中的 $r_B$ 与税后 $r_B(1-t)$；第10章 MM 第一定理法的 $tB$。</p>
 
-<p><span class="term">债权资本成本</span>是债权投资者期望的、与风险相匹配的报酬率。广义包括利息和筹资费用，狭义只含利息；筹资费用一般较小，两者差别不大。</p>
+<p><span class="term">债权资本成本</span>是<mark>债权投资者期望的、与风险相匹配的报酬率</mark>。广义包括利息和筹资费用，狭义只含利息；筹资费用一般较小，两者差别不大。</p>
 <div class="box"><div class="b-h">理论定义与实务做法不一致</div>
 <p>理论上，它应是为新项目<strong>将要借入的新债务</strong>的成本，与现有债务的历史成本无关；而且应按债务人<strong>最终实际能支付的利息</strong>算，因为债务人可能违约。照此定义根本算不出来。<mark>实务中用现有债务的历史成本，并以合同承诺的利息为准。</mark></p>
 <p>用现有成本代替未来成本的理由：现有债权未来的现金流基本确定，算得出回报率；债权成本比股权成本稳定，经济环境变化先冲击股权现金流。用承诺回报率代替期望回报率的理由：违约概率难估；决策者以股东利益最大化为目标，违约清算时股东权益归零，所以决策者会假设能还清全部债务；违约带来的中介、法律费用由企业承担，期望回报率反而低估了违约成本。</p></div>
-<p>它比股权成本简单，是因为债权现金流基本由合同给定，只需在无风险利率基础上，按无法按期兑付的情况做调整。</p>
+<p>它比股权成本简单，是因为<mark>债权现金流基本由合同给定</mark>，只需在无风险利率基础上，按无法按期兑付的情况做调整。</p>
 
 <h3>三组利率</h3>
 <p>债权资本成本和利率是"一个硬币的两面"：企业付出的叫成本，债权人得到的叫利率。</p>
@@ -2839,10 +3055,10 @@ $$\beta_U=\frac{1.2}{1+0.75\times\frac{5}{6}}\approx0.7385,\qquad \beta_A=0.7385
 <table>
   <thead><tr><th>方法</th><th>什么时候用</th><th>做法</th><th>经典算例</th></tr></thead>
   <tbody>
-    <tr><td><span class="term">到期收益率</span>法（不考虑筹资费用）</td><td>已有债券发行，市场价值易得</td><td>$P_0=\sum_{k=1}^{n}\dfrac{I_k}{(1+y)^k}+\dfrac{M}{(1+y)^n}$，解出 $y$ 即 $r_B$。$y$ 是持有到期、按期兑付时的内部收益率，是承诺收益率，不考虑违约</td><td>例 9-4：5 年期、面值 100、票面 4%。平价 100 时 $y=4\%$（等于票面利率）；溢价 102 时 3.56%；折价 98 时 4.46%</td></tr>
+    <tr><td><span class="term">到期收益率</span>法（不考虑筹资费用）</td><td>已有债券发行，市场价值易得</td><td>$P_0=\sum_{k=1}^{n}\dfrac{I_k}{(1+y)^k}+\dfrac{M}{(1+y)^n}$，解出 $y$ 即 $r_B$。<mark>$y$ 是持有到期、按期兑付时的内部收益率，是承诺收益率，不考虑违约</mark></td><td>例 9-4：5 年期、面值 100、票面 4%。<mark>平价 100 时 $y=4\%$（等于票面利率）；溢价 102 时 3.56%；折价 98 时 4.46%</mark></td></tr>
     <tr><td>到期收益率法（考虑筹资费用）</td><td>发行或借款有中介、会计等费用</td><td>左边用净筹得资金代替发行价，到期本金仍按面值</td><td>例 9-7：每份分摊筹资费 2 元，净得 98 元，$y=4.46\%$</td></tr>
     <tr><td>可比企业法</td><td>没有债务，或债务市价难估</td><td>用行业、运营与盈利模式相近企业的债权成本，调整后使用</td><td>—</td></tr>
-    <tr><td>风险调整法</td><td>既无债券也无可比企业</td><td>同期限国债到期收益率 + 同信用等级债券的信用风险溢价</td><td>例 9-8：B 级溢价 $(4\%+3.6\%)/2=3.8\%$，10 年期国债 4.8%，$r_B=8.6\%$</td></tr>
+    <tr><td>风险调整法</td><td>既无债券也无可比企业</td><td><mark>同期限国债到期收益率 + 同信用等级债券的信用风险溢价</mark></td><td>例 9-8：B 级溢价 $(4\%+3.6\%)/2=3.8\%$，10 年期国债 4.8%，$r_B=8.6\%$</td></tr>
   </tbody>
 </table>
 
@@ -2862,11 +3078,11 @@ $$\beta_U=\frac{1.2}{1+0.75\times\frac{5}{6}}\approx0.7385,\qquad \beta_A=0.7385
 <table>
   <thead><tr><th>方法</th><th>公式（永续情形）</th><th>税盾放在哪</th><th>需要的输入</th></tr></thead>
   <tbody>
-    <tr><td><span class="term">WACC 法</span>（10.1）</td><td>$V_L=\dfrac{OCF}{WACC}$，一般情形 $V_L=\sum\dfrac{OCF_i}{(1+WACC)^i}$</td><td>通过 $r_B(1-t)$ 进入折现率</td><td>$OCF$；$WACC$ 的四个参数 $B/S$、$r_S$、$r_B$、$t$</td></tr>
-    <tr><td><span class="term">MM 第一定理法</span>（10.2）</td><td>$V_L=\dfrac{OCF}{r_U}+tB$</td><td>单独算出 $tB$ 再加上</td><td>$OCF$、$r_U$、$B$、$t$</td></tr>
+    <tr><td><span class="term">WACC 法</span>（10.1）</td><td>$V_L=\dfrac{OCF}{WACC}$，一般情形 $V_L=\sum\dfrac{OCF_i}{(1+WACC)^i}$</td><td><mark>通过 $r_B(1-t)$ 进入折现率</mark></td><td>$OCF$；$WACC$ 的四个参数 $B/S$、$r_S$、$r_B$、$t$</td></tr>
+    <tr><td><span class="term">MM 第一定理法</span>（10.2）</td><td>$V_L=\dfrac{OCF}{r_U}+tB$</td><td><mark>单独算出 $tB$ 再加上</mark></td><td>$OCF$、$r_U$、$B$、$t$</td></tr>
   </tbody>
 </table>
-<p>算出 $V_L$ 后，$NPV=V_L-C_0$。另外，第2章式 2.9 的<span class="term">股权现金流法</span>只站在股东角度：用<span class="term">杠杆现金流</span>按 $r_S$ 折现得股权价值，$S=\dfrac{LCF}{r_S}$。在例 10-4 中可用它验算。</p>
+<p>算出 $V_L$ 后，$NPV=V_L-C_0$。另外，第2章式 2.9 的<span class="term">股权现金流法</span><mark>只站在股东角度：用<span class="term">杠杆现金流</span>按 $r_S$ 折现得股权价值</mark>，$S=\dfrac{LCF}{r_S}$。在例 10-4 中可用它验算。</p>
 
 <h3 id="c10-valuation">例 10-4：同一个项目，几条路算出同一个价值</h3>
 <p>项目永续 $EBIT=1000$ 万，$t=20\%$，$r_U=10\%$，初始投资 $C_0=9000$ 万。</p>
@@ -2881,32 +3097,61 @@ $$\beta_U=\frac{1.2}{1+0.75\times\frac{5}{6}}\approx0.7385,\qquad \beta_A=0.7385
 
 <h3>两法为什么必然等价（10.4）</h3>
 <details class="quiz"><summary>公式推导：代入 MM 第二定理，证明 WACC 法与 MM 第一定理法等价</summary>
-<p>把有税 MM 第二定理代入 $WACC$ 定义：</p>
-$$WACC=\left[r_U+\frac{B}{S}(1-t)(r_U-r_B)\right]\frac{S}{V_L}+r_B(1-t)\frac{B}{V_L}=r_U\,\frac{S+B-tB}{V_L}=r_U\,\frac{V_L-tB}{V_L}$$
-<p>含 $r_B$ 的两项正好抵消。再用有税 MM 第一定理 $V_L-tB=V_U$，得到</p>
-$$WACC\times V_L=r_U\times V_U=OCF$$
-<p>所以 $V_L=\dfrac{OCF}{WACC}$ 与 $V_L=\dfrac{OCF}{r_U}+tB$ 是同一个数。两法等价的核心逻辑：两法出发点不同，WACC 法把负债的影响放进折现率，MM 第一定理法把税盾单独算；MM 第一定理法体现了无套利思想，整体等于部分之和；只要 $OCF$ 恒定，$WACC$ 与 $V_L$ 知其一可得其二；<mark>两法等价说明项目价值是唯一的</mark>。</p>
+<p><strong>第一步：写出两种方法的估值公式（永续、每期 $OCF$ 恒定）</strong>：</p>
+<ul>
+  <li><strong>WACC 法</strong>：$V_L = \dfrac{OCF}{WACC}$，其中 $WACC = \dfrac{S}{V_L}r_S + \dfrac{B}{V_L}r_B(1-t)$；</li>
+  <li><strong>MM 第一定理法（APV）</strong>：$V_L = \dfrac{OCF}{r_U} + tB$，且 $OCF = r_U V_U$。</li>
+</ul>
+<p><strong>第二步：把有税 MM 第二定理代入 WACC 定义</strong>。有税 MM 第二定理为 $r_S = r_U + \dfrac{B}{S}(1-t)(r_U - r_B)$，代入第一项：</p>
+$$WACC = \left[r_U + \frac{B}{S}(1-t)(r_U - r_B)\right]\frac{S}{V_L} + r_B(1-t)\frac{B}{V_L}$$
+$$= \frac{S}{V_L}r_U + \frac{B}{V_L}(1-t)(r_U - r_B) + \frac{B}{V_L}(1-t)r_B$$
+<p>后两项合并，$(1-t)\dfrac{B}{V_L}$ 乘 $[(r_U-r_B)+r_B] = r_U$，含 $r_B$ 的两项正好抵消：</p>
+$$= \frac{S}{V_L}r_U + \frac{B}{V_L}(1-t)r_U = r_U\frac{S + (1-t)B}{V_L}$$
+<p><strong>第三步：利用有税 MM 第一定理化简</strong>。由 $V_L = S+B$ 及 $V_L = V_U+tB$，有</p>
+$$S + (1-t)B = S + B - tB = V_L - tB = V_U$$
+<p>所以 $WACC = r_U\dfrac{V_U}{V_L}$。两边同乘 $V_L$：</p>
+$$WACC\times V_L = r_U\times V_U = OCF$$
+<p>又因为 WACC 法本身定义 $V_L = \dfrac{OCF}{WACC}$，即 $WACC\times V_L=OCF$。把 $V_L=V_U+tB$ 代入 $WACC = r_U\dfrac{V_U}{V_L}$ 整理：</p>
+$$WACC = r_U\frac{V_L - tB}{V_L} \;\Longrightarrow\; \frac{OCF}{V_L}=r_U-\frac{r_U tB}{V_L} \;\Longrightarrow\; OCF = r_U V_L - r_U tB \;\Longrightarrow\; V_L = \frac{OCF}{r_U}+tB$$
+<p>这正是 MM 第一定理法给出的结果。因此两种方法必然算出同一个 $V_L$，<mark>两法等价说明项目价值是唯一的</mark>。</p>
+<p><strong>第四步：用例 10-4 的数字核对全过程</strong>：$EBIT=1000$、$t=20\%$、$OCF=800$、$r_U=10\%$、$r_B=4\%$、$B=6000$、$V_U=8000$、$V_L=8000+0.2\times6000=9200$、$S=3200$、$B/S=15/8$。</p>
+<ul>
+  <li>由 MM 第二定理：$r_S = 10\% + \dfrac{15}{8}\times0.8\times(10\%-4\%) = 10\% + 9\% = 19\%$；</li>
+  <li>代入 WACC 定义：$WACC = 19\%\times\dfrac{3200}{9200} + 4\%\times0.8\times\dfrac{6000}{9200} = \dfrac{608+192}{9200} = \dfrac{800}{9200} \approx 8.70\%$；</li>
+  <li>用化简式核对：$r_U\dfrac{V_L-tB}{V_L}=10\%\times\dfrac{9200-1200}{9200}=10\%\times\dfrac{8000}{9200}=8.70\%$，与定义式完全相同；</li>
+  <li>折现求价值：$V_L = \dfrac{OCF}{WACC}=\dfrac{800}{800/9200}=9200$，与 MM 第一定理法 $V_L=8000+1200=9200$ 一致。</li>
+</ul>
+<p><strong>核心逻辑</strong>：两法出发点不同——WACC 法把负债的影响放进折现率，MM 第一定理法把税盾单独算；MM 第一定理法体现了无套利思想，整体等于部分之和；只要 $OCF$ 恒定，$WACC$ 与 $V_L$ 知其一可得其二。注意推导中用了永续现金流和恒定 $B$（税盾 $tB$ 的前提），若负债随价值变动，税盾折现假设也要相应调整。</p>
 </details>
 
 <h3>WACC 法的循环逻辑（10.4）</h3>
 <p>WACC 法分三步：预测 $OCF$，测 $WACC$，折现。第二步要用资本结构 $B/S$。债权价值 $B$ 一般容易测，但知道了 $B/S$ 和 $B$ 就能直接得到 $S$，$B+S$ 已经是项目价值，不必再折现。换言之，<mark>要算 WACC 得先知道 $V_L$，而算 WACC 正是为了求 $V_L$</mark>。$V_L=\dfrac{OCF}{WACC}$ 是估值结果与 WACC 应满足的关系，不是估值的依据。例 10-4 的顺序（先用 MM 第一定理法求 $V_L$，再反推 WACC）就避开了这个问题。</p>
 
 <details class="quiz"><summary>公式推导：tB 的成立前提与税盾折现率假设</summary>
-<p class="pitfall"><strong>tB 的成立前提</strong>：经典有税 MM 第一定理推导 $PV(\text{税盾}) = \dfrac{t r_B B}{r_B} = tB$ 时，严格假设了<strong>负债绝对额 $B$ 恒定不变，且利息税盾按债务资本成本 $r_B$ 折现</strong>。若负债额随企业总价值按固定比率动态调整，税盾风险将等同于经营资产风险，税盾现值不再是 $tB$。这正是两种估值方法适用场景不同的理论根源。</p>
+<p><strong>第一步：默认情形下 $tB$ 的完整推导链</strong>。假设：① 项目永续经营；② 负债绝对额 $B$ 每期保持不变（或为明确固定本金的永续债）；③ 公司每期有足够应税利润，利息 $r_B B$ 能全额抵税；④ 债务不违约、税率 $t$ 恒定。此时每期税盾为 $t\,r_B B$，且这笔现金流仅在债务存续并付息时出现，风险与债务相同，故用 $r_B$ 折现：</p>
+$$PV(\text{税盾}) = \sum_{k=1}^{\infty}\frac{t\,r_B B}{(1+r_B)^k} = \frac{t\,r_B B}{r_B} = tB$$
+<p>有限期 $n$ 时是 $tB\left[1-(1+r_B)^{-n}\right]$，$n\to\infty$ 收敛到 $tB$。这就是经典有税 MM 第一定理 $V_L=V_U+tB$ 中 $tB$ 的来历。</p>
+<p><strong>第二步：折现率假设为什么关键</strong>。一般地，若把税盾按折现率 $r_d$ 折现，则 $PV(\text{税盾})=\dfrac{t\,r_B B}{r_d}$，只有 $r_d=r_B$ 时才等于 $tB$。例如若认为税盾风险高于债务，用 $r_d &gt; r_B$ 折现，则 $PV(\text{税盾}) &lt; tB$——$r_B$ 被约掉并不是巧合，而是“按 $r_B$ 折现”这一假设直接造成的：分子中的 $r_B$ 代表每期税盾的大小，分母的 $r_B$ 代表折现率，二者同源才会抵消。</p>
+<p><strong>第三步：负债随价值浮动时会发生什么</strong>。若企业的目标不是固定负债金额，而是维持固定资本结构（如 $B/S$ 或 $B/V_L$ 恒定），则当经营状况好、企业价值上升时，企业会按比例多借；经营差、价值下降时则少借，税盾现金流会随经营现金流同向波动。此时税盾不再是与债务同风险的固定年金，其系统性风险更接近经营资产，应按与经营风险相称的折现率（实务分析中常近似用 $r_U$ 类口径）折现，而不是 $r_B$。于是 $PV(\text{税盾}) = \dfrac{t\,r_B B}{r_U} &lt; tB$（当 $r_U &gt; r_B$），简单公式 $V_L = V_U + tB$ 不能直接套用。</p>
+<div class="pitfall"><strong>结论与适用场景</strong>：$tB$ 严格依赖“<strong>负债绝对额 $B$ 恒定 + 税盾按债务成本 $r_B$ 折现</strong>”两个前提。因此：
+<ul>
+  <li><strong>APV 法 / MM 第一定理法</strong> $V_L=\dfrac{OCF}{r_U}+tB$ 适用于负债金额固定或有明确固定还本付息时间表的项目；</li>
+  <li><strong>WACC 法</strong>适用于企业维持目标资本结构（$B/S$ 比例恒定）的情形，此时不再单独出现 $tB$，而是通过 $r_B(1-t)$ 在折现率中体现税盾，并与 WACC 法自身的估值循环逻辑配套使用（见上文）。</li>
+</ul></div>
 </details>
 
 <h3>WACC 法、APV 法与 FTE 法的选择与做题准则</h3>
 <table>
   <thead><tr><th>估值方法</th><th>适用场景与核心特征</th><th>折现率与现金流口径</th><th>适用理由与局限</th></tr></thead>
   <tbody>
-    <tr><td><strong>WACC 法</strong></td><td>企业或项目维持<strong>恒定的目标资本结构（$B/S$ 比例恒定）</strong></td><td>无杠杆经营现金流 $OCF$ 用 $WACC$ 折现，得到项目总价值 $V_L$</td><td>负债金额随项目价值同比波动，每期加权平均成本恒定；但存在估值循环逻辑。</td></tr>
-    <tr><td><strong>APV 法（MM第一定理法）</strong></td><td><strong>负债绝对金额固定（$B$ 恒定）</strong>或有明确固定的还本还息时间表</td><td>先以 $r_U$ 折现 $OCF$ 算基准全股权价值 $V_U$，再单独加上按 $r_B$ 贴现的利息税盾 $tB$</td><td>利息税盾以固定本金直接计算，无需循环论证（标准口径：负债 $B$ 恒定且按 $r_B$ 折现）。</td></tr>
-    <tr><td><strong>FTE 法（股权现金流法）</strong></td><td>资本结构极其复杂、杠杆率极高，或投资者<strong>单纯聚焦股东自身现金回报</strong></td><td>扣除本息后的杠杆现金流 $LCF$ 用股权资本成本 $r_S$ 折现，直接得到股权价值 $S$</td><td>只看股东，避开债务价值评估；但 $r_S$ 随负债结构剧烈变动时难以保持恒定。</td></tr>
+    <tr><td><strong>WACC 法</strong></td><td><mark>企业或项目维持<strong>恒定的目标资本结构（$B/S$ 比例恒定）</strong></mark></td><td>无杠杆经营现金流 $OCF$ 用 $WACC$ 折现，得到项目总价值 $V_L$</td><td>负债金额随项目价值同比波动，每期加权平均成本恒定；但存在估值循环逻辑。</td></tr>
+    <tr><td><strong>APV 法（MM第一定理法）</strong></td><td><mark><strong>负债绝对金额固定（$B$ 恒定）</strong>或有明确固定的还本还息时间表</mark></td><td>先以 $r_U$ 折现 $OCF$ 算基准全股权价值 $V_U$，再单独加上按 $r_B$ 贴现的利息税盾 $tB$</td><td>利息税盾以固定本金直接计算，无需循环论证（标准口径：负债 $B$ 恒定且按 $r_B$ 折现）。</td></tr>
+    <tr><td><strong>FTE 法（股权现金流法）</strong></td><td>资本结构极其复杂、杠杆率极高，或投资者<strong><mark>单纯聚焦股东自身现金回报</mark></strong></td><td>扣除本息后的杠杆现金流 $LCF$ 用股权资本成本 $r_S$ 折现，直接得到股权价值 $S$</td><td>只看股东，避开债务价值评估；但 $r_S$ 随负债结构剧烈变动时难以保持恒定。</td></tr>
   </tbody>
 </table>
 
 <h3>其他估值方法（10.5）</h3>
-<p>以上都是<strong>绝对估值法</strong>，只需要待估项目自己的现金流和折现率。<span class="term">相对估值法</span>的依据是：理性投资者为一项资产愿付的价格，大致等于市场上性能相同的替代品的价格。若目标项目与可比项目风险相近、现金流成比例，价值之比就等于某个关键指标 $a$ 之比：</p>
+<p>以上都是<strong>绝对估值法</strong>，只需要待估项目自己的现金流和折现率。<span class="term">相对估值法</span>的依据是：<mark>理性投资者为一项资产愿付的价格，大致等于市场上性能相同的替代品的价格</mark>。若目标项目与可比项目风险相近、现金流成比例，价值之比就等于某个关键指标 $a$ 之比：</p>
 $$\text{目标项目价值}=\text{目标项目指标 }a\times\frac{\text{可比项目价值}}{\text{可比项目指标 }a}$$
 <p>后一项就是"估值倍数"。四步：选可比项目（行业、运营模式、盈利模式、资本结构相近）→ 选指标 → 算倍数（多个可比项目取平均或中位数，剔除负值和异常值，必要时按目标的信誉、技术给溢价或折价）→ 算目标价值。</p>
 <table>
@@ -2917,7 +3162,7 @@ $$\text{目标项目价值}=\text{目标项目指标 }a\times\frac{\text{可比�
     <tr><td>市净率（PB）</td><td>数据易得，净资产账面值较稳定、一般不为负</td><td>净资产反映初始成本，未必反映未来盈利；受会计政策影响，可比性下降</td><td>周期性较强、固定资产多的行业；最典型的是银行业</td></tr>
   </tbody>
 </table>
-<p>两类方法互补：绝对估值法理论严谨、只要假设正确结果较准，但假设主观、工作量大；相对估值法简单透明，但缺少严格理论支撑，可比项目的选取主观，且不能完全反映内在价值。<span class="term">期权估值法</span>用于高风险、高回报的项目：研发成果只有在有市场价值时才"执行"投产，回报形状和看涨期权一样，可直接借鉴 Black-Scholes 等期权定价模型展开计算。</p>
+<p>两类方法互补：<mark>绝对估值法理论严谨、只要假设正确结果较准，但假设主观、工作量大</mark>；<mark>相对估值法简单透明，但缺少严格理论支撑，可比项目的选取主观，且不能完全反映内在价值</mark>。<span class="term">期权估值法</span>用于<mark>高风险、高回报的项目</mark>：研发成果只有在有市场价值时才"执行"投产，<mark>回报形状和看涨期权一样</mark>，可直接借鉴 Black-Scholes 等期权定价模型展开计算。</p>
 
 <details class="quiz"><summary>回想题</summary>
 <p><strong>1. 两种基本估值方法各把税盾放在哪？</strong>WACC 法放进折现率（$r_B(1-t)$）；MM 第一定理法单独加 $tB$。</p>
@@ -2935,39 +3180,39 @@ $$\text{目标项目价值}=\text{目标项目指标 }a\times\frac{\text{可比�
 <table>
   <thead><tr><th>渠道</th><th>方式</th><th>要点</th></tr></thead>
   <tbody>
-    <tr><td rowspan="3">内部融资</td><td>留存收益融资</td><td>最常见。只适用于已经盈利的公司。用它的条件是留存收益再投资创造的价值更大，否则公司价值缩水（资本利得税高时条件放宽）。优点：交易成本低，股东不用交资本利得税，<mark>不引入外部力量、股权不被稀释</mark>。缺点：额度有限，新项目享受不到债权融资的税盾</td></tr>
+    <tr><td rowspan="3">内部融资</td><td>留存收益融资</td><td>最常见。<mark>只适用于已经盈利的公司</mark>。用它的条件是<mark>留存收益再投资创造的价值更大</mark>，否则公司价值缩水（资本利得税高时条件放宽）。优点：<mark>交易成本低，股东不用交资本利得税</mark>，<mark>不引入外部力量、股权不被稀释</mark>。缺点：<mark>额度有限，新项目享受不到债权融资的税盾</mark></td></tr>
     <tr><td>资产变卖融资</td><td>出售老旧生产线、存货或其他资产，多见于效益不佳或战略收缩、转型的公司；急需资金时也可卖掉有用资产再租回使用</td></tr>
     <tr><td>营运资本融资</td><td>缩短应收账款周期、延长应付账款周期来筹钱，较少使用，资金链一断可能亏损甚至破产；常见于连接上下游的平台公司</td></tr>
-    <tr><td rowspan="3">外部股权融资</td><td>首次公开发行（IPO）</td><td>优点：发行范围广，上市后再融资难度和成本更低，提升声誉与价值。缺点：发行条件严苛、流程漫长，时间与金钱成本高</td></tr>
+    <tr><td rowspan="3">外部股权融资</td><td>首次公开发行（IPO）</td><td>优点：<mark>发行范围广，上市后再融资难度和成本更低，提升声誉与价值</mark>。缺点：<mark>发行条件严苛、流程漫长，时间与金钱成本高</mark></td></tr>
     <tr><td>股权再融资（SEO）</td><td>上市公司再次发股。<mark>按原持股比例由现有股东认购（如配股）不稀释；不由现有股东认购或认购比例不一致（如定向增发）会稀释</mark></td></tr>
     <tr><td>私募股权融资</td><td>向特定投资者非公开融资，是多数初创期、发展期公司的选择；可引入与业务联系密切的战略投资者</td></tr>
-    <tr><td rowspan="2">外部债权融资</td><td>债券融资</td><td>直接融资；按利息是否固定、发行主体信用、付息方式等分类。两种特殊债券见下文</td></tr>
-    <tr><td>借款融资</td><td>间接融资。银行贷款：中小企业融资难，银行在资本市场占比过高。民间借贷相对银行：要求低、利率高、放款快</td></tr>
+    <tr><td rowspan="2">外部债权融资</td><td>债券融资</td><td><mark>直接融资</mark>；按利息是否固定、发行主体信用、付息方式等分类。两种特殊债券见下文</td></tr>
+    <tr><td>借款融资</td><td><mark>间接融资</mark>。银行贷款：中小企业融资难，银行在资本市场占比过高。民间借贷相对银行：要求低、利率高、放款快</td></tr>
   </tbody>
 </table>
 
 <div class="box"><div class="b-h">两种特殊债券</div>
-<p><span class="mark">可转换债券</span>：持有人可按约定条件把债券转成公司普通股。股价高于债券现值时转股，低于时继续拿利息和本金，<mark>这种选择权类似看涨期权</mark>，投资者愿意为它接受较低的票面利率，所以发行方的债权融资成本更低。发行人若写明赎回条款，在一定条件下也可以赎回。</p>
-<p><span class="mark">资产支持证券</span>：资产证券化的产物，用某项资产产生的现金流支付收益，通常以债券形式发行。企业把能产生现金流的资产（如住房抵押贷款、消费贷款、汽车贷款）出售，资产所有权不再属于企业，也就不承担企业的风险。优点：提高资产流动性；分出优先级与次级，高信用等级部分利率更低，降低融资成本；把风险资产卖出去，降低企业风险。</p></div>
+<p><span class="mark">可转换债券</span>：持有人可按约定条件把债券转成公司普通股。股价高于债券现值时转股，低于时继续拿利息和本金，<mark>这种选择权类似看涨期权</mark>，<mark>投资者愿意为它接受较低的票面利率，所以发行方的债权融资成本更低</mark>。发行人若写明赎回条款，在一定条件下也可以赎回。</p>
+<p><span class="mark">资产支持证券</span>：资产证券化的产物，<mark>用某项资产产生的现金流支付收益</mark>，通常以债券形式发行。企业把能产生现金流的资产（如住房抵押贷款、消费贷款、汽车贷款）出售，资产所有权不再属于企业，也就不承担企业的风险。<mark>优点：提高资产流动性；分出优先级与次级，高信用等级部分利率更低，降低融资成本；把风险资产卖出去，降低企业风险</mark>。</p></div>
 
 <h3 id="c11-finance">项目融资与传统公司融资的核心区别</h3>
 <p>项目融资（Project Finance）是大型工程建设常见的特殊融资安排，具备四大核心特征：</p>
 <ul>
-  <li><strong>依赖项目自身资产与现金流</strong>：贷款人主要依据项目未来产生的现金流作为还本付息来源，并以项目自身资产设定抵押，而非依赖项目发起人（母公司）的主体资信；</li>
-  <li><strong>有限追索权或无追索权（Limited / Non-recourse）</strong>：若项目失败违约，债权人只能处置项目自身资产清偿，无权向发起人追索（或仅在建设期提供有限担保），发起人的责任仅限于其出资额；</li>
-  <li><strong>表外融资（Off-balance Sheet）</strong>：项目通常设立独立的特殊目的实体（SPV），债务体现在 SPV 资产负债表上，不合并进发起人母公司的财务报表，不恶化母公司的资产负债率；</li>
-  <li><strong>多方结构化风险分担</strong>：通过工程总承包（EPC）、长期产品承购协议（Off-take）、特许经营协议（Concession）等一系列闭环合同群，将建设、市场、运营风险分配给最具承担能力的各参与方。（注：在资产变卖中，<strong>售后回租</strong>兼具资产变现、融资筹资与资产表外化的多重属性，是项目融资流动性管理的常用变体）。</li>
+  <li><strong><mark>依赖项目自身资产与现金流</mark></strong>：贷款人主要依据项目未来产生的现金流作为还本付息来源，并以项目自身资产设定抵押，而非依赖项目发起人（母公司）的主体资信；</li>
+  <li><strong><mark>有限追索权或无追索权（Limited / Non-recourse）</mark></strong>：若项目失败违约，债权人只能处置项目自身资产清偿，无权向发起人追索（或仅在建设期提供有限担保），发起人的责任仅限于其出资额；</li>
+  <li><strong><mark>表外融资（Off-balance Sheet）</mark></strong>：项目通常设立独立的特殊目的实体（SPV），债务体现在 SPV 资产负债表上，不合并进发起人母公司的财务报表，不恶化母公司的资产负债率；</li>
+  <li><strong><mark>多方结构化风险分担</mark></strong>：通过工程总承包（EPC）、长期产品承购协议（Off-take）、特许经营协议（Concession）等一系列闭环合同群，将建设、市场、运营风险分配给最具承担能力的各参与方。（注：在资产变卖中，<strong>售后回租</strong>兼具资产变现、融资筹资与资产表外化的多重属性，是项目融资流动性管理的常用变体）。</li>
 </ul>
 
 <h3>关键偿债能力评价指标</h3>
 <ul>
   <li><strong>偿债备付率（DSCR, Debt Service Coverage Ratio）</strong>：衡量项目在特定年份产生的现金流覆盖当期应还本付息额的安全裕度：
   $$DSCR_t = \frac{\text{可用于还本付息的资金}_t}{\text{当期应还本付息总额}_t} = \frac{OCF_t}{\text{当期还本额}_t + \text{当期付息额}_t}$$
-  （分子为当期未扣还本付息的现金流 $EBIT(1-t) + D + A - \Delta NWC_t$，即经营期无新增资本支出 $Capex$ 时的 $OCF_t$；工程实务通常要求 $DSCR \ge 1.2 \sim 1.3$ 作为安全线）。</li>
-  <li><strong>利息保障倍数（ICR, Interest Coverage Ratio）</strong>：衡量企业经营利润覆盖利息支出的倍数：$ICR = \dfrac{EBIT}{I}$。</li>
+  （分子为当期未扣还本付息的现金流 $EBIT(1-t) + D + A - \Delta NWC_t$，即经营期无新增资本支出 $Capex$ 时的 $OCF_t$；<mark>工程实务通常要求 $DSCR \ge 1.2 \sim 1.3$ 作为安全线</mark>）。</li>
+  <li><strong>利息保障倍数（ICR, Interest Coverage Ratio）</strong>：<mark>衡量企业经营利润覆盖利息支出的倍数：$ICR = \dfrac{EBIT}{I}$</mark>。</li>
 </ul>
 
-<p class="pitfall">"配股不稀释"有前提：现有股东按原持股比例认购。股权再融资是否稀释，取决于新股由谁认购、按什么比例认购，不取决于名称。</p>
+<p class="pitfall">"配股不稀释"有前提：现有股东按原持股比例认购。<mark>股权再融资是否稀释，取决于新股由谁认购、按什么比例认购，不取决于名称</mark>。</p>
 
 <details class="quiz"><summary>回想题</summary>
 <p><strong>1. 内部融资有哪三种？留存收益融资的优缺点？</strong>留存收益、资产变卖、营运资本。优点是成本低、不稀释；缺点是额度有限、没有税盾。</p>
@@ -2981,13 +3226,13 @@ $$\text{目标项目价值}=\text{目标项目指标 }a\times\frac{\text{可比�
 <h2>第12章 · 金融科技背景下的工程经济学<span class="role">展望 ★</span></h2>
 <p class="prereq">承接：全书的估值框架（第1–11章）。输出给：工程经济学今后的发展方向。</p>
 
-<p><span class="term">金融科技</span>按金融稳定理事会 2016 年的定义，是"技术驱动的金融创新"。相较传统金融有两个特点：金融与现代科技融合更深（如大数据风控、人工智能选投资组合，而不只是业务搬到线上）；由金融驱动转为技术驱动，核心是用户数据。它给工程经济学带来新的实践问题，也带来人工智能、大数据、云计算等新工具。</p>
+<p><span class="term">金融科技</span>按金融稳定理事会 2016 年的定义，是<mark>"技术驱动的金融创新"</mark>。相较传统金融有两个特点：<mark>金融与现代科技融合更深</mark>（如大数据风控、人工智能选投资组合，而不只是业务搬到线上）；<mark>由金融驱动转为技术驱动，核心是用户数据</mark>。它给工程经济学带来新的实践问题，也带来人工智能、大数据、云计算等新工具。</p>
 
 <p>最主要的挑战集中在项目估值上：</p>
 <table>
   <thead><tr><th>变化维度</th><th>现实表现</th><th>理论应对与启示</th></tr></thead>
   <tbody>
-    <tr><td>估值对象变了</td><td>从项目、公司扩展到一款 APP、一项技术，甚至一个人。例 12-1：网红甲 2016 年融资 1200 万元，四家投资方共占 12%（乙基金出资 500 万占 5%），对应总估值 1 亿元</td><td>估值的本质没变：抓住对象的关键特征，评估其价值来源</td></tr>
+    <tr><td>估值对象变了</td><td>从项目、公司扩展到一款 APP、一项技术，甚至一个人。例 12-1：网红甲 2016 年融资 1200 万元，四家投资方共占 12%（乙基金出资 500 万占 5%），对应总估值 1 亿元</td><td><mark>估值的本质没变：抓住对象的关键特征，评估其价值来源</mark></td></tr>
     <tr><td>估值方法变了</td><td>许多新对象没有规则的现金流，或现金流持续为负，绝对估值法难用；差异太大缺少可比项目、统计口径不一致，相对估值法也难用</td><td>用大数据、人工智能预测现金流；使用行业统一的统计口径</td></tr>
     <tr><td>融资实务变了</td><td>互联网科技企业往往<mark>先内部股权、再外部股权、最后外部债权</mark>，权衡理论和优序融资理论都解释不了</td><td>这类企业更接近遵循特殊的科技企业优序融资模式，对传统框架形成挑战</td></tr>
   </tbody>
@@ -2995,7 +3240,7 @@ $$\text{目标项目价值}=\text{目标项目指标 }a\times\frac{\text{可比�
 <p>（注：经典优序融资理论认为企业融资优先级一般为：内部资金 ＞ 债务融资 ＞ 股权融资。）</p>
 <p>未来方向有两条：技术发展推动估值方法论创新（借助信息技术缩短计算时间，让原本做不到的分析成为可能）；估值方法论创新也反过来为技术进步指明方向、提出更高标准。</p>
 
-<p class="pitfall">估值对象和方法在变，不等于第一公理失效。估值的本质未变，无论对什么对象，都要评估其价值来源；现金流折现在新对象上难用，是预测难，不是原理错。</p>
+<p class="pitfall"><mark>估值对象和方法在变，不等于第一公理失效。估值的本质未变</mark>，无论对什么对象，都要评估其价值来源；<mark>现金流折现在新对象上难用，是预测难，不是原理错</mark>。</p>
 
 <details class="quiz"><summary>回想题</summary>
 <p><strong>1. 金融科技给工程经济学带来哪三个变化？</strong>估值对象、估值方法、融资实务。</p>
@@ -3014,7 +3259,7 @@ $$\text{目标项目价值}=\text{目标项目指标 }a\times\frac{\text{可比�
     <tr><td>折现率 = 时间价值 + 风险补偿</td><td>第3章：两种价值、只补偿系统性风险；第8章：CAPM 中 $r_f$ 与 $\beta(r_m-r_f)$；第9章：风险调整法"国债收益率 + 信用溢价"、费雪方程剥离通胀</td><td>无论股权还是债权，要求的回报都是"无风险基准 + 风险溢价"</td></tr>
     <tr><td>反解折现率</td><td>第5章：$IRR$；第8章：事前估计法、DDM 由股价反解 $r_S$；第9章：到期收益率</td><td>都是"已知价格和现金流，求让二者相等的折现率"，即同一个 IRR 计算</td></tr>
     <tr><td>年金系数 $PVIFA$</td><td>第3章：年金现值；第5章：$EAA=NPV/PVIFA$；第6章：$EAA=C_0/PVIFA$</td><td>把一笔现值和等额年金互相换算</td></tr>
-    <tr><td>无套利与价值唯一</td><td>第1章：均衡价值下无法低买高卖；第7章：MM 定理；第8章：股权成本的多重含义本质统一、APT；第10章：两法等价</td><td>同一个项目只有一个价值，不同算法必须算出同一个数</td></tr>
+    <tr><td>无套利与价值唯一</td><td>第1章：均衡价值下无法低买高卖；第7章：MM 定理；第8章：股权成本的多重含义本质统一、APT；第10章：两法等价</td><td><mark>同一个项目只有一个价值，不同算法必须算出同一个数</mark></td></tr>
     <tr><td>借可比对象</td><td>第8章：可比公司 $\beta$；第9章：可比企业债权成本；第10章：相对估值法；第12章：新对象缺少可比项目</td><td>自己的数据测不出来时，借相似对象的数据，并调整差异（如去杠杆）</td></tr>
     <tr><td>灵活性有价值</td><td>第6章：决策树中的扩张与止损；第10章：期权估值法；第11章：可转债的转股权</td><td>"以后再决定"的权利可以定价，回报形状类似看涨期权</td></tr>
   </tbody>
@@ -3101,11 +3346,11 @@ flowchart TB
 <p class="prereq">说明：本节三个考点（MARR 基准收益率、NAV 净年值、价值工程）为工程经济学高频核心考点；BEP 盈亏平衡点已在第6章展开，点击该词条会跳转到第6章。</p>
 
 <h3 id="supp-marr">MARR：基准收益率（最低可接受收益率 $i_c$）</h3>
-<p><span class="term">基准收益率</span>是投资者对投资项目要求的<strong>最低财务盈利率</strong>，是判别项目可行性的底线。按常见记号约定（参见「符号总表」），习题中常直接把 $i_c$ 当 $r$ 代入折现，二者计算位置相同，但概念上 $i_c$ 是决策门槛。</p>
+<p><span class="term">基准收益率</span>是<mark>投资者对投资项目要求的<strong>最低财务盈利率</strong>，是判别项目可行性的底线</mark>。按常见记号约定（参见「符号总表」），习题中常直接把 $i_c$ 当 $r$ 代入折现，二者计算位置相同，但概念上 $i_c$ 是决策门槛。</p>
 <table>
   <thead><tr><th>维度</th><th>要点</th></tr></thead>
   <tbody>
-    <tr><td>测定构成</td><td>以<strong>资金成本（如名义 $WACC$）与资金机会成本的较大者</strong>为底线，再对超出企业平均风险的<strong>项目特有风险</strong>做调整（若从无风险实际利率出发，则逐层叠加通胀补偿与风险溢价，注意名义 $WACC$ 已含系统性风险与通胀预期，不可重复叠加）</td></tr>
+    <tr><td>测定构成</td><td><mark>以<strong>资金成本（如名义 $WACC$）与资金机会成本的较大者</strong>为底线，再对超出企业平均风险的<strong>项目特有风险</strong>做调整</mark>（若从无风险实际利率出发，则逐层叠加通胀补偿与风险溢价，注意名义 $WACC$ 已含系统性风险与通胀预期，不可重复叠加）</td></tr>
     <tr><td>判定准则</td><td>独立方案：$NPV(i_c)\ge 0$ 或 $IRR\ge i_c$ 可行；互斥方案：增量 $\Delta IRR\ge i_c$ 选投资大的方案</td></tr>
     <tr><td>影响因素</td><td>资金供求、资本成本、通货膨胀、项目风险大小共同决定，<mark>不是一成不变</mark>；风险不同的项目应取不同的 $i_c$</td></tr>
     <tr><td>口径匹配</td><td>名义现金流配名义 $i_c$、实际现金流配实际 $i_c$（费雪方程），与第9章口径一致</td></tr>
@@ -3114,7 +3359,7 @@ flowchart TB
 <p class="pitfall">$i_c$ 取得过高会错杀好项目、过低会放行差项目；它随项目风险与资金环境调整，不能全公司一个数用到底。</p>
 
 <h3 id="supp-nav">NAV：净年值法（寿命不等方案比选）</h3>
-<p><span class="term">净年值</span>把项目整个寿命期的净现值按资金回收公式等额分摊到各年：$NAV = NPV \times (A/P, i, n) = \dfrac{NPV}{PVIFA(i,n)}$。它就是本书第5章<span class="mark">约当年金 EAA</span> 的另一个名字——同一工具，国内考试称 NAV/AW，本书称 EAA。</p>
+<p><span class="term">净年值</span><mark>把项目整个寿命期的净现值按资金回收公式等额分摊到各年</mark>：$NAV = NPV \times (A/P, i, n) = \dfrac{NPV}{PVIFA(i,n)}$。它就是本书第5章<span class="mark">约当年金 EAA</span> 的另一个名字——<mark>同一工具，国内考试称 NAV/AW，本书称 EAA</mark>。</p>
 <table>
   <thead><tr><th>方案类型</th><th>判定准则</th></tr></thead>
   <tbody>
@@ -3127,7 +3372,7 @@ flowchart TB
 <p class="pitfall">NAV/EAA 比选寿命不等方案隐含「到期后可按原状态无限重置」的假设，与重置链法（最小公倍数寿命法）结论严格等价；项目不可重置时不能用。</p>
 
 <h3 id="supp-ve">价值工程：$V=F/C$</h3>
-<p><span class="term">价值工程</span>通过对产品或服务的功能与全寿命周期成本（LCC）做系统分析，力图以<strong>最低全寿命成本可靠实现必要功能</strong>。核心公式 $V=\dfrac{F}{C}$（价值 = 功能 / 成本）。</p>
+<p><span class="term">价值工程</span>通过对产品或服务的功能与全寿命周期成本（LCC）做系统分析，<mark>力图以<strong>最低全寿命成本可靠实现必要功能</strong></mark>。核心公式 $V=\dfrac{F}{C}$（<mark>价值 = 功能 / 成本</mark>）。</p>
 <table>
   <thead><tr><th>途径</th><th>功能 $F$</th><th>成本 $C$</th><th>说明</th></tr></thead>
   <tbody>
@@ -3139,7 +3384,7 @@ flowchart TB
   </tbody>
 </table>
 <p><strong>价值系数与对象选择</strong>：$V_i=\dfrac{F_i}{C_i}$。<mark>$V_i&lt;1$ 表示成本偏高，应列为重点改进对象</mark>；$V_i&gt;1$ 表示功能重要或成本分配不足；$V_i\approx 1$ 表示功能与成本匹配。对象选择优先挑成本高、功能重要、改进潜力大的部件（可用 ABC 分析法按成本比重分类）。</p>
-<p class="pitfall">$V_i&gt;1$ 不一定「好」：可能是功能过剩或成本分配不足，需结合功能重要性具体分析，不能只看比值大小。</p>
+<p class="pitfall"><mark>$V_i&gt;1$ 不一定「好」：可能是功能过剩或成本分配不足</mark>，需结合功能重要性具体分析，不能只看比值大小。</p>
 
 <details class="quiz"><summary>回想题</summary>
 <p><strong>1. 基准收益率 $i_c$ 如何测定？判定准则是什么？</strong>以资金成本（如名义 WACC）与资金机会成本的较大者为底线，再按项目特有风险调整（注意名义 WACC 已含通胀与系统性风险，不可重复叠加）；独立方案 $NPV(i_c)\ge 0$ 或 $IRR\ge i_c$ 可行，互斥方案 $\Delta IRR\ge i_c$ 选大方案。</p>
@@ -7514,25 +7759,10 @@ flowchart TB
     const tooltip = document.getElementById('term-tooltip');
     if (!article || !tooltip) return;
 
-    const ttBadge = tooltip.querySelector('.tt-badge');
-    const ttSupp = tooltip.querySelector('.tt-supp');
-    const ttTitle = tooltip.querySelector('.tt-title');
     const ttClose = tooltip.querySelector('.tt-close');
-    const ttEn = tooltip.querySelector('.tt-en');
-    const ttDef = tooltip.querySelector('.tt-def');
-    const ttFormulaBox = tooltip.querySelector('.tt-formula');
-    const ttTex = tooltip.querySelector('.tt-tex');
-    const ttSymbolsBox = tooltip.querySelector('.tt-symbols');
-    const ttSymbolsBody = tooltip.querySelector('.tt-symbols-body');
-    const ttRuleBox = tooltip.querySelector('.tt-rule');
-    const ttRuleBody = tooltip.querySelector('.tt-rule-body');
-    const ttExampleBox = tooltip.querySelector('.tt-example');
-    const ttExampleBody = tooltip.querySelector('.tt-example-body');
-    const ttExamBox = tooltip.querySelector('.tt-exam');
-    const ttExamBody = tooltip.querySelector('.tt-exam-body');
-    const ttDisambigBox = tooltip.querySelector('.tt-disambig');
-    const ttDisambigBody = tooltip.querySelector('.tt-disambig-body');
-    const ttRelated = tooltip.querySelector('.tt-related');
+    const ttPin = tooltip.querySelector('.tt-pin');
+    const pinnedLayer = document.getElementById('pinned-layer');
+    const PIN_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>';
 
     let isTouch = false;
     let hideTimer = null;
@@ -8201,48 +8431,93 @@ flowchart TB
       clearActiveTrigger();
     }
 
-    function renderCard(data, key, sectionIds) {
+    const CARD_BODY_HTML =
+      '<div class="tt-header">' +
+        '<span class="tt-badge"></span>' +
+        '<span class="tt-supp" hidden>核心补充</span>' +
+        '<span class="tt-title"></span>' +
+        '<button class="tt-close" type="button" aria-label="关闭浮窗">×</button>' +
+        '<button class="tt-pin is-pinned" type="button" aria-label="取消钉住" title="取消钉住">' + PIN_SVG + '</button>' +
+      '</div>' +
+      '<div class="tt-en"></div>' +
+      '<div class="tt-def"></div>' +
+      '<div class="tt-block tt-formula"><span class="tt-lbl">公式</span><div class="tt-tex"></div></div>' +
+      '<div class="tt-block tt-symbols"><span class="tt-lbl">符号</span><div class="tt-symbols-body"></div></div>' +
+      '<div class="tt-block tt-rule"><span class="tt-lbl">准则</span><div class="tt-rule-body"></div></div>' +
+      '<div class="tt-block tt-example"><span class="tt-lbl">例</span><div class="tt-example-body"></div></div>' +
+      '<div class="tt-block tt-exam"><span class="tt-lbl">考点</span><div class="tt-exam-body"></div></div>' +
+      '<div class="tt-block tt-disambig"><span class="tt-lbl">易混</span><div class="tt-disambig-body"></div></div>' +
+      '<div class="tt-related"></div>';
+
+    function tooltipRefs(root) {
+      return {
+        badge: root.querySelector('.tt-badge'),
+        supp: root.querySelector('.tt-supp'),
+        title: root.querySelector('.tt-title'),
+        en: root.querySelector('.tt-en'),
+        def: root.querySelector('.tt-def'),
+        formulaBox: root.querySelector('.tt-formula'),
+        tex: root.querySelector('.tt-tex'),
+        symbolsBox: root.querySelector('.tt-symbols'),
+        symbolsBody: root.querySelector('.tt-symbols-body'),
+        ruleBox: root.querySelector('.tt-rule'),
+        ruleBody: root.querySelector('.tt-rule-body'),
+        exampleBox: root.querySelector('.tt-example'),
+        exampleBody: root.querySelector('.tt-example-body'),
+        examBox: root.querySelector('.tt-exam'),
+        examBody: root.querySelector('.tt-exam-body'),
+        disambigBox: root.querySelector('.tt-disambig'),
+        disambigBody: root.querySelector('.tt-disambig-body'),
+        related: root.querySelector('.tt-related')
+      };
+    }
+
+    function renderCard(data, key, sectionIds, root) {
+      root = root || tooltip;
+      const R = tooltipRefs(root);
       const currentKey = key || Object.keys(GLOSSARY_DB).find(k => GLOSSARY_DB[k] === data) || '';
-      const activeSections = sectionIds || (activeTrigger ? sectionIdsOf(activeTrigger) : []);
-      ttBadge.textContent = data.badge || '专业考点';
-      ttSupp.hidden = !data.external;
-      ttTitle.textContent = data.title || '';
+      const activeSections = sectionIds || (root === tooltip
+        ? (activeTrigger ? sectionIdsOf(activeTrigger) : [])
+        : (root._sectionIds || []));
+      R.badge.textContent = data.badge || '专业考点';
+      R.supp.hidden = !data.external;
+      R.title.textContent = data.title || '';
 
       if (data.en) {
-        ttEn.textContent = data.en;
-        ttEn.style.display = 'block';
+        R.en.textContent = data.en;
+        R.en.style.display = 'block';
       } else {
-        ttEn.style.display = 'none';
+        R.en.style.display = 'none';
       }
 
-      ttDef.innerHTML = data.def || '';
+      R.def.innerHTML = data.def || '';
 
       // 公式：优先 KaTeX 渲染 tex，离线回退纯文本
-      ttTex.textContent = '';
+      R.tex.textContent = '';
       const texLines = data.tex ? (Array.isArray(data.tex) ? data.tex : [data.tex]) : null;
       if (texLines && window.katex) {
         texLines.forEach(line => {
           const div = document.createElement('div');
           div.className = 'tt-tex-line';
           renderTexInto(div, line);
-          ttTex.appendChild(div);
+          R.tex.appendChild(div);
         });
-        ttFormulaBox.style.display = 'flex';
+        R.formulaBox.style.display = 'flex';
       } else if (data.formula) {
         data.formula.split(/<br\s*\/?>/).forEach(line => {
           const div = document.createElement('div');
           div.className = 'tt-tex-line tt-tex-fallback';
           div.textContent = line;
-          ttTex.appendChild(div);
+          R.tex.appendChild(div);
         });
-        ttFormulaBox.style.display = 'flex';
+        R.formulaBox.style.display = 'flex';
       } else {
-        ttFormulaBox.style.display = 'none';
+        R.formulaBox.style.display = 'none';
       }
 
       // 符号释义：逐项解析公式符号并建立跨考点联动
-      if (ttSymbolsBody) {
-        ttSymbolsBody.textContent = '';
+      if (R.symbolsBody) {
+        R.symbolsBody.textContent = '';
         if (data.symbols && typeof data.symbols === 'object') {
           const symEntries = Object.entries(data.symbols);
           if (symEntries.length > 0) {
@@ -8260,9 +8535,13 @@ flowchart TB
                 tag.title = '点击查看关联考点：' + GLOSSARY_DB[targetKey].title;
                 tag.addEventListener('click', function(e) {
                   e.stopPropagation();
-                  renderCard(GLOSSARY_DB[targetKey], targetKey);
-                  if (activeTrigger) positionTooltip(activeTrigger);
-                  armMoveCheck();
+                  if (root === tooltip) {
+                    renderCard(GLOSSARY_DB[targetKey], targetKey);
+                    if (activeTrigger) positionTooltip(activeTrigger);
+                    armMoveCheck();
+                  } else {
+                    renderCard(GLOSSARY_DB[targetKey], targetKey, undefined, root);
+                  }
                 });
               }
 
@@ -8271,63 +8550,63 @@ flowchart TB
               desc.textContent = sDesc;
               row.appendChild(tag);
               row.appendChild(desc);
-              ttSymbolsBody.appendChild(row);
+              R.symbolsBody.appendChild(row);
             });
-            ttSymbolsBox.style.display = 'flex';
+            R.symbolsBox.style.display = 'flex';
           } else {
-            ttSymbolsBox.style.display = 'none';
+            R.symbolsBox.style.display = 'none';
           }
         } else {
-          ttSymbolsBox.style.display = 'none';
+          R.symbolsBox.style.display = 'none';
         }
       }
 
       if (data.rule) {
-        ttRuleBody.innerHTML = data.rule;
-        ttRuleBox.style.display = 'flex';
+        R.ruleBody.innerHTML = data.rule;
+        R.ruleBox.style.display = 'flex';
       } else {
-        ttRuleBox.style.display = 'none';
+        R.ruleBox.style.display = 'none';
       }
 
       if (data.example) {
-        ttExampleBody.textContent = data.example;
-        ttExampleBox.style.display = 'flex';
+        R.exampleBody.textContent = data.example;
+        R.exampleBox.style.display = 'flex';
       } else {
-        ttExampleBox.style.display = 'none';
+        R.exampleBox.style.display = 'none';
       }
 
       if (data.exam) {
-        ttExamBody.innerHTML = data.exam;
-        ttExamBox.style.display = 'flex';
+        R.examBody.innerHTML = data.exam;
+        R.examBox.style.display = 'flex';
       } else {
-        ttExamBox.style.display = 'none';
+        R.examBox.style.display = 'none';
       }
 
       // 同符异义辨析：仅对跨章重名符号显示，优先突出当前章节语境
-      if (ttDisambigBox && ttDisambigBody) {
+      if (R.disambigBox && R.disambigBody) {
         const hm = HOMONYM_NOTES[currentKey];
         if (hm) {
-          ttDisambigBody.textContent = '';
+          R.disambigBody.textContent = '';
           if (hm.ctx && activeSections.length) {
             const matchedSec = activeSections.find(sid => hm.ctx[sid]);
             if (matchedSec) {
               const ctxSpan = document.createElement('span');
               ctxSpan.className = 'tt-ctx-now';
               ctxSpan.textContent = hm.ctx[matchedSec];
-              ttDisambigBody.appendChild(ctxSpan);
+              R.disambigBody.appendChild(ctxSpan);
             }
           }
           const noteSpan = document.createElement('span');
           noteSpan.textContent = hm.note;
-          ttDisambigBody.appendChild(noteSpan);
-          ttDisambigBox.style.display = 'flex';
+          R.disambigBody.appendChild(noteSpan);
+          R.disambigBox.style.display = 'flex';
         } else {
-          ttDisambigBox.style.display = 'none';
+          R.disambigBox.style.display = 'none';
         }
       }
 
       // 关联考点 chips：原地换卡（支持别名归一化与去重，自动融合公式符号中的关联概念）
-      ttRelated.textContent = '';
+      R.related.textContent = '';
       const autoSymbolKeys = data.symbols ? Object.keys(data.symbols).map(s => {
         const hit = lookupSymbol(s);
         return hit ? hit.key : null;
@@ -8340,7 +8619,7 @@ flowchart TB
         const lbl = document.createElement('span');
         lbl.className = 'tt-related-lbl';
         lbl.textContent = '关联';
-        ttRelated.appendChild(lbl);
+        R.related.appendChild(lbl);
         uniqueRelated.forEach(k => {
           const chip = document.createElement('button');
           chip.type = 'button';
@@ -8349,15 +8628,26 @@ flowchart TB
           chip.setAttribute('aria-label', '查看关联考点：' + GLOSSARY_DB[k].title);
           chip.addEventListener('click', function(e) {
             e.stopPropagation();
-            renderCard(GLOSSARY_DB[k], k);
-            if (activeTrigger) positionTooltip(activeTrigger);
-            armMoveCheck();
+            if (root === tooltip) {
+              renderCard(GLOSSARY_DB[k], k);
+              if (activeTrigger) positionTooltip(activeTrigger);
+              armMoveCheck();
+            } else {
+              renderCard(GLOSSARY_DB[k], k, undefined, root);
+            }
           });
-          ttRelated.appendChild(chip);
+          R.related.appendChild(chip);
         });
-        ttRelated.style.display = 'flex';
+        R.related.style.display = 'flex';
       } else {
-        ttRelated.style.display = 'none';
+        R.related.style.display = 'none';
+      }
+
+      root._cardState = { data, key: currentKey, sectionIds: activeSections };
+      if (root !== tooltip) {
+        root.dataset.termKey = currentKey;
+        root.setAttribute('aria-label', (data.title || currentKey || '术语卡片') + '（已钉住，可拖动）');
+        clampPinnedCard(root);
       }
     }
 
@@ -8385,6 +8675,101 @@ flowchart TB
       tooltip.style.left = left + 'px';
       tooltip.style.top = top + 'px';
     }
+
+    let pinnedZ = 0;
+
+    function clampPinnedCard(card) {
+      const margin = 8;
+      const w = card.offsetWidth;
+      const h = card.offsetHeight;
+      let left = parseFloat(card.style.left);
+      let top = parseFloat(card.style.top);
+      if (isNaN(left)) left = margin;
+      if (isNaN(top)) top = margin;
+      const maxLeft = Math.max(margin, window.innerWidth - w - margin);
+      const maxTop = Math.max(margin, window.innerHeight - h - margin);
+      card.style.left = Math.min(Math.max(margin, left), maxLeft) + 'px';
+      card.style.top = Math.min(Math.max(margin, top), maxTop) + 'px';
+    }
+
+    function initPinnedCard(card) {
+      const header = card.querySelector('.tt-header');
+      const closeBtn = card.querySelector('.tt-close');
+      const pinBtn = card.querySelector('.tt-pin');
+      function removeCard(e) {
+        if (e) e.stopPropagation();
+        card.remove();
+      }
+      if (closeBtn) closeBtn.addEventListener('click', removeCard);
+      if (pinBtn) pinBtn.addEventListener('click', removeCard);
+      if (!header) return;
+      header.addEventListener('pointerdown', function(e) {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        if (e.target.closest('button')) return;
+        e.preventDefault();
+        card.style.zIndex = String(++pinnedZ);
+        const rect = card.getBoundingClientRect();
+        const dx = e.clientX - rect.left;
+        const dy = e.clientY - rect.top;
+        card.classList.add('is-dragging');
+        document.body.classList.add('tt-card-dragging');
+        try { header.setPointerCapture(e.pointerId); } catch (err) {}
+        function onMove(ev) {
+          const margin = 8;
+          const w = card.offsetWidth;
+          const h = card.offsetHeight;
+          const maxLeft = Math.max(margin, window.innerWidth - w - margin);
+          const maxTop = Math.max(margin, window.innerHeight - h - margin);
+          card.style.left = Math.min(Math.max(margin, ev.clientX - dx), maxLeft) + 'px';
+          card.style.top = Math.min(Math.max(margin, ev.clientY - dy), maxTop) + 'px';
+        }
+        function onEnd(ev) {
+          card.classList.remove('is-dragging');
+          document.body.classList.remove('tt-card-dragging');
+          try { header.releasePointerCapture(ev.pointerId); } catch (err) {}
+          header.removeEventListener('pointermove', onMove);
+          header.removeEventListener('pointerup', onEnd);
+          header.removeEventListener('pointercancel', onEnd);
+        }
+        header.addEventListener('pointermove', onMove);
+        header.addEventListener('pointerup', onEnd);
+        header.addEventListener('pointercancel', onEnd);
+      });
+    }
+
+    function pinCurrentCard() {
+      if (!pinnedLayer) return;
+      const state = tooltip._cardState;
+      if (!state) return;
+      let existing = null;
+      pinnedLayer.querySelectorAll('.tt-pinned').forEach(c => {
+        if (c.dataset.termKey === state.key) existing = c;
+      });
+      if (existing) {
+        existing.style.zIndex = String(++pinnedZ);
+        hideTooltip();
+        return;
+      }
+      const rect = tooltip.getBoundingClientRect();
+      const card = document.createElement('div');
+      card.className = 'term-card tt-pinned show';
+      card.setAttribute('role', 'dialog');
+      card.innerHTML = CARD_BODY_HTML;
+      card._sectionIds = state.sectionIds || [];
+      card.style.width = Math.min(rect.width, window.innerWidth - 16) + 'px';
+      card.style.left = rect.left + 'px';
+      card.style.top = rect.top + 'px';
+      pinnedLayer.appendChild(card);
+      renderCard(state.data, state.key, state.sectionIds, card);
+      clampPinnedCard(card);
+      initPinnedCard(card);
+      hideTooltip();
+    }
+
+    window.addEventListener('resize', function() {
+      if (!pinnedLayer) return;
+      pinnedLayer.querySelectorAll('.tt-pinned').forEach(clampPinnedCard);
+    });
 
     // 术语提示模式：'all'（始终显示，默认）| 'first'（每节首次）| 'off'（不显示）
     let termMode = 'all';
@@ -8494,6 +8879,7 @@ flowchart TB
 
     document.addEventListener('mouseover', function(e) {
       if (isTouch || awaitingMoveCheck) return;
+      if (e.target.closest('#pinned-layer')) return;
       const target = e.target.closest(TERM_SELECTOR);
       if (target && isTermTriggerActive(target)) {
         showTooltipFor(target);
@@ -8540,6 +8926,7 @@ flowchart TB
     }, { passive: true });
 
     document.addEventListener('click', function(e) {
+      if (e.target.closest('#pinned-layer')) return;
       const target = e.target.closest(TERM_SELECTOR);
       if (target && isTermTriggerActive(target)) {
         if (e.target.tagName.toLowerCase() === 'a') return;
@@ -8551,6 +8938,12 @@ flowchart TB
 
     if (ttClose) {
       ttClose.addEventListener('click', hideTooltip);
+    }
+    if (ttPin) {
+      ttPin.addEventListener('click', function(e) {
+        e.stopPropagation();
+        pinCurrentCard();
+      });
     }
 
     // F. 三模式切换与样式隔离（每节首次 / 始终显示 / 不显示）
