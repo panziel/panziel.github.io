@@ -75,12 +75,26 @@
       color: var(--ink);
     }
 
+    .category-sections {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      padding-bottom: 48px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+
     .category-list {
       list-style: none;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      padding-bottom: 48px;
     }
 
     .category-item {
@@ -155,53 +169,73 @@
       <h1 class="page-title">Panziel's Space</h1>
     </div>
 
-    <ul class="category-list">
-      <li>
-        <a class="category-item" href="courses/ai-intro/">
-          <span class="category-link">人工智能导论</span>
-          <span class="category-meta">
-            6 篇讲义
-            <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-          </span>
-        </a>
-      </li>
-      <li>
-        <a class="category-item" href="courses/quantitative-analysis/">
-          <span class="category-link">定量分析</span>
-          <span class="category-meta">
-            10 篇讲义
-            <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-          </span>
-        </a>
-      </li>
-      <li>
-        <a class="category-item" href="courses/engineering-economics/">
-          <span class="category-link">工程经济学</span>
-          <span class="category-meta">
-            6 篇讲义 · 1 份作业全解
-            <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-          </span>
-        </a>
-      </li>
-      <li>
-        <a class="category-item" href="courses/english/">
-          <span class="category-link">英语</span>
-          <span class="category-meta">
-            3 份材料
-            <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-          </span>
-        </a>
-      </li>
-      <li>
-        <a class="category-item" href="courses/sizheng/">
-          <span class="category-link">思政备考手册</span>
-          <span class="category-meta">
-            1 份材料
-            <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-          </span>
-        </a>
-      </li>
-    </ul>
+    <div class="category-sections">
+      <section aria-labelledby="section-tools">
+        <h2 class="section-title" id="section-tools">工具与参考</h2>
+        <ul class="category-list">
+          <li>
+            <a class="category-item" href="tools/ui-gallery/">
+              <span class="category-link">UI/UE 博物馆</span>
+              <span class="category-meta">
+                102 个交互展品
+                <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="section-courses">
+        <h2 class="section-title" id="section-courses">课程资料</h2>
+        <ul class="category-list">
+          <li>
+            <a class="category-item" href="courses/ai-intro/">
+              <span class="category-link">人工智能导论</span>
+              <span class="category-meta">
+                6 篇讲义
+                <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="category-item" href="courses/quantitative-analysis/">
+              <span class="category-link">定量分析</span>
+              <span class="category-meta">
+                10 篇讲义
+                <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="category-item" href="courses/engineering-economics/">
+              <span class="category-link">工程经济学</span>
+              <span class="category-meta">
+                6 篇讲义 · 1 份作业全解
+                <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="category-item" href="courses/english/">
+              <span class="category-link">英语</span>
+              <span class="category-meta">
+                3 份材料
+                <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="category-item" href="courses/sizheng/">
+              <span class="category-link">思政备考手册</span>
+              <span class="category-meta">
+                1 份材料
+                <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
