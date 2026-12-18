@@ -492,6 +492,17 @@
     border: 1px solid var(--border-strong);
   }
 
+  .qa-tag.q-zh {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .qa-tag.a-zh {
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border-strong);
+  }
+
   .qa-q {
     font-weight: 600;
     color: var(--ink);
@@ -499,6 +510,24 @@
 
   .qa-a {
     color: var(--en-color);
+  }
+
+  .qa-zh {
+    margin-top: 0.5rem;
+    padding: 0.45rem 0.7rem;
+    background: var(--surface-subtle);
+    border-left: 2px solid var(--border-strong);
+    border-radius: 0 6px 6px 0;
+    font-size: var(--text-sm);
+  }
+
+  .qa-zh .qa-q {
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+
+  .qa-zh .qa-a {
+    color: var(--ink-2);
   }
 
   .scenario {
@@ -944,8 +973,14 @@
     <div class="sc-head"><span class="sc-no">1</span><span class="sc-title">美国同事迟到缺席演示</span><span class="sc-dim">个人责任</span></div>
     <p class="sc-sit">你是项目负责人。美国同事因堵车缺席小组演示，提议未被采纳，你忍不住当众批评了他。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>他说 “But, it is not my problem, the traffic was so bad.” 你怎么回？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>It is your responsibility to make sure you are here in time. If you are late, it is your own problem, and you should be responsible for that.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>He says, "But, it is not my problem, the traffic was so bad." How do you respond?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>It is your responsibility to make sure you are here in time. If you are late, it is your own problem, and you should be responsible for that.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>他说：“但这不是我的问题，交通太堵了。”你怎么回应？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>确保按时到场是你的责任。迟到是你自己的问题，你应该为此负责。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：对方按个人责任逻辑思考。直接用个人职责和后果回击，比讲“拖累团队”更有说服力。</p>
   </div>
@@ -954,8 +989,14 @@
     <div class="sc-head"><span class="sc-no">2</span><span class="sc-title">只咨询半小时，账单按一小时</span><span class="sc-dim">契约与时间</span></div>
     <p class="sc-sit">英国心理咨询师收费 500 英镑一小时。你因堵车迟到半小时，只做了半小时治疗，账单仍按一小时收费。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>你问 “I only had half an hour. Why is the bill for a full hour?” 对方怎么答？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>I have reserved one hour for you. You are late, and you should be responsible for yourself.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>You ask, "I only had half an hour. Why is the bill for a full hour?" How does the counselor reply?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>I have reserved one hour for you. You are late, and you should be responsible for yourself.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>你问：“我只咨询了半小时，为什么账单按一整小时算？”咨询师怎么答？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>我为你预留了一整个小时。你迟到了，应该为自己负责。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：对方出售的是为你预留的时间段，迟到造成的损失由本人承担，解释和道歉不转移费用。</p>
   </div>
@@ -964,8 +1005,14 @@
     <div class="sc-head"><span class="sc-no">3</span><span class="sc-title">未经预约直接上门被拒</span><span class="sc-dim">预约与日程</span></div>
     <p class="sc-sit">你在德国或日本出差，没提前预约就直接去拜访合作方（或去理发店），前台拒绝接待。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>前台说 “We only see visitors with an appointment.” 你怎么回？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>I apologize for coming without an appointment. Could we book the earliest open slot this week? I will confirm by email.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>The receptionist says, "We only see visitors with an appointment." How do you respond?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>I apologize for coming without an appointment. Could we book the earliest open slot this week? I will confirm by email.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>前台说：“我们只接待有预约的来访者。”你怎么回应？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>抱歉我没有预约就贸然前来。我们能约本周最早的空闲时段吗？我会发邮件确认。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：高规避文化把固定日程当成秩序底线，不是针对你。马上认错、约下次时间并邮件确认。</p>
   </div>
@@ -974,8 +1021,14 @@
     <div class="sc-head"><span class="sc-no">4</span><span class="sc-title">当天通知客户改期</span><span class="sc-dim">变动管理</span></div>
     <p class="sc-sit">你当天早上才通知德国客户，原定启动会改到下周。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>他说 “This is not acceptable. We agreed on this date two months ago.” 你怎么回？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>You are right, and I apologize for the late notice. Here is the revised schedule in writing, with the reason and what stays unchanged.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>The client says, "This is not acceptable. We agreed on this date two months ago." How do you respond?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>You are right, and I apologize for the late notice. Here is the revised schedule in writing, with the reason and what stays unchanged.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>客户说：“这不可接受，这个日期是我们两个月前定好的。”你怎么回应？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>您说得对，非常抱歉通知得太晚。这是书面调整后的日程，写明了原因以及保持不变的部分。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：对方反感的是既定安排被突然打破。先认错，再书面说明新时间、原因和不受影响的部分。</p>
   </div>
@@ -984,8 +1037,14 @@
     <div class="sc-head"><span class="sc-no">5</span><span class="sc-title">交付延期，对方只说“我会努力”</span><span class="sc-dim">明确承诺</span></div>
     <p class="sc-sit">同事的交付已经晚了三天，沟通时只反复说“最近很忙，我会尽力尽快”。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>你怎么把模糊表态落成可执行承诺？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>I understand you are busy. Let us agree on two concrete steps and a firm date. Next time, please alert me before the deadline.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>Your colleague only says, "I am busy, and I will try my best." How do you turn this into a clear commitment?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>I understand you are busy. Let us agree on two concrete steps and a firm date. Next time, please alert me before the deadline.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>同事只说：“我很忙，我会尽力的。”你怎么把模糊表态落成明确承诺？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>我理解你很忙。我们先敲定两个具体步骤和一个确定日期。下次请在截止日前提前告诉我。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：“我会努力”没有验收标准。把它转成具体动作、明确截止日和提前预警机制。</p>
   </div>
@@ -1016,8 +1075,14 @@
     <div class="sc-head"><span class="sc-no">1</span><span class="sc-title">学生会主席进场没买票，被法国同学当众喊出</span><span class="sc-dim">规则平等</span></div>
     <p class="sc-sit">你是新任 MBA 学生会主席，去参加团队合办的派对，跟门口收票的法国同学打个招呼就直接进了场，他大声喊出来让你很尴尬。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>他喊 “Look, the president did not buy the ticket!” 你当场怎么回？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>Good catch, and thank you for keeping the rule fair. Let me buy my ticket right now. No one should be an exception, including me.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>He shouts, "Look, the president did not buy the ticket!" How do you respond on the spot?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>Good catch, and thank you for keeping the rule fair. Let me buy my ticket right now. No one should be an exception, including me.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>他大喊：“看，主席没买票！”你当场怎么回应？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>提醒得对，感谢你维护规则公平。我现在就去买票。任何人都不该例外，包括我。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：对方认的是规则面前人人平等，不是针对你的职位。当场笑着买票，既保住格局也赢得尊重。</p>
   </div>
@@ -1026,8 +1091,14 @@
     <div class="sc-head"><span class="sc-no">2</span><span class="sc-title">朋友超速撞人，请你作伪证</span><span class="sc-dim">法律与人情</span></div>
     <p class="sc-sit">限速 30 公里路段，朋友开到 40 以上撞倒行人，现场无监控无记录仪。你是唯一目击者，朋友私下求你向警察说没超速。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>他说 “No one else saw it. As my friend, just tell the police I was under 30.” 你怎么回？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>You are my friend, and I will help you find a good lawyer and stay with you through this. However, I cannot lie to the police.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>Your friend says, "No one else saw it. As my friend, just tell the police I was under 30." How do you respond?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>You are my friend, and I will help you find a good lawyer and stay with you through this. However, I cannot lie to the police.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>朋友说：“没别人看见。看在朋友份上，你就跟警察说我没超过 30。”你怎么回应？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>你是我朋友，我会帮你找好律师并一直陪你处理这件事。但我不能向警察说谎。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：法律底线不能用私交交换。先明确站在朋友一边提供合法帮助，再干脆划清不能作伪证的红线。</p>
   </div>
@@ -1036,8 +1107,14 @@
     <div class="sc-head"><span class="sc-no">3</span><span class="sc-title">德国同事坚持按岗位流程走，不肯顺手帮忙</span><span class="sc-dim">程序与分工</span></div>
     <p class="sc-sit">墙上钉幅画或改个小配置，你觉得顺手几分钟就能搞定，德国同事却说这属于另一部门职责，必须先填单审批。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>他说 “That is not my role. We need the proper approval first.” 你怎么回？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>Understood. I respect the procedure. Who is the right person to submit the request to, and which step takes the longest?</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>He says, "That is not my role. We need the proper approval first." How do you respond?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>Understood. I respect the procedure. Who is the right person to submit the request to, and which step takes the longest?</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>他说：“这不是我的职责，必须先走正规审批。”你怎么回应？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>明白，我尊重流程。请问这项申请该提交给谁？哪一步耗时最长？</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：分工和流程在他那里是安全与责任边界，不是推诿。不劝他破例，直接问清对接人和关键耗时步骤。</p>
   </div>
@@ -1046,8 +1123,14 @@
     <div class="sc-head"><span class="sc-no">4</span><span class="sc-title">请供应商跳过审批直接发货被拒</span><span class="sc-dim">风控底线</span></div>
     <p class="sc-sit">为抢一周工期，你请海外供应商先跳过内部质量审批直接发货。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>他说 “We cannot skip it. The procedure exists for a reason.” 你怎么回？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>Fair enough. I am not asking you to break the rule. Could we prepare shipping in parallel while the approval runs?</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>The supplier says, "We cannot skip it. The procedure exists for a reason." How do you respond?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>Fair enough. I am not asking you to break the rule. Could we prepare shipping in parallel while the approval runs?</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>供应商说：“我们不能跳过审批，流程设立是有原因的。”你怎么回应？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>合情合理，我不是要你打破规则。我们能否在走审批的同时并行准备发货？</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：要求别人跳过风控会立刻失去信任。把诉求改为规则内的并行推进。</p>
   </div>
@@ -1056,8 +1139,14 @@
     <div class="sc-head"><span class="sc-no">5</span><span class="sc-title">合作方送来贵重礼物</span><span class="sc-dim">合规拒礼</span></div>
     <p class="sc-sit">海外客户或供应商出于客气送来一件明显超出限额的贵重礼品。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>你怎么拒绝才不伤感情？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>Thank you very much for your kindness. Our company policy does not allow me to accept valuable gifts. May I keep your card instead?</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>A business partner offers you an expensive gift. How do you decline politely?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>Thank you very much for your kindness. Our company policy does not allow me to accept valuable gifts. May I keep your card instead?</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>合作方送来一件贵重礼品，你怎么礼貌拒绝？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>非常感谢您的美意。但公司制度不允许我收受贵重礼品，我可以只留下您的卡片吗？</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：先感谢心意，再把拒绝归因于公司统一制度，既守住合规又给足对方台阶。</p>
   </div>
@@ -1088,9 +1177,16 @@
     <div class="sc-head"><span class="sc-no">1</span><span class="sc-title">与上级意见相左 vs 与同级分歧</span><span class="sc-dim">层级渠道</span></div>
     <p class="sc-sit">上级提出的项目方案有明显风险，但你在跨国团队里不确定该怎么提出反对。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>What do you do when you disagree with your superior? Would it be different with your peers?</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>对层级感强的上级（私下）：I have some data that may affect the timeline. May I share it with you privately and discuss Option B?</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>对扁平上级或同级（直接）：I see a risk in the timeline. Here is the data. Could we consider Option B?</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>What do you do when you disagree with your superior? Would it be different with your peers?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>To a formal superior (in private): I have some data that may affect the timeline. May I share it with you privately and discuss Option B?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>To a flat superior or peer (directly): I see a risk in the timeline. Here is the data. Could we consider Option B?</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>当你与上级意见相左时会怎么做？如果是与同级同事，做法会不同吗？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>对层级感强的上级（私下）：我手头有些数据可能会影响进度，能否私下发给您并讨论一下备选方案 B？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>对扁平上级或同级（直接）：我觉得进度表有风险，这是数据。我们能不能考虑备选方案 B？</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：观点和数据不变，变的是表达渠道。对重视层级的上级先私下给数据，留出修改方案的空间。</p>
   </div>
@@ -1099,9 +1195,16 @@
     <div class="sc-head"><span class="sc-no">2</span><span class="sc-title">问“有没有问题”全场沉默，事后做错</span><span class="sc-dim">眼神与暗示</span></div>
     <p class="sc-sit">跨国例会上你问 “Any questions?”，全场没人出声；两周后交付偏离需求。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>怎么才能当场拿到真实反馈？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>Which part of the plan carries the biggest risk? I would rather hear a concern now than fix a mistake later.</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>会后一对一补问：Just between us, what would you adjust if this were your project?</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>Everyone stays silent when you ask, "Any questions?" How do you get honest feedback?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>In the meeting: Which part of the plan carries the biggest risk? I would rather hear a concern now than fix a mistake later.</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>Privately after the meeting: Just between us, what would you adjust if this were your project?</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>你问“大家还有问题吗？”全场沉默，怎么才能拿到真实反馈？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>会上追问：你觉得这个方案哪一部分风险最大？我宁愿现在听到顾虑，也不想事后补救失误。</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>会后私下问：就咱俩私下聊，如果这是你的项目，你会调整哪一块？</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：高语境与高权力距离团队不习惯公开挑刺。用具体风险提问加私下渠道，才能听到真话。</p>
   </div>
@@ -1110,8 +1213,14 @@
     <div class="sc-head"><span class="sc-no">3</span><span class="sc-title">对方说“我们再研究一下”</span><span class="sc-dim">群体共识</span></div>
     <p class="sc-sit">你汇报完方案，对方说“我们回去再研究一下”。你误以为没意见就开始推进，两周后对方说并未批准。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>当场该怎么确认清楚？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>Does this mean we can start on Monday, or do you still need internal alignment? Tell me what information would help your team decide.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>The other side says, "We will think it over." How do you clarify the next step on the spot?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>Does this mean we can start on Monday, or do you still need internal alignment? Tell me what information would help your team decide.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>对方说：“我们再研究一下。”你当场怎么确认清楚下一步？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>这意思是周一可以启动，还是你们仍需内部达成一致？请告诉我提供什么信息能帮你们做决定。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：“再研究”常意味着需要内部共识或委婉拒绝。当场把模糊信号问成明确的是、否或时间点。</p>
   </div>
@@ -1120,8 +1229,14 @@
     <div class="sc-head"><span class="sc-no">4</span><span class="sc-title">下属越级直接找你的老板汇报</span><span class="sc-dim">上报路径</span></div>
     <p class="sc-sit">外籍下属发现进度风险后，跳过你直接发邮件给了更高层领导。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>你对这位下属说什么？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>Thank you for flagging the risk early. Please raise it with me first so I can solve it fast. If I do not reply within two days, feel free to escalate.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>A subordinate bypasses you and emails your boss directly about a project risk. What do you say?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>Thank you for flagging the risk early. Please raise it with me first so I can solve it fast. If I do not reply within two days, feel free to escalate.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>下属绕过你直接把项目风险发给了你的老板，你对他说什么？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>感谢你及早提出风险。以后请先找我，这样我能尽快解决；如果我两天内没回复，你可以直接向上升级汇报。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：扁平文化员工以为找能拍板的人效率最高。先肯定风险意识，再写清升级路径和时限。</p>
   </div>
@@ -1130,8 +1245,14 @@
     <div class="sc-head"><span class="sc-no">5</span><span class="sc-title">举手投票随大流，散会后才反对</span><span class="sc-dim">从众与公开表态</span></div>
     <p class="sc-sit">会上举手表决时，一位同事看到多数人举手也跟着举了手，散会后却私下说他其实不同意。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>你怎么接，以后怎么避免？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>Thank you for telling me honestly. Let us review your concern now. Next time, we will collect written input before the vote.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>A colleague voted with the majority by show of hands, but tells you afterward that he disagrees. How do you respond?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>Thank you for telling me honestly. Let us review your concern now. Next time, we will collect written input before the vote.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>同事在举手表决时随大流赞成，散会后却说他其实不同意，你怎么回应并改进？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>感谢你坦诚告诉我。我们现在就看看你的顾虑。下次投票前，我们先收集书面意见。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：集体取向成员在公开举手时容易顺从多数。重要表决前先收书面或匿名意见，比指责他前后不一管用。</p>
   </div>
@@ -1162,8 +1283,14 @@
     <div class="sc-head"><span class="sc-no">1</span><span class="sc-title">演讲时观众面无表情，担心讲砸了</span><span class="sc-dim">克制与表情</span></div>
     <p class="sc-sit">你在东欧、日本或中国客户面前做英文汇报，全场安静、几乎没人笑或点头，同行担心演砸了。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>同事问 “Nobody smiled. Did our presentation fail?” 你怎么回？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>Not necessarily. In many cultures, a calm face shows focus and respect, not dislike. Let us judge by their questions and follow-up actions.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>Your colleague asks, "Nobody smiled. Did our presentation fail?" How do you reply?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>Not necessarily. In many cultures, a calm face shows focus and respect, not dislike. Let us judge by their questions and follow-up actions.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>同事问：“没人笑，我们的演讲是不是搞砸了？”你怎么回？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>未必。在很多文化里，神情平静代表专注和尊重，不是反感。我们看他们的提问和后续推进再判断。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：不能只凭面部表情判断演讲成败。克制型与中性文化听众习惯安静吸收要点，应看会后提问和推进结果。</p>
   </div>
@@ -1172,8 +1299,14 @@
     <div class="sc-head"><span class="sc-no">2</span><span class="sc-title">会议上情绪外露与冷静克制的碰撞</span><span class="sc-dim">情绪表达</span></div>
     <p class="sc-sit">南欧或拉美合作方讨论时手势夸张、语调高昂，团队成员以为对方在发火；或者对方觉得中方太冷淡不感兴趣。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>对方问 “You seem very quiet. Are you not excited about our idea?” 你怎么回？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>We are very interested. We usually listen quietly to absorb the details first. Here are two points we really like.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>Your partner asks, "You seem very quiet. Are you not excited about our idea?" How do you reply?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>We are very interested. We usually listen quietly to absorb the details first. Here are two points we really like.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>合作方问：“你们看起来很安静，是对我们的想法不感兴趣吗？”你怎么回？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>我们非常感兴趣。我们通常习惯先安静听完以消化细节。这里有两点我们特别喜欢。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：中性文化重冷静思考，情绪化文化重当场共鸣。主动用言语点明自己的认可，消除“冷淡”误会。</p>
   </div>
@@ -1182,8 +1315,14 @@
     <div class="sc-head"><span class="sc-no">3</span><span class="sc-title">同事项目或创业失败，团队里有人冷嘲热讽</span><span class="sc-dim">对待失败者</span></div>
     <p class="sc-sit">一次试错项目失败了，团队里有人以成败论英雄、公开质疑负责人的能力。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>作为负责人，你在复盘会上怎么定调？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>The project failed, not the person. Let us focus on what we learned and how we apply it next time.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>After a pilot project fails, some team members mock the project lead. How do you set the tone in the review meeting?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>The project failed, not the person. Let us focus on what we learned and how we apply it next time.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>一次试错项目失败后，团队里有人嘲讽负责人，你在复盘会上怎么定调？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>失败的是项目，不是人。我们聚焦于学到了什么，以及下次如何应用。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：阳刚导向环境容易羞辱失败者，进而扼杀创新。把失败从个人标签转到团队复盘资产。</p>
   </div>
@@ -1192,8 +1331,14 @@
     <div class="sc-head"><span class="sc-no">4</span><span class="sc-title">当众批评同事，事后对方变得被动</span><span class="sc-dim">保全颜面</span></div>
     <p class="sc-sit">你在会上当众批评一位亚洲同事进度滞后，他当时没反驳，但会后开始冷处理、很少回消息。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>会后私下你怎么修复关系？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>I was too direct in the meeting, and I am sorry for that. I value your contribution. Could we review the schedule together?</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>After you criticized a colleague publicly, he became quiet and distant. What do you say to him privately?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>I was too direct in the meeting, and I am sorry for that. I value your contribution. Could we review the schedule together?</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>当众批评同事后对方变得冷淡被动，会后私下你怎么修复关系？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>我在会上说得太直接了，非常抱歉。我很看重你的贡献，我们能一起看看进度表吗？</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：公开批评伤的是关系和面子。私下先为方式道歉，再共同看进度，比追问“为什么不回消息”有效。</p>
   </div>
@@ -1202,8 +1347,14 @@
     <div class="sc-head"><span class="sc-no">5</span><span class="sc-title">欧美同事打断铺垫，要求直接说错在哪</span><span class="sc-dim">直接反馈</span></div>
     <p class="sc-sit">你先表扬了一通再委婉提缺点，荷兰或美国同事打断你追问核心问题。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>他说 “Just tell me directly what is wrong.” 你怎么回？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>Sure. The summary missed the conclusion and arrived two days late. Please send the revised two-page version by Thursday.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>He interrupts your warm-up and says, "Just tell me directly what is wrong." How do you reply?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>Sure. The summary missed the conclusion and arrived two days late. Please send the revised two-page version by Thursday.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>他打断你的铺垫说：“直接告诉我哪里错了。”你怎么回？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>好的。摘要漏掉了结论，而且晚交了两天。请在周四前发我修改后的两页版本。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：低语境文化要的是清晰事实和改进标准，不需要绕弯。直接说差距、要求和截止日期。</p>
   </div>
@@ -1234,8 +1385,14 @@
     <div class="sc-head"><span class="sc-no">1</span><span class="sc-title">西方雇佣/商业合同特别长，团队觉得对方不信任</span><span class="sc-dim">低语境书面</span></div>
     <p class="sc-sit">欧美合作方发来一份几十页的合同，把各种违约和免责写得密密麻麻，中方同事觉得对方斤斤计较、缺乏信任。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>中方同事问 “Why is their contract so long? Do they not trust us?” 你怎么解释并推进？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>Detailed terms are standard in their culture, not a sign of distrust. Clear rules protect both sides. Let us review the key clauses and mark any points we want to adjust.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>A teammate asks, "Why is their contract so long? Do they not trust us?" How do you explain and move forward?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>Detailed terms are standard in their culture, not a sign of distrust. Clear rules protect both sides. Let us review the key clauses and mark any points we want to adjust.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>队友问：“他们的合同为什么这么长？是不是不信任我们？”你怎么解释并推进？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>细化条款在他们的文化里是常态，不是不信任。清晰的规则能保护双方。我们先审阅核心条款，标出想调整的地方。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：低语境文化把信息写在字面上，不靠默契补足。理解这是常规风控，逐条审阅修改即可。</p>
   </div>
@@ -1244,8 +1401,14 @@
     <div class="sc-head"><span class="sc-no">2</span><span class="sc-title">业主不断口头加需求，团队只顾赶工没留记录</span><span class="sc-dim">变更与索赔</span></div>
     <p class="sc-sit">海外重大工程施工中，业主频繁追加功能并导致拆迁滞后，项目组为保节点一路口头配合，成本飙升却无法索赔。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>面对业主再次口头提新增需求，你怎么回？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>We are glad to support this change. First, let us log its cost and schedule impact and sign a variation order before we execute.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>The client keeps adding verbal change requests during construction. How do you respond to the next request?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>We are glad to support this change. First, let us log its cost and schedule impact and sign a variation order before we execute.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>施工中业主再次口头提出新增需求，你怎么回应？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>我们很乐意支持这项变更。但动工前，请先记录它对成本和工期的影响，并签署书面变更单。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：跨国工程里口头配合不等于索赔权。进度要保，书面变更单和证据链更要在动手前留齐。</p>
   </div>
@@ -1254,8 +1417,14 @@
     <div class="sc-head"><span class="sc-no">3</span><span class="sc-title">短期利润 vs 长期合作的分歧</span><span class="sc-dim">时间导向</span></div>
     <p class="sc-sit">你希望初期适当让利以换取三年稳定订单，但美国合作方只盯着本季度预算，催着立刻定底价。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>他说 “I need a lower price for this quarter, not promises about next year.” 你怎么回？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>I understand your quarterly target. We can offer a lower unit price this quarter if we sign a two-year volume commitment.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>Your partner says, "I need a lower price for this quarter, not promises about next year." How do you reply?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>I understand your quarterly target. We can offer a lower unit price this quarter if we sign a two-year volume commitment.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>对方说：“我需要本季度更低的价格，而不是关于明年的承诺。”你怎么回？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>我理解你的季度目标。如果我们签一份两年的采购量承诺，本季度可以给你更低的单价。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：短期导向看眼前数字，长期导向看持续关系。把长期承诺折算成对方当季看得见的利益条件。</p>
   </div>
@@ -1264,9 +1433,16 @@
     <div class="sc-head"><span class="sc-no">4</span><span class="sc-title">口头答应与“明天请你吃饭”的误解</span><span class="sc-dim">口头转书面</span></div>
     <p class="sc-sit">会后中方伙伴客套说“改天/明天请你吃饭”，外宾真订了位子；或会上口头谈定交期与价格，两周后对方不认。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>当场或会后怎么避免落空？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>面对邀约：That sounds great. Shall we fix a time now—would Thursday evening work? I will send a calendar invite.</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>面对条款：To avoid misunderstanding, let me confirm in writing what we agreed today. Please reply if anything needs adjustment.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>How do you avoid misunderstandings from casual invitations or verbal agreements?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>For an invitation: That sounds great. Shall we fix a time now—would Thursday evening work? I will send a calendar invite.</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>For agreed terms: To avoid misunderstanding, let me confirm in writing what we agreed today. Please reply if anything needs adjustment.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>面对客套式邀约或口头谈定的条款，怎么避免事后误解或落空？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>面对邀约：听起来很棒。我们现在就定个时间吧——周四晚上方便吗？我发您日程邀请。</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>面对条款：为避免误解，我把今天达成的一致书面确认一下。如有需要调整的地方请回复我。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：高语境的客套和口头默契在低语境里都不算数。当场定具体时间，重要共识当天书面留痕。</p>
   </div>
@@ -1275,8 +1451,14 @@
     <div class="sc-head"><span class="sc-no">5</span><span class="sc-title">遭遇不公平贸易指控或商业施压</span><span class="sc-dim">坚持原则与维权</span></div>
     <p class="sc-sit">海外对手或监管方提出缺乏事实依据的指控并要求高额让步，内部有人主张花钱消灾。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>对方施压 “Just accept our terms, or you will lose this market.” 你怎么回？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>We respect local laws and want fair cooperation, but we cannot accept unfounded claims. We will present our evidence through the formal legal process.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>The other side pressures you: "Just accept our terms, or you will lose this market." How do you reply?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>We respect local laws and want fair cooperation, but we cannot accept unfounded claims. We will present our evidence through the formal legal process.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>对方施压：“乖乖接受我们的条件，否则就丢掉这个市场。”你怎么回？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>我们尊重当地法律，希望公平合作，但不能接受缺乏依据的指控。我们会通过正规法律程序提交证据。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：兼容并包不等于放弃原则。面对不公条款，用当地规则、完整证据和法律程序据理力争，才能赢得长期尊重。</p>
   </div>
@@ -1307,8 +1489,14 @@
     <div class="sc-head"><span class="sc-no">1</span><span class="sc-title">出海活动或聊天想用 “666” 祝贺与定价</span><span class="sc-dim">数字禁忌 666</span></div>
     <p class="sc-sit">运营团队准备在欧美区推出 “666” 优惠码，或在群里用 “666” 夸奖外籍同事，结果引起对方强烈不适。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>欧美同事说 “Please do not use 666 in our campaign. Many customers find it offensive.” 你怎么回？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>Thank you for catching that. In China it means smooth and awesome, so we missed the religious meaning here. Let us change the number to 777 or 700 before launch.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>A colleague warns, "Please do not use 666 in our campaign. Many customers find it offensive." How do you reply?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>Thank you for catching that. In China it means smooth and awesome, so we missed the religious meaning here. Let us change the number to 777 or 700 before launch.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>欧美同事提醒：“活动里千万别用 666，很多顾客会觉得冒犯。”你怎么回？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>感谢及时发现。在中国它代表顺利和厉害，我们忽略了这里的宗教含义。上线前我们把它改成 777 或 700。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：666 在西方基督教文化中与《启示录》不祥意象相连。简短说明误解来源并立刻替换，不要争辩本意。</p>
   </div>
@@ -1317,8 +1505,14 @@
     <div class="sc-head"><span class="sc-no">2</span><span class="sc-title">外宾接待、宴请或酒店房号碰到 “13”</span><span class="sc-dim">数字禁忌 13</span></div>
     <p class="sc-sit">接待欧美客户时，酒店安排在 13 楼，或者晚宴刚好排了 13 个人坐一桌、上了 13 道菜，客户面露犹豫。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>你发现问题后怎么当场调整？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>I just noticed it is floor 13 (or 13 seats). Let me switch you to floor 12 (or adjust the table to 12) right away so everyone feels comfortable.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>You realize your Western guests have been assigned floor 13 or a table for 13. What do you say to fix it?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>I just noticed it is floor 13 (or 13 seats). Let me switch you to floor 12 (or adjust the table to 12) right away so everyone feels comfortable.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>你发现欧美外宾被安排在 13 楼或 13 人一桌，当场怎么调整表态？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>我刚注意到这是 13 楼（或 13 个座位）。我马上帮您换到 12 楼（或调成 12 人桌），让大家更舒心。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：西方传统忌讳 13（楼层、座次、人数、菜数常跳过或改用 12A/12B）。主动调成 12 或 14，体现专业与体贴。</p>
   </div>
@@ -1327,8 +1521,14 @@
     <div class="sc-head"><span class="sc-no">3</span><span class="sc-title">面向中东或欧美市场选吉祥号与包装规格</span><span class="sc-dim">数字偏好差异</span></div>
     <p class="sc-sit">产品团队习惯把全球礼盒和靓号都按中国偏好做成带 6 或 8、避开 4，但中东和欧美同事提出了不同建议。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>你怎么拍板不同市场的数字方案？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>Let us localize the numbers by market. Keep 8 and avoid 4 in China. Prefer 7 or 8 in Western and Middle Eastern markets, and avoid 6, 666, and 13.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>Your team asks how to pick lucky numbers for product editions across China, Western, and Middle Eastern markets. How do you decide?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>Let us localize the numbers by market. Keep 8 and avoid 4 in China. Prefer 7 or 8 in Western and Middle Eastern markets, and avoid 6, 666, and 13.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>团队问中、欧美、中东市场的礼盒和靓号怎么选数字，你怎么拍板？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>按市场做数字本地化：中国市场保留 8、避开 4；欧美和中东市场优先选 7 或 8，避开 6、666 和 13。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：中国喜 8/6/9 忌 4；西方与伊斯兰市场喜 7、8，忌 6、13；666 属西方基督教《启示录》禁忌，12 仅在基督教与犹太教语境中象征完整。</p>
   </div>
@@ -1337,8 +1537,14 @@
     <div class="sc-head"><span class="sc-no">4</span><span class="sc-title">跨境电商误把穆斯林礼拜毯标成装饰地毯</span><span class="sc-dim">宗教器物</span></div>
     <p class="sc-sit">团队把带清真寺图案的毯子当普通家居地毯上架，本地顾问紧急提醒这是穆斯林礼拜毯，会引发抵制。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>你怎么处理和表态？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>Pull the listing now and issue a sincere apology. Put religious items on our high-sensitivity list. Add advisor review plus keyword and image checks.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>A local advisor warns that your platform listed Muslim prayer mats as decorative rugs. What actions do you take?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>Pull the listing now and issue a sincere apology. Put religious items on our high-sensitivity list. Add advisor review plus keyword and image checks.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>本地顾问提醒平台误把穆斯林礼拜毯标成了装饰地毯，你采取什么措施？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>立刻下架商品并发布诚恳致歉。将宗教用品纳入高敏感品类清单，增加顾问审核及关键词、图像双重拦截。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：宗教器物有神圣用途，错标是冒犯不是笔误。先立刻下架致歉，再建立高敏品类双审机制。</p>
   </div>
@@ -1347,8 +1553,14 @@
     <div class="sc-head"><span class="sc-no">5</span><span class="sc-title">万字符饰品与直译文案引发海外舆情</span><span class="sc-dim">符号与文案红线</span></div>
     <p class="sc-sit">平台误上架带有佛教万字符的项链，被欧美用户指责为纳粹符号；或中文自嘲营销语直译后被视为侮辱顾客。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>区域经理警告 “In our market this is completely unacceptable.” 你怎么决定？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>Remove the item and stop the campaign today. Set up a sensitive-symbol blacklist and make local cultural review a mandatory gate before release.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>The regional manager warns, "In our market this is completely unacceptable." How do you decide?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>Remove the item and stop the campaign today. Set up a sensitive-symbol blacklist and make local cultural review a mandatory gate before release.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>区域经理警告：“在我们市场这完全不可接受。”你怎么决定？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>今天立刻下架商品并叫停推广。建立敏感符号黑名单，把本地文化审核设为上线前的强制硬门槛。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：同一符号和笑话在不同语境下可能触碰零容忍红线。本地文化审核必须是上线前的硬门槛。</p>
   </div>
@@ -1357,8 +1569,14 @@
     <div class="sc-head"><span class="sc-no">6</span><span class="sc-title">新款手机或新品优先在哪个国家首发试销</span><span class="sc-dim">产品普及率</span></div>
     <p class="sc-sit">公司推出一款全新形态的手机，市场部争论是先在德国、日本首发，还是先在美国、新加坡试销。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>同事问 “Should we launch the new phone first in Japan and Germany, or in the US and Singapore?” 你怎么回？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>Let us pilot it first in the US or Singapore. Customers there try new products faster. For Japan and Germany, prepare full manuals and reliability data before launch.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>A colleague asks, "Should we launch the new phone first in Japan and Germany, or in the US and Singapore?" How do you reply?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>Let us pilot it first in the US or Singapore. Customers there try new products faster. For Japan and Germany, prepare full manuals and reliability data before launch.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>同事问：“新款手机该先在日本、德国首发，还是先在美国、新加坡试销？”你怎么回？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>我们先在美国或新加坡试销，那里顾客尝鲜更快。对于日本和德国市场，上市前要备齐完整说明书和可靠性数据。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：低不确定性规避市场（美国、新加坡等）乐于尝鲜试错；高规避市场（日本、德国等）更看重可靠证据与完备说明。</p>
   </div>
@@ -1389,8 +1607,14 @@
     <div class="sc-head"><span class="sc-no">1</span><span class="sc-title">圣地工程投标未算清宗教准入与用工成本</span><span class="sc-dim">宗教准入</span></div>
     <p class="sc-sit">中东圣地基建项目工期极紧，团队按常规满员八小时核算人力成本，没考虑非穆斯林无法进入核心区施工的限制。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>签约前你要求团队做什么？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>Stop and re-estimate the labour cost and effective working hours. Check the site access rules, local holiday calendar, and realistic staffing pool before we sign.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>Before signing a tight-schedule contract in a religious holy city, what do you ask your bidding team to verify?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>Stop and re-estimate the labour cost and effective working hours. Check the site access rules, local holiday calendar, and realistic staffing pool before we sign.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>在宗教圣地签一份工期极紧的工程合同前，你要求投标团队核查什么？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>先暂停，重新估算人力成本和有效工时。签约前核实场地准入规则、当地节假日日历以及真实可用劳动力规模。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：宗教准入限制会缩小劳动力池、拉高成本并压缩工时。跨文化风险就是成本和进度问题，必须算进报价。</p>
   </div>
@@ -1399,8 +1623,14 @@
     <div class="sc-head"><span class="sc-no">2</span><span class="sc-title">在安息日或礼拜日安排紧急会议与加班</span><span class="sc-dim">安息日与礼拜</span></div>
     <p class="sc-sit">项目临近上线，你把全天评审会排在了犹太伙伴的安息日（Sabbath），或基督徒客户做周日礼拜的上午。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>对方说 “I keep the Sabbath / Sunday service and do not work that day.” 你怎么调整？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>I apologize for overlooking that. Let us move the meeting to a regular workday morning. Please tell me which slot works best for you.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>Your partner says, "I keep the Sabbath / Sunday service and do not work that day." How do you adjust?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>I apologize for overlooking that. Let us move the meeting to a regular workday morning. Please tell me which slot works best for you.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>对方说：“我要守安息日 / 做周日礼拜，那天不工作。”你怎么调整？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>抱歉是我疏忽了。我们把会议改到常规工作日的上午，请告诉我哪个时段最方便您。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：摩西十诫明确守安息日不做工，周日礼拜也是基督教刚性习惯。先致歉改期，不劝对方“例外一次”。</p>
   </div>
@@ -1409,8 +1639,14 @@
     <div class="sc-head"><span class="sc-no">3</span><span class="sc-title">接待天主教、新教与东正教客户的节日与礼仪差异</span><span class="sc-dim">基督教三大宗派</span></div>
     <p class="sc-sit">你要同时对接巴西/意大利（天主教）、北美/北欧（基督新教）和东欧（东正教）客户，团队把所有西方客户的圣诞与礼拜日期都按同一套排程。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>东欧客户提醒你们排期撞上了当地重要宗教瞻礼日，你怎么回应？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>Thank you for reminding us. Different Christian denominations have different calendars and church traditions. Let us confirm your local holiday dates first.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>An Eastern European client reminds you that your schedule clashes with a major Orthodox feast day. How do you respond?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>Thank you for reminding us. Different Christian denominations have different calendars and church traditions. Let us confirm your local holiday dates first.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>东欧客户提醒排期撞上了当地重要东正教瞻礼日，你怎么回应？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>感谢提醒。基督教不同宗派有不同的历法和教会传统，我们先确认好您当地的节日日期再排期。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：南欧与拉美多天主教（重教会传统），北美与东北欧多新教，东欧多东正教（有独立瞻礼与节期）。提前按区域核对日历最稳妥。</p>
   </div>
@@ -1419,8 +1655,14 @@
     <div class="sc-head"><span class="sc-no">4</span><span class="sc-title">触碰《圣经》言语忌讳或送错酒礼</span><span class="sc-dim">言语与礼赠禁忌</span></div>
     <p class="sc-sit">交流中无意随口拿上帝开玩笑，对方神色严肃；或不小心送了忌酒的宗教伙伴一瓶酒。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>发现失言或送错礼物时怎么当场补救？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>I am very sorry, that was my oversight. I meant no disrespect. Let me replace the gift now, and I will check your preferences first next time.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>You realize you made a careless religious remark or gave alcohol to a partner who avoids it. How do you fix it?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>I am very sorry, that was my oversight. I meant no disrespect. Let me replace the gift now, and I will check your preferences first next time.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>你意识到失言冒犯了对方的信仰，或错送了酒礼，当场怎么补救？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>非常抱歉，这是我的疏忽，绝无冒犯之意。我马上为您更换合适礼物，下次一定会提前了解您的偏好。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：十诫强调不可妄称神名，各信仰也有明确饮食礼赠红线。直接诚恳认错并立刻补救，不辩解自己本意。</p>
   </div>
@@ -1429,8 +1671,14 @@
     <div class="sc-head"><span class="sc-no">5</span><span class="sc-title">对方因宗教习俗没有回握手</span><span class="sc-dim">接触禁忌</span></div>
     <p class="sc-sit">初次见面你伸出手，对方微笑把右手放在胸口，没有握手的意思。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>你当场怎么反应？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>（自然收回手并微笑致意）It is a pleasure to meet you. Thank you for hosting us today.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>You offer your hand, and the other person smiles and places a hand over the chest instead. How do you react?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>(Smile and lower your hand) It is a pleasure to meet you. Thank you for hosting us today.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>你伸手握手，对方微笑把右手放胸口未回握，你当场怎么反应？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>（微笑自然收回手）很高兴见到您，感谢您今天接待我们。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：部分宗教避免异性肢体接触。从容收回手、顺势寒暄，不追问也不显尴尬，是最专业的尊重。</p>
   </div>
@@ -1461,8 +1709,14 @@
     <div class="sc-head"><span class="sc-no">1</span><span class="sc-title">欧美派对游戏被起哄做越界动作</span><span class="sc-dim">保持自我</span></div>
     <p class="sc-sit">你受邀参加西方圣诞互动游戏，主持人宣布这一关要比谁亲吻的人最多（Kiss as many as possible），大家起哄让你入乡随俗。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>对方催你 “Come on, it is just a game!” 你怎么守住底线又不冷场？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>I only kiss the one I love! I am happy to join the game in another way, like singing a song or shaking hands.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>People urge you, "Come on, it is just a game!" How do you keep your boundary without killing the mood?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>I only kiss the one I love! I am happy to join the game in another way, like singing a song or shaking hands.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>大家起哄：“来嘛，只是个游戏而已！”你怎么守住底线又不冷场？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>我只亲我爱的人！我很乐意用别的方式参与游戏，比如唱首歌或握个手。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：融入不等于放弃个人原则。一句幽默坚定的原话既亮明底线，又用替代参与保住现场气氛。</p>
   </div>
@@ -1471,8 +1725,14 @@
     <div class="sc-head"><span class="sc-no">2</span><span class="sc-title">早上走廊见到欧美同事拥抱或贴面礼</span><span class="sc-dim">问候距离</span></div>
     <p class="sc-sit">在法国或南欧办公室，热情的同事迎面张开双臂准备拥抱或行贴面礼，而你更习惯点头或握手。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>如果不习惯亲密接触，怎么礼貌表达？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>Good morning! So glad to see you. I usually go with a handshake, if that is fine with you.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>A European colleague opens his arms for a hug or cheek kiss in the hallway, while you prefer less physical contact. What do you say?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>Good morning! So glad to see you. I usually go with a handshake, if that is fine with you.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>欧洲同事在走廊热情张臂准备拥抱或贴面礼，你不习惯亲密接触，怎么礼貌表达？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>早上好！很高兴见到你。我平常习惯握手，希望你不会介意。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：情绪化文化里贴面和拥抱只是日常礼节，并无冒犯之意。笑着先伸手并说明习惯，自然不生硬。</p>
   </div>
@@ -1481,8 +1741,14 @@
     <div class="sc-head"><span class="sc-no">3</span><span class="sc-title">同事对欧美多元性别表格或无性别卫生间感到困惑</span><span class="sc-dim">多元职场</span></div>
     <p class="sc-sit">外派团队在欧美校园或公司看到十几个性别选项表格和无性别卫生间（Gender-Neutral Restroom），有人私下笑话或议论。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>你作为带队负责人，怎么提醒团队？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>These options and facilities are part of local inclusion policy. We do not need to share every personal view, but we must show respect and avoid jokes in the workplace.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>Some teammates joke privately about gender-identity options on a form or gender-neutral restrooms. What do you tell them?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>These options and facilities are part of local inclusion policy. We do not need to share every personal view, but we must show respect and avoid jokes in the workplace.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>团队有人私下拿多元性别选项或无性别卫生间开玩笑，作为负责人你怎么提醒？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>这些选项和设施属于当地多元包容政策。我们不必认同每一种个人观点，但在职场必须保持尊重、不要开玩笑。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：在欧美职场，拿性别认同开玩笑极易触发合规红线。可以不熟悉，但必须保持专业与尊重。</p>
   </div>
@@ -1491,8 +1757,14 @@
     <div class="sc-head"><span class="sc-no">4</span><span class="sc-title">与 LGBTQ+ 同事沟通时的称呼与尊重</span><span class="sc-dim">包容称呼</span></div>
     <p class="sc-sit">跨国项目里有同事在签名档标明了自己的代词（pronouns）或提到同性伴侣，你担心说错话冒犯对方。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>如果一时用错了称呼，怎么回应最得体？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>Sorry about that—thank you for correcting me. I will use the right pronoun from now on.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>You accidentally use the wrong pronoun for an international colleague. How do you respond?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>Sorry about that—thank you for correcting me. I will use the right pronoun from now on.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>你不小心用错了跨国同事的代词称呼，怎么回应最得体？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>不好意思，谢谢你纠正我。以后我会用正确的代词称呼你。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：简短道歉、立刻改正、继续谈工作，不要过度解释或反复追问私生活。</p>
   </div>
@@ -1501,8 +1773,14 @@
     <div class="sc-head"><span class="sc-no">5</span><span class="sc-title">海外平台因 LGBTQ+ 数据追踪或审查遭质疑</span><span class="sc-dim">隐私与透明度</span></div>
     <p class="sc-sit">海外媒体和机构质疑产品内部记录了观看 LGBTQ+ 内容的用户标签，或对相关创作者存在“影子封禁”。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>海外合规会上，你提出哪几项应对动作？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>Stop collecting sensitive user tags now. Keep only minimal data. Publish clear review rules and invite independent oversight.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>Overseas regulators question user tagging and alleged shadow banning of LGBTQ+ content. What measures do you propose?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>Stop collecting sensitive user tags now. Keep only minimal data. Publish clear review rules and invite independent oversight.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>海外监管方质疑产品追踪 LGBTQ+ 用户标签并存在“影子封禁”，你提出哪几项应对措施？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>立即停止采集敏感用户标签，坚持数据最小化原则。公开清晰的审核规则，并引入独立外部监督。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：平权与隐私是欧美市场的价值红线。用数据最小化、规则透明和外部监督重建平台信任。</p>
   </div>
@@ -1533,8 +1811,14 @@
     <div class="sc-head"><span class="sc-no">1</span><span class="sc-title">海外工会要求公开集体谈判，中方想按内部行政节奏拖延</span><span class="sc-dim">谈判程序</span></div>
     <p class="sc-sit">海外矿山或工厂到了年度薪资集体谈判期，中方管理层习惯内部审批后再给答复，工会指责不尊重程序并威胁发起合法罢工。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>工会代表说 “You are ignoring the collective bargaining process.” 你怎么回？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>We respect the union's role and the formal bargaining process. Let us set a clear negotiation timetable and review each wage and safety item openly.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>The union representative says, "You are ignoring the collective bargaining process." How do you reply?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>We respect the union's role and the formal bargaining process. Let us set a clear negotiation timetable and review each wage and safety item openly.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>工会代表说：“你们在无视集体谈判程序。”你怎么回应？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>我们尊重工会的角色和正式集体谈判程序。我们定一份清晰的谈判时间表，公开逐项讨论薪资和安全议题。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：拉美与欧美工会极看重程序公开。用内部行政口径硬拖只会激化罢工，必须在法定框架内主动排期沟通。</p>
   </div>
@@ -1543,8 +1827,14 @@
     <div class="sc-head"><span class="sc-no">2</span><span class="sc-title">海外工厂工人抱怨安全、工时并推动成立工会</span><span class="sc-dim">劳资诉求</span></div>
     <p class="sc-sit">美国工厂一线工人抱怨车间闷热、安全保障不足、薪资偏低且管理层听不见员工意见，外部汽车工会正鼓动建会。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>面对员工代表，你怎么回应核心关切？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>Your safety and fair pay come first. We will inspect the workshop conditions this week, review the hourly wage, and set up direct channels so management hears your voice.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>Factory workers complain about heat, safety, low pay, and lack of communication as a union drive begins. How do you address them?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>Your safety and fair pay come first. We will inspect the workshop conditions this week, review the hourly wage, and set up direct channels so management hears your voice.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>工厂工人抱怨高温、安全、低薪和沟通不畅，工会正推动建会，你对员工代表怎么回应？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>大家的安全和合理薪资排在第一位。我们本周就排查车间环境、评估时薪，并建立直通渠道确保管理层听见你们的声音。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：与其空喊口号抵制，不如直面安全、待遇与沟通三大真实痛点，用实际改善赢得员工配合。</p>
   </div>
@@ -1553,8 +1843,14 @@
     <div class="sc-head"><span class="sc-no">3</span><span class="sc-title">欧洲子公司想拒绝设工会或开除罢工员工</span><span class="sc-dim">法定红线</span></div>
     <p class="sc-sit">法国子公司达到 40 人（40 人以上）或德国公司达到 5 人（5 人以上），中方高管嫌麻烦不想配合建工会，甚至提出把带头罢工的员工直接开除。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>你在内部会议上怎么当场叫停？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>Employees have the legal right to form a union and to strike. We cannot fire them for that. Let us talk to local labour counsel first.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>Executives propose blocking a union or firing strike leaders in France or Germany. How do you stop this in the meeting?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>Employees have the legal right to form a union and to strike. We cannot fire them for that. Let us talk to local labour counsel first.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>高管提出在法德子公司阻止建会或直接开除罢工带头人，你在会上怎么当场叫停？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>员工依法享有组建工会和合法罢工的权利，我们不能因此开除他们。请先咨询当地劳动法律师。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：法国 40 人以上必设工会，德国 5 人以上可设咨询小组且宪法保护合法罢工不被解雇。硬碰法律必遭重罚。</p>
   </div>
@@ -1563,8 +1859,14 @@
     <div class="sc-head"><span class="sc-no">4</span><span class="sc-title">外派主管遭当地老员工质疑“不懂本地市场”</span><span class="sc-dim">双边桥梁</span></div>
     <p class="sc-sit">你被派驻海外工厂或分支机构，当地资深员工当面质疑中方管理模式水土不服。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>他说 “You do not understand how things work here.” 你怎么回？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>You know the local environment better than I do, and I will rely on your experience. Let us combine local practices with our technical strengths and set clear decision roles.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>A senior local employee tells you, "You do not understand how things work here." How do you respond?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>You know the local environment better than I do, and I will rely on your experience. Let us combine local practices with our technical strengths and set clear decision roles.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>当地老员工当面说：“你根本不懂这里是怎么运作的。”你怎么回应？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>你确实比我更了解本地环境，我会倚重你的经验。我们把本地做法和我们的技术优势结合起来，明确各自的决策分工。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：先承认对方对本地的熟悉，再把“谁压过谁”转成“本地经验 + 总部优势”的明确分工，并重用懂双边文化的管理者。</p>
   </div>
@@ -1573,8 +1875,14 @@
     <div class="sc-head"><span class="sc-no">5</span><span class="sc-title">跨时区协作与周末催办边界</span><span class="sc-dim">工时与休假</span></div>
     <p class="sc-sit">固定例会总在欧美或亚洲一方的深夜，或者你在对方下班/休假时间发消息催进度引发不满。</p>
     <div class="qa">
-      <p class="qa-q"><span class="qa-tag q">问</span>你怎么沟通排会和催办？</p>
-      <p class="qa-a"><span class="qa-tag a">答</span>Let us rotate the meeting time each month. No reply is needed tonight. Please update me by 10:00 your time tomorrow.</p>
+      <div class="qa-en" lang="en">
+        <p class="qa-q"><span class="qa-tag q">Q</span>Fixed meetings always fall late at night for one side, and off-hours messages cause tension. How do you align the team?</p>
+        <p class="qa-a"><span class="qa-tag a">A</span>Let us rotate the meeting time each month. No reply is needed tonight. Please update me by 10:00 your time tomorrow.</p>
+      </div>
+      <div class="qa-zh" lang="zh-CN">
+        <p class="qa-q"><span class="qa-tag q-zh">问</span>固定例会总在一侧深夜且下班后催办引发不满，你怎么和团队对齐规则？</p>
+        <p class="qa-a"><span class="qa-tag a-zh">答</span>我们每月轮换一次会议时间。今晚无需回复，请在明天你当地时间上午 10 点前更新我就好。</p>
+      </div>
     </div>
     <p class="sc-basis">为什么：欧美团队高度重视工作与私人生活边界。轮换不便时段并写明无需当晚回复，既公平又高效。</p>
   </div>
