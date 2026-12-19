@@ -614,13 +614,7 @@
     margin: 0 -0.6rem;
     border-radius: 8px;
     border: 1px solid transparent;
-    cursor: pointer;
     transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
-  }
-
-  .qa-en:hover {
-    background: var(--surface-subtle);
-    border-color: var(--border);
   }
 
   .scenario.is-playing {
@@ -1007,7 +1001,7 @@
 <section id="toc" class="toc-section">
   <div class="doc-header">
     <h1>期末英语跨文化 · 实用对话问答</h1>
-    <p class="doc-sub">考试 20 分，5 道简答题，全部是场景式一问一答。答题写短句，一个动作一句；点击任意题目的英文问答或「朗读」按钮即可跟听问题与回答。</p>
+    <p class="doc-sub">考试 20 分，5 道简答题，全部是场景式一问一答。答题写短句，一个动作一句；点击每题的「朗读」按钮即可跟听英文问题与回答。</p>
   </div>
 
   <div class="toc-list">
@@ -2272,7 +2266,7 @@
       <button type="button" class="dock-btn primary" id="dock-play" title="播放 / 暂停">▶</button>
       <button type="button" class="dock-btn" id="dock-next" title="下一题">⏭</button>
       <div class="dock-info">
-        <div class="dock-title" id="dock-title">点击任意英文问答开始朗读</div>
+        <div class="dock-title" id="dock-title">点击「朗读」按钮开始听英文问答</div>
         <div class="dock-meta" id="dock-meta">共 46 题 · 00:00 / 00:00</div>
       </div>
     </div>
@@ -2337,7 +2331,7 @@
 
   function updateMeta() {
     if (activeIdx < 0) {
-      metaEl.textContent = '共 ' + TIMELINE.length + ' 题 · 点击任意问答听问与答';
+      metaEl.textContent = '共 ' + TIMELINE.length + ' 题 · 点击「朗读」听英文问答';
       return;
     }
     const [s, e] = TIMELINE[activeIdx];
@@ -2456,15 +2450,9 @@
 
   cards.forEach((card, idx) => {
     const btn = card.querySelector('.play-btn');
-    const qaEn = card.querySelector('.qa-en');
     if (btn) {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
-        toggleScenario(idx);
-      });
-    }
-    if (qaEn) {
-      qaEn.addEventListener('click', () => {
         toggleScenario(idx);
       });
     }
