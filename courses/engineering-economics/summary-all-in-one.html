@@ -163,6 +163,20 @@ hr { border:none; border-top:1px solid var(--line); margin:2.4em 0; }
   details > summary::-webkit-details-marker { display:none; }
   @page { margin:14mm 12mm; }
 }
+/* 第 8 章 β 与协方差数字示例表格 */
+.tbl-scroll { overflow-x:auto; margin:1.2em 0; -webkit-overflow-scrolling:touch; }
+.tbl-scroll > table { margin:0; }
+.beta-num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.beta-center { text-align:center; white-space:nowrap; }
+.beta-total td { font-weight:700; background:#eef2f7!important; border-top:2px solid #b8c6d8; white-space:nowrap; }
+.beta-nowrap { white-space:nowrap; }
+.num-pos { color:#1e6b3a; background:#edf7f0; font-weight:600; }
+.num-zero { color:#666; }
+.beta-data-table { font-size:.88em; width:100%; }
+.beta-data-table th, .beta-data-table td { padding:.48em .45em; }
+.beta-fig { max-width:460px; margin:1.2em auto; }
+.beta-fig svg { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:8px; background:#fcfcfd; }
+.beta-fig figcaption { font-size:.86em; color:var(--sub); margin-top:.45em; text-align:center; }
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.js"></script>
@@ -2914,60 +2928,182 @@ $$r_S = 7\% + \frac{1}{1}\times(1-25\%)\times(7\%-5\%) = 7\% + 1.5\% = 8.5\%$$
   <dt>$(1-t)$</dt><dd>税盾分担了一部分风险：税率越高，股东承担的风险越低，$r_S$ 越低。</dd>
 </dl>
 
-<h3 id="c8-portfolio-beta">资产组合贝塔与样本时间序列测算法</h3>
-<p>在资本资产定价理论中，不仅单项资产遵循风险与收益的对称性，多资产构成的投资组合同样具有高度严谨的线性风险加权结构：</p>
+<h3 id="c8-portfolio-beta">贝塔系数（β）：方差、协方差、数字示例与组合贝塔</h3>
 
-<details class="quiz"><summary>公式推导：组合贝塔与必要收益率的线性加权定理</summary>
-<ol>
-  <li><strong>起点：贝塔的定义</strong>。资产 $i$ 的贝塔衡量其收益率相对市场组合的系统性风险：
-  $$\beta_i = \frac{Cov(r_i, r_m)}{Var(r_m)} = \frac{Cov(r_i, r_m)}{\sigma_m^2}$$
-  由相关系数定义 $\rho_{im} = \dfrac{Cov(r_i,r_m)}{\sigma_i \sigma_m}$，可得 $Cov(r_i,r_m)=\rho_{im}\sigma_i\sigma_m$，代回即得
-  $$\beta_i = \frac{\rho_{im}\sigma_i\sigma_m}{\sigma_m^2} = \rho_{im}\cdot\frac{\sigma_i}{\sigma_m}$$
-  所以高波动率（$\sigma_i$ 大）的资产若与市场相关度低（$\rho_{im}$ 小），对组合系统性风险的边际贡献不一定高。</li>
-  <li><strong>组合贝塔的推导</strong>：设组合由 $n$ 种资产构成，第 $i$ 种资产的投资市值权重为 $w_i$（$\sum_{i=1}^n w_i = 1$），组合收益率为 $r_p = \sum_{i=1}^n w_i r_i$，市场收益率为 $r_m$。由协方差的双线性性质：
-  $$Cov(r_p, r_m) = Cov\left(\sum_{i=1}^n w_i r_i,\; r_m\right) = \sum_{i=1}^n w_i Cov(r_i, r_m)$$
-  两边同除以 $Var(r_m)=\sigma_m^2$：
-  $$\beta_p = \frac{Cov(r_p,r_m)}{Var(r_m)} = \sum_{i=1}^n w_i \frac{Cov(r_i,r_m)}{Var(r_m)} = \sum_{i=1}^n w_i \beta_i$$
-  可见组合贝塔是单项贝塔的线性加权平均，系统性风险不产生非线性对冲；分散化抵消的是非系统性风险，而非贝塔所度量的系统性风险。</li>
-  <li><strong>组合必要收益率（组合 CAPM）的推导</strong>：先由期望的线性性，组合期望收益率等于各资产期望收益率的加权平均：
-  $$E(r_p) = E\left(\sum_{i=1}^n w_i r_i\right) = \sum_{i=1}^n w_i E(r_i)$$
-  对每种资产套用 CAPM：$E(r_i) = r_f + \beta_i[E(r_m)-r_f]$，代入：
-  $$E(r_p) = \sum_{i=1}^n w_i\left\{r_f + \beta_i[E(r_m)-r_f]\right\} = r_f\sum_{i=1}^n w_i + \left(\sum_{i=1}^n w_i\beta_i\right)[E(r_m)-r_f]$$
-  利用 $\sum w_i = 1$ 和 $\beta_p=\sum w_i\beta_i$，得到
-  $$E(r_p) = r_f + \beta_p[E(r_m)-r_f]$$
-  即组合的期望收益率也只由组合贝塔决定，可直接用组合 CAPM 计算；反过来，各资产期望收益按权重加权也会得到同一个数 $\sum w_i E(r_i)$。</li>
-</ol>
-<p><strong>小例子</strong>：组合中资产 A 占 60%（$\beta_A=1.2$）、资产 B 占 40%（$\beta_B=0.6$），则 $\beta_p = 0.6\times1.2 + 0.4\times0.6 = 0.96$。若 $r_f=4\%$、$E(r_m)-r_f=7\%$，则 $E(r_p)=4\%+0.96\times7\%=10.72\%$，与 $0.6\times(4\%+1.2\times7\%)+0.4\times(4\%+0.6\times7\%) = 10.72\%$ 相同。</p>
-</details>
+<h4>一、离差、方差与协方差</h4>
+<dl class="symbols">
+  <dt>离差</dt><dd>当期值减均值：$r_t - \bar r$。所有期离差之和恒为 0。</dd>
+  <dt><span class="term">方差</span>（$Var$）</dt><dd>各期离差平方的平均值，度量单个变量的波动幅度；开根号为<strong>标准差</strong> $\sigma$（波动率），单位回到 <code>%</code>。</dd>
+  <dt><span class="term">协方差</span>（$Cov$）</dt><dd>两变量同期的离差相乘再求平均，度量同向变动程度：同号为正（$+$×$+$ 或 $-$×$-$），异号为负（$+$×$-$）。结果 $&gt;0$ 同向波动，$&lt;0$ 反向波动，$\approx 0$ 无线性联动。</dd>
+</dl>
+$$\beta_i = \frac{Cov(r_i, r_m)}{Var(r_m)} = \frac{\sum_{t=1}^T (r_{i,t}-\bar r_i)(r_{m,t}-\bar r_m)}{\sum_{t=1}^T (r_{m,t}-\bar r_m)^2}$$
+<p>协方差受单位和市场自身波动影响；除以<strong>市场方差</strong>后单位约掉，得到股票对市场的敏感度（即回归斜率）：市场每多涨（跌）1 个百分点，股票平均涨（跌）$\beta_i$ 个百分点。分母必须用市场方差，不能用股票方差。</p>
 
-<details class="quiz"><summary>公式推导：样本贝塔的离差手算法与四步流程</summary>
-<p><strong>先看这个公式从哪来</strong>。用历史数据估计贝塔，相当于把股票收益率对市场收益率做一元线性回归（特征线）：</p>
-$$r_{i,t} = \alpha_i + \beta_i\,r_{m,t} + \varepsilon_t$$
-<p>普通最小二乘法（OLS）选择 $\alpha_i,\beta_i$ 使残差平方和最小：$\min\sum_{t=1}^T (r_{i,t}-\alpha_i-\beta_i r_{m,t})^2$。对 $\alpha_i$ 求偏导并令其为零，得 $\bar{r}_i = \alpha_i + \beta_i\bar{r}_m$，即回归直线必过样本均值点 $(\bar r_m,\bar r_i)$；把 $\alpha_i = \bar r_i - \beta_i \bar r_m$ 代回，再对 $\beta_i$ 求偏导并令其为零，就解出回归斜率：</p>
-$$\hat\beta = \frac{\sum_{t=1}^T (r_{m,t}-\bar r_m)(r_{i,t}-\bar r_i)}{\sum_{t=1}^T (r_{m,t}-\bar r_m)^2}$$
-<p>而样本协方差 $Cov(r_i,r_m)=\dfrac{1}{T-1}\sum (r_i-\bar r_i)(r_m-\bar r_m)$ 除以市场样本方差 $Var(r_m)=\dfrac{1}{T-1}\sum (r_m-\bar r_m)^2$ 时，$\dfrac{1}{T-1}$ 正好约掉，所以</p>
-$$\beta = \frac{Cov(r_i,r_m)}{Var(r_m)} = \frac{\sum_{t=1}^T (r_{i,t}-\bar r_i)(r_{m,t}-\bar r_m)}{\sum_{t=1}^T (r_{m,t}-\bar r_m)^2}$$
-<p>（用 $1/T$ 或 $1/(T-1)$ 都不影响比值。）</p>
-<p><strong>规范解法四步</strong></p>
-<ol>
-  <li>计算两列样本均值：$\bar r_i = \dfrac{1}{T}\sum r_{i,t}$，$\bar r_m = \dfrac{1}{T}\sum r_{m,t}$；</li>
-  <li>逐期计算离差 $r_{i,t}-\bar r_i$ 与 $r_{m,t}-\bar r_m$（两列离差各自相加应为 0，可用于检查）；</li>
-  <li>分子：把每期两个离差相乘再求和 $\sum (r_{i,t}-\bar r_i)(r_{m,t}-\bar r_m)$（协方差的分子）；分母：把市场离差平方再求和 $\sum (r_{m,t}-\bar r_m)^2$（市场方差的分子）；</li>
-  <li>分子除以分母，即得该股票对市场的回归斜率 $\beta$。</li>
-</ol>
-<p><strong>三期完整手算示例</strong></p>
-<table>
-  <thead><tr><th>期数 $t$</th><th>$r_m$</th><th>$r_i$</th><th>$r_m-\bar r_m$</th><th>$r_i-\bar r_i$</th><th>离差乘积</th><th>市场离差平方</th></tr></thead>
+<h4>二、Y 公司 4 年历史收益率示例</h4>
+<p>设无风险利率 $r_f = 2\%$，市场风险溢价 $r_m - r_f = 4\%$。</p>
+$$\bar r_m = \frac{0\%+2\%+4\%+6\%}{4} = 3\%,\qquad \bar r_Y = \frac{2\%+6\%+10\%+14\%}{4} = 8\%$$
+<div class="tbl-scroll">
+<table class="beta-data-table">
+  <thead>
+    <tr>
+      <th class="beta-center">年</th>
+      <th class="beta-num">市场<br>$r_m$</th>
+      <th class="beta-num">Y 股票<br>$r_Y$</th>
+      <th class="beta-num">市场离差<br>$r_m-\bar r_m$</th>
+      <th class="beta-num">Y 离差<br>$r_Y-\bar r_Y$</th>
+      <th class="beta-num">离差乘积<br>（分子）</th>
+      <th class="beta-num">市场离差²<br>（分母）</th>
+    </tr>
+  </thead>
   <tbody>
-    <tr><td>1</td><td>-10%</td><td>-15%</td><td>-10%</td><td>-15%</td><td>150</td><td>100</td></tr>
-    <tr><td>2</td><td>0%</td><td>5%</td><td>0%</td><td>5%</td><td>0</td><td>0</td></tr>
-    <tr><td>3</td><td>10%</td><td>10%</td><td>10%</td><td>10%</td><td>100</td><td>100</td></tr>
-    <tr><td>合计</td><td></td><td></td><td></td><td></td><td>250</td><td>200</td></tr>
+    <tr>
+      <td class="beta-center">1</td><td class="beta-num">0%</td><td class="beta-num">2%</td>
+      <td class="beta-num">−3</td><td class="beta-num">−6</td>
+      <td class="beta-num num-pos">−3×(−6) = +18</td><td class="beta-num">9</td>
+    </tr>
+    <tr>
+      <td class="beta-center">2</td><td class="beta-num">2%</td><td class="beta-num">6%</td>
+      <td class="beta-num">−1</td><td class="beta-num">−2</td>
+      <td class="beta-num num-pos">−1×(−2) = +2</td><td class="beta-num">1</td>
+    </tr>
+    <tr>
+      <td class="beta-center">3</td><td class="beta-num">4%</td><td class="beta-num">10%</td>
+      <td class="beta-num">+1</td><td class="beta-num">+2</td>
+      <td class="beta-num num-pos">+1×(+2) = +2</td><td class="beta-num">1</td>
+    </tr>
+    <tr>
+      <td class="beta-center">4</td><td class="beta-num">6%</td><td class="beta-num">14%</td>
+      <td class="beta-num">+3</td><td class="beta-num">+6</td>
+      <td class="beta-num num-pos">+3×(+6) = +18</td><td class="beta-num">9</td>
+    </tr>
+    <tr class="beta-total">
+      <td class="beta-center">合计</td><td class="beta-num">—</td><td class="beta-num">—</td>
+      <td class="beta-num">0</td><td class="beta-num">0</td>
+      <td class="beta-num">40</td><td class="beta-num">20</td>
+    </tr>
   </tbody>
 </table>
-<p>（表中收益率以百分点计，两列均值分别为 $\bar r_m=0$、$\bar r_i=0$，离差数值同样是百分点；分子分母的“百分点平方”单位相除后约掉。）于是</p>
-$$\beta = \frac{250}{200} = 1.25$$
-<p>含义：市场收益率每变动 1 个百分点，该股票平均同向变动 1.25 个百分点，系统性风险高于市场；截距 $\alpha = \bar r_i - \beta\bar r_m = 0$。实际计算中通常取较长历史期（周/月收益率，如 3–5 年），并需注意样本区间、收益率频率会改变估计结果。</p>
+</div>
+<ul>
+  <li>总体口径（$\div 4$）：$Cov = \dfrac{40}{4} = 10$，$Var(r_m) = \dfrac{20}{4} = 5$，$\beta = \dfrac{10}{5} = 2$。</li>
+  <li>样本口径（$\div 3$）：$Cov = \dfrac{40}{3} \approx 13.33$，$Var(r_m) = \dfrac{20}{3} \approx 6.67$，$\beta = \dfrac{40/3}{20/3} = 2$。</li>
+  <li>分母 $\dfrac{1}{T}$ 或 $\dfrac{1}{T-1}$ 约掉，手算直接用 $\beta = \dfrac{40}{20} = 2$。代入 CAPM：$r_S = 2\% + 2\times 4\% = 10\%$。</li>
+</ul>
+
+<figure class="beta-fig">
+  <svg viewBox="0 0 420 245" role="img" aria-label="Y 公司与市场收益率散点图及回归直线">
+    <rect x="222" y="18" width="174" height="82.5" fill="rgba(47,122,47,0.08)"/>
+    <rect x="48" y="100.5" width="174" height="103.5" fill="rgba(47,122,47,0.08)"/>
+    <rect x="48" y="18" width="174" height="82.5" fill="rgba(192,57,43,0.06)"/>
+    <rect x="222" y="100.5" width="174" height="103.5" fill="rgba(192,57,43,0.06)"/>
+    <line x1="48" y1="204" x2="396" y2="204" stroke="#9aa5b4" stroke-width="1"/>
+    <line x1="48" y1="18" x2="48" y2="204" stroke="#9aa5b4" stroke-width="1"/>
+    <line x1="222" y1="18" x2="222" y2="204" stroke="#64748b" stroke-width="1" stroke-dasharray="4,4"/>
+    <line x1="48" y1="100.5" x2="396" y2="100.5" stroke="#64748b" stroke-width="1" stroke-dasharray="4,4"/>
+    <text x="390" y="31" text-anchor="end" font-size="10.5" fill="#1e6b3a">+×+ 正贡献</text>
+    <text x="54" y="197" text-anchor="start" font-size="10.5" fill="#1e6b3a">−×− 正贡献</text>
+    <text x="54" y="31" text-anchor="start" font-size="10.5" fill="#b02a2a">−×+ 负贡献</text>
+    <text x="390" y="197" text-anchor="end" font-size="10.5" fill="#b02a2a">+×− 负贡献</text>
+    <line x1="48" y1="183.3" x2="396" y2="18" stroke="#2b6cb0" stroke-width="2.2"/>
+    <circle cx="91.5" cy="162.7" r="4.8" fill="#1e6b3a" stroke="#fff" stroke-width="1.4"/>
+    <circle cx="178.5" cy="121.3" r="4.8" fill="#1e6b3a" stroke="#fff" stroke-width="1.4"/>
+    <circle cx="265.5" cy="80.0" r="4.8" fill="#1e6b3a" stroke="#fff" stroke-width="1.4"/>
+    <circle cx="352.5" cy="38.7" r="4.8" fill="#1e6b3a" stroke="#fff" stroke-width="1.4"/>
+    <text x="100" y="176" text-anchor="start" font-size="10" fill="#1a1a1a" stroke="#fcfcfd" stroke-width="3" paint-order="stroke">Y1 (0%, 2%)</text>
+    <text x="178.5" y="112" text-anchor="middle" font-size="10" fill="#1a1a1a" stroke="#fcfcfd" stroke-width="3" paint-order="stroke">Y2 (2%, 6%)</text>
+    <text x="265.5" y="70" text-anchor="middle" font-size="10" fill="#1a1a1a" stroke="#fcfcfd" stroke-width="3" paint-order="stroke">Y3 (4%, 10%)</text>
+    <text x="344" y="54" text-anchor="end" font-size="10" fill="#1a1a1a" stroke="#fcfcfd" stroke-width="3" paint-order="stroke">Y4 (6%, 14%)</text>
+    <text x="222" y="232" text-anchor="middle" font-size="11" fill="#444">市场收益率 rₘ（%，虚线为均值 3%）</text>
+    <text x="14" y="111" text-anchor="middle" font-size="11" fill="#444" transform="rotate(-90 14 111)">Y 股票收益率（%）</text>
+  </svg>
+  <figcaption>Y 公司 4 点均落在绿区（同号），拟合线为 $r_Y = 2\% + 2r_m$，斜率 $\beta = 2$。</figcaption>
+</figure>
+
+<div class="tbl-scroll">
+<table>
+  <thead><tr><th>取值</th><th>与市场的关系</th><th>协方差与斜率</th><th>示例（市场涨 10%）</th></tr></thead>
+  <tbody>
+    <tr><td class="beta-nowrap">$\beta &gt; 1$</td><td>进攻型、放大波动</td><td>正，斜率陡于 45°</td><td>$\beta=2$ 时平均涨 20%</td></tr>
+    <tr><td class="beta-nowrap">$\beta = 1$</td><td>与市场同步</td><td>正，斜率 45°</td><td>平均涨 10%</td></tr>
+    <tr><td class="beta-nowrap">$0 &lt; \beta &lt; 1$</td><td>防御型、波动温和</td><td>正，斜率平缓</td><td>$\beta=0.5$ 时平均涨 5%</td></tr>
+    <tr><td class="beta-nowrap">$\beta = 0$</td><td>与市场无线性联动</td><td>协方差 = 0，水平线</td><td>平均不动（仍可能有非系统性波动）</td></tr>
+    <tr><td class="beta-nowrap">$\beta &lt; 0$</td><td>与市场反向波动</td><td>负，斜率向下</td><td>$\beta=-1$ 时平均跌 10%</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h4>三、相关系数与组合贝塔</h4>
+<p><span class="term">相关系数</span> $\rho_{im} = \dfrac{Cov(r_i, r_m)}{\sigma_i\,\sigma_m} \in [-1, +1]$，消去波动幅度后度量同步程度。代回 $\beta_i$ 定义得：</p>
+$$\beta_i = \rho_{im}\cdot\frac{\sigma_i}{\sigma_m}$$
+<p>以 Y 公司验算（$\div 4$）：$\sigma_Y = \sqrt{80/4} \approx 4.472\%$，$\sigma_m = \sqrt{5} \approx 2.236\%$，$\rho_{Y,m} = \dfrac{10}{4.472\times 2.236} = 1.00$，得 $\beta_Y = 1.00\times\dfrac{4.472}{2.236} = 2.00$。</p>
+
+<p><strong>组合贝塔示例：</strong>市场波动率 $\sigma_m = 10\%$，$E(r_m) = 12\%$，$r_f = 4\%$。</p>
+<div class="tbl-scroll">
+<table class="beta-data-table">
+  <thead>
+    <tr>
+      <th class="beta-center">股票</th>
+      <th class="beta-num">权重<br>$w_i$</th>
+      <th class="beta-num">波动率<br>$\sigma_i$</th>
+      <th class="beta-num">相关系数<br>$\rho_{i,m}$</th>
+      <th class="beta-num">单项 $\beta_i$<br>$\rho_{i,m}\cdot\sigma_i/\sigma_m$</th>
+      <th class="beta-num">加权贡献<br>$w_i\beta_i$</th>
+      <th class="beta-num">CAPM<br>期望回报</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="beta-center">甲</td><td class="beta-num">25%</td><td class="beta-num">20%</td><td class="beta-num">0.5</td>
+      <td class="beta-num">0.5×2 = 1.0</td><td class="beta-num">0.25</td><td class="beta-num">12%</td>
+    </tr>
+    <tr>
+      <td class="beta-center">乙</td><td class="beta-num">25%</td><td class="beta-num">20%</td><td class="beta-num">1.0</td>
+      <td class="beta-num">1.0×2 = 2.0</td><td class="beta-num">0.50</td><td class="beta-num">20%</td>
+    </tr>
+    <tr>
+      <td class="beta-center">丙</td><td class="beta-num">50%</td><td class="beta-num">10%</td><td class="beta-num">0.5</td>
+      <td class="beta-num">0.5×1 = 0.5</td><td class="beta-num">0.25</td><td class="beta-num">8%</td>
+    </tr>
+    <tr class="beta-total">
+      <td class="beta-center">合计</td><td class="beta-num">100%</td><td class="beta-num">不可直加</td><td class="beta-num">—</td>
+      <td class="beta-num">—</td><td class="beta-num">$\beta_p = 1.00$</td><td class="beta-num">12%</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p>组合期望回报两种算法一致：$E(r_p) = 4\% + 1.00\times(12\%-4\%) = 12\%$；$0.25\times 12\% + 0.25\times 20\% + 0.50\times 8\% = 12\%$。</p>
+<p class="pitfall"><mark>组合贝塔可线性加权，组合波动率不能</mark>（不能写成 $0.25\times 20\%+0.25\times 20\%+0.50\times 10\%=15\%$）；计算组合波动率还需股票两两间的相关系数。</p>
+
+<details class="quiz"><summary>严谨推导：为什么 β 等于回归斜率？附带噪声的三期手算示例</summary>
+<p>用历史数据估计贝塔，相当于把股票收益率对市场收益率做一元线性回归（特征线）：</p>
+$$r_{i,t} = \alpha_i + \beta_i\,r_{m,t} + \varepsilon_t$$
+<p>普通最小二乘法（OLS）选择 $\alpha_i,\beta_i$ 使残差平方和 $\sum_{t=1}^T (r_{i,t}-\alpha_i-\beta_i r_{m,t})^2$ 最小。分别对 $\alpha_i$、$\beta_i$ 求偏导并令为零，得 $\alpha_i = \bar r_i - \beta_i \bar r_m$（回归直线必过均值点 $(\bar r_m,\bar r_i)$），以及</p>
+$$\hat\beta = \frac{\sum_{t=1}^T (r_{m,t}-\bar r_m)(r_{i,t}-\bar r_i)}{\sum_{t=1}^T (r_{m,t}-\bar r_m)^2} = \frac{Cov(r_i,r_m)}{Var(r_m)}$$
+<p><strong>不共线（含噪声）的三期补充算例</strong>：若 $r_m = [-10\%, 0\%, 10\%]$、$r_i = [-15\%, 5\%, 10\%]$（两列均值恰好都为 0%，第 2 期市场没动但股票自己涨了 5%）：</p>
+<div class="tbl-scroll">
+<table>
+  <thead><tr><th class="beta-center">期数 $t$</th><th class="beta-num">$r_m$</th><th class="beta-num">$r_i$</th><th class="beta-num">$r_m-\bar r_m$</th><th class="beta-num">$r_i-\bar r_i$</th><th class="beta-num">离差乘积</th><th class="beta-num">市场离差平方</th></tr></thead>
+  <tbody>
+    <tr><td class="beta-center">1</td><td class="beta-num">−10%</td><td class="beta-num">−15%</td><td class="beta-num">−10</td><td class="beta-num">−15</td><td class="beta-num num-pos">+150</td><td class="beta-num">100</td></tr>
+    <tr><td class="beta-center">2</td><td class="beta-num">0%</td><td class="beta-num">5%</td><td class="beta-num">0</td><td class="beta-num">+5</td><td class="beta-num num-zero">0</td><td class="beta-num">0</td></tr>
+    <tr><td class="beta-center">3</td><td class="beta-num">10%</td><td class="beta-num">10%</td><td class="beta-num">+10</td><td class="beta-num">+10</td><td class="beta-num num-pos">+100</td><td class="beta-num">100</td></tr>
+    <tr class="beta-total"><td class="beta-center">合计</td><td class="beta-num">—</td><td class="beta-num">—</td><td class="beta-num">0</td><td class="beta-num">0</td><td class="beta-num">250</td><td class="beta-num">200</td></tr>
+  </tbody>
+</table>
+</div>
+<p>因此 $\beta = \dfrac{250}{200} = 1.25$，截距 $\alpha = 0 - 1.25\times 0 = 0$，相关系数 $\rho \approx 0.94$（低于 1，反映第 2 期存在公司自身波动）。实际测算通常用 3–5 年的周/月度收益率，不同样本区间和频率会影响估计值。</p>
+</details>
+
+<details class="quiz"><summary>严谨推导：组合贝塔与必要收益率的线性加权定理</summary>
+<ol>
+  <li><strong>组合贝塔</strong>：设组合由 $n$ 种资产构成，权重 $w_i$ 满足 $\sum_{i=1}^n w_i = 1$，组合收益率 $r_p = \sum_{i=1}^n w_i r_i$。由协方差的线性性：
+  $$Cov(r_p, r_m) = Cov\left(\sum_{i=1}^n w_i r_i,\; r_m\right) = \sum_{i=1}^n w_i Cov(r_i, r_m)$$
+  两边同除以 $Var(r_m)=\sigma_m^2$，得
+  $$\beta_p = \frac{Cov(r_p,r_m)}{Var(r_m)} = \sum_{i=1}^n w_i \frac{Cov(r_i,r_m)}{Var(r_m)} = \sum_{i=1}^n w_i \beta_i$$</li>
+  <li><strong>组合必要收益率</strong>：对每种资产套用 CAPM $E(r_i)=r_f+\beta_i[E(r_m)-r_f]$ 后按 $w_i$ 加权：
+  $$E(r_p) = \sum_{i=1}^n w_i E(r_i) = r_f\sum_{i=1}^n w_i + \left(\sum_{i=1}^n w_i\beta_i\right)[E(r_m)-r_f] = r_f + \beta_p[E(r_m)-r_f]$$
+  因此"先求组合 $\beta_p$ 再套 CAPM"与"各资产期望回报加权平均"在代数上必然相等。</li>
+</ol>
 </details>
 
 <h3>可比公司法测 β：哈马达方程（Hamada）四步全链路</h3>
@@ -2999,9 +3135,9 @@ $$\beta = \frac{250}{200} = 1.25$$
   $$\beta_L = \beta_S = \beta_U\left[1 + (1-t)\frac{B}{S}\right]$$
   去杠杆用 $\beta_U=\dfrac{\beta_{\text{可比}}}{1+(1-t)(B/S)_{\text{可比}}}$，加杠杆用 $\beta_{\text{目标}}=\beta_U\left[1+(1-t)(B_{\text{目标}}/S_{\text{目标}})\right]$，互为逆运算。</li>
   <li><strong>无税情形</strong>：令 $t=0$，一般式退化为 $\beta_U=\dfrac{\beta_S S+\beta_B B}{S+B}$，即权益与债务贝塔按市值权重平均。</li>
-  <li><strong>数值验证（例 8-8）</strong>：可比公司 B 的 $\beta_S=1.2$、$B/S=5/6$、$t=25\%$、$\beta_B=0$：
-  $$\beta_U = \frac{1.2}{1+0.75\times\frac{5}{6}} = \frac{1.2}{1.625} \approx 0.7385$$
-  用一般式核对：$\dfrac{1.2\,S}{S+0.75\times(5/6)S}=\dfrac{1.2}{1.625}$ 结果一致；再加杠杆到目标 $B/S=3/4$，得 $\beta_L=0.7385\times(1+0.75\times0.75)\approx1.1538$。</li>
+  <li><strong>数值验证</strong>：可比公司 B 的 $\beta_S=1.1$、$B/S=0.5$、$t=25\%$、$\beta_B=0$：
+  $$\beta_U = \frac{1.1}{1+0.75\times 0.5} = \frac{1.1}{1.375} = 0.8$$
+  用一般式核对：$\dfrac{1.1\,S}{S+0.75\times 0.5\,S}=\dfrac{1.1}{1.375}=0.8$ 结果一致；再加杠杆到目标 $B/S=1.5$，得 $\beta_L=0.8\times(1+0.75\times 1.5)=0.8\times 2.125=1.7$。</li>
 </ul>
 </details>
 <p>若假定债务无违约风险（$\beta_B = 0$），代入上式即严格退化为经典的<strong>哈马达方程（Hamada Equation）</strong>：$\beta_L = \beta_U \left[1 + (1-t)\dfrac{B}{S}\right]$。它把 $\beta$ 拆为<mark>纯业务经营风险（$\beta_U$）与财务杠杆风险</mark>：先去杠杆剔除可比公司的负债结构，再加上目标项目自身的资本结构：</p>
@@ -3015,9 +3151,9 @@ $$\beta = \frac{250}{200} = 1.25$$
 </ol></div>
 <p>目标项目没有股票交易数据时，找业务相近的上市公司。它的 $\beta$ 混着它自己的负债水平，要先剔除，再按目标的资本结构加回：</p>
 $$\beta_U=\frac{\beta_{\text{可比}}}{1+(1-t)\dfrac{B_{\text{可比}}}{S_{\text{可比}}}},\qquad \beta_{\text{目标}}=\beta_U\left[1+(1-t)\frac{B_{\text{目标}}}{S_{\text{目标}}}\right]$$
-<p>多家可比公司时，取平均的无杠杆贝塔作为行业的 $\beta_U$。<strong>例 8-8</strong>：家电企业 A 进入汽车业，A 的负债权益比 $B/S=3/4$；可比公司 B 的 $B/S=5/6$、$\beta=1.2$；$t=25\%$，$r_f=4\%$，市场风险溢价 7%。</p>
-$$\beta_U=\frac{1.2}{1+0.75\times\frac{5}{6}}\approx0.7385,\qquad \beta_A=0.7385\times\left(1+0.75\times\tfrac{3}{4}\right)\approx1.1538$$
-<p>再代入 CAPM：$r_S=4\%+1.1538\times7\%\approx12.08\%$。</p>
+<p>多家可比公司时，取平均的无杠杆贝塔作为行业的 $\beta_U$。<strong>示例</strong>：家电企业 A 进入汽车业，A 的负债权益比 $B/S=1.5$；可比公司 B 的 $B/S=0.5$、$\beta=1.1$；$t=25\%$，$r_f=4\%$，市场风险溢价 7%。</p>
+$$\beta_U=\frac{1.1}{1+0.75\times 0.5}=\frac{1.1}{1.375}=0.8,\qquad \beta_A=0.8\times\left(1+0.75\times 1.5\right)=0.8\times 2.125=1.7$$
+<p>再代入 CAPM：$r_S=4\%+1.7\times7\%=15.9\%$。</p>
 <p>APT 与 CAPM 的关系：<mark>CAPM 是只含市场因子的单因子 APT</mark>。但二者前提不同，形式相同不等于理论相同；<mark>APT 是近似定价，CAPM 是精确定价</mark>。</p>
 <p class="pitfall"><mark>$\beta=0$ 只说明没有系统性风险，不等于无风险</mark>，可能还有非系统性风险。$\beta$ 可正可负，负值表示与市场反向波动，常见于做空类资产。</p>
 
@@ -4167,7 +4303,7 @@ flowchart TB
     "exam": "<strong>核心原理（简答必考）</strong>：只有无法通过多元化投资分散的<strong>系统性风险（β）</strong>才能获得市场风险溢价补偿；企业特有非系统性风险市场不予补偿。",
     "group": "cap",
     "tex": "r_S = r_f + \\beta (r_m - r_f)",
-    "example": "例8-8：r_f=4%、ERP=7%、β_目标≈1.1538 → r_S=4%+1.1538×7%≈12.08%。",
+    "example": "r_f=4%、ERP=7%、β_目标=1.7 → r_S=4%+1.7×7%=15.9%。",
     "related": [
       "β",
       "r_f",
@@ -4231,6 +4367,56 @@ flowchart TB
     "group": "cap",
     "related": ["β", "CAPM", "系统性风险", "非系统性风险"]
   },
+  "方差": {
+    "title": "方差（Variance / Var）",
+    "badge": "波动度量",
+    "en": "Variance",
+    "def": "衡量单个变量自身偏离平均值的剧烈程度：先把每一期的离差（当期值 − 平均值）平方，再求平均。开根号后得到标准差（波动率 σ），单位回到 %。",
+    "formula": "Var(r) = σ² = (1/T) ∑(r_t − r̄)²；样本方差分母用 T−1",
+    "tex": "Var(r) = \\sigma^2 = \\frac{1}{T}\\sum_{t=1}^T (r_t - \\bar r)^2",
+    "symbols": {
+      "r_t": "第 t 期收益率",
+      "r̄": "样本平均收益率",
+      "σ": "标准差（波动率），方差的平方根"
+    },
+    "rule": "为什么要平方：离差有正有负，直接相加一定等于 0；平方后全变成非负数，偏离越大数值越大。",
+    "example": "市场 4 年收益率 [0%, 2%, 4%, 6%]，均值 3%，离差 [-3, -1, +1, +3]，平方 [9, 1, 1, 9] 和为 20；总体方差 = 20/4 = 5，标准差 ≈ 2.24%。",
+    "group": "cap",
+    "related": ["协方差", "相关系数", "β"]
+  },
+  "协方差": {
+    "title": "协方差（Covariance / Cov）",
+    "badge": "联动度量",
+    "en": "Covariance",
+    "def": "衡量两个变量是否朝同一个方向一起波动：把两个变量同一期的离差相乘，再求平均。同号相乘为正，异号相乘为负。",
+    "formula": "Cov(r_i, r_m) = (1/T) ∑(r_{i,t} − r̄_i)(r_{m,t} − r̄_m)；样本口径分母用 T−1",
+    "tex": "Cov(r_i, r_m) = \\frac{1}{T}\\sum_{t=1}^T (r_{i,t} - \\bar r_i)(r_{m,t} - \\bar r_m)",
+    "symbols": {
+      "r_{i,t} - r̄_i": "资产第 t 期偏离自身均值的幅度",
+      "r_{m,t} - r̄_m": "市场第 t 期偏离自身均值的幅度"
+    },
+    "rule": "Cov > 0 表示整体同向波动；Cov < 0 表示整体反向波动；Cov ≈ 0 表示各走各的。除以市场方差 Var(r_m) 即得 β（总体/样本分母同时约掉）。",
+    "example": "市场离差 [-3, -1, +1, +3]、Y 股票离差 [-6, -2, +2, +6]，乘积 [18, 2, 2, 18] 和为 40；总体协方差 = 40/4 = 10，除以市场方差 5 得 β = 2。",
+    "group": "cap",
+    "related": ["方差", "相关系数", "β"]
+  },
+  "相关系数": {
+    "title": "相关系数（Correlation / ρ）",
+    "badge": "标准化联动",
+    "en": "Correlation Coefficient",
+    "def": "把协方差除以两个变量标准差的乘积，消去波动幅度大小的影响，得到范围固定在 [-1, +1] 内的线性同步程度指标。",
+    "formula": "ρ_{i,m} = Cov(r_i, r_m) / (σ_i · σ_m)；因此 β_i = ρ_{i,m} · (σ_i / σ_m)",
+    "tex": "\\rho_{i,m} = \\frac{Cov(r_i, r_m)}{\\sigma_i \\sigma_m}, \\qquad \\beta_i = \\rho_{i,m}\\frac{\\sigma_i}{\\sigma_m}",
+    "symbols": {
+      "Cov(r_i, r_m)": "资产与市场收益协方差",
+      "σ_i": "资产收益标准差（波动率）",
+      "σ_m": "市场收益标准差（波动率）"
+    },
+    "rule": "ρ = +1 完全同向；ρ = 0 无线性相关；ρ = -1 完全反向。一只股票即使波动率 σ_i 很高，只要 ρ 接近 0，其 β 也会接近 0。",
+    "example": "甲股票 σ=20%、ρ=0.5、市场 σ_m=10% → β=0.5×(20%/10%)=1.0；乙股票 σ=20%、ρ=1.0 → β=2.0。",
+    "group": "cap",
+    "related": ["协方差", "方差", "β", "资产组合Beta"]
+  },
   "β_U": {
     "title": "无杠杆贝塔（β_U / 资产贝塔）",
     "badge": "经营风险",
@@ -4242,7 +4428,7 @@ flowchart TB
       "\\beta_U = \\frac{\\beta_L}{1 + (1-t)\\frac{B}{S}}"
     ],
     "rule": "新项目没有股价、算不出自己的贝塔时，先把可比公司的 β_L 卸杠杆得到 β_U（行业的纯经营风险），再按本项目的目标资本结构加杠杆得到项目的 β_L。",
-    "example": "例8-8：可比公司 β_L=1.2、B/S=5/6、t=25% → β_U=1.2/(1+0.75×5/6)≈0.7385。",
+    "example": "可比公司 β_L=1.1、B/S=0.5、t=25% → β_U=1.1/(1+0.75×0.5)=0.8。",
     "exam": "β_U 与 r_U 是一对，都描述「假设没有负债」时的风险与回报；无负债时 β_U=β_L，有负债时 β_U &lt; β_L。",
     "group": "cap",
     "related": [
@@ -4269,7 +4455,7 @@ flowchart TB
       "\\beta_L = \\beta_U \\left[1 + (1-t)\\frac{B}{S}\\right]"
     ],
     "rule": "用 CAPM 求股权资本成本 r_S 时，β_L 必须与本项目的资本结构匹配；<b class=\"no\">不能直接搬用可比公司的 β_L</b>，因为其中混着可比公司自己的负债水平。",
-    "example": "例8-8：β_U≈0.7385，按目标 B/S=3/4、t=25% 加杠杆 → β_L=0.7385×(1+0.75×0.75)≈1.1538 → r_S=4%+1.1538×7%≈12.08%。",
+    "example": "β_U=0.8，按目标 B/S=1.5、t=25% 加杠杆 → β_L=0.8×(1+0.75×1.5)=1.7 → r_S=4%+1.7×7%=15.9%。",
     "exam": "β_可比（可比公司的贝塔）和 β_目标（本项目的贝塔）都是 β_L，只是负债水平不同，二者通过 β_U 换算。",
     "group": "cap",
     "related": [
@@ -4325,7 +4511,7 @@ flowchart TB
       "\\beta_L = \\beta_U \\left[1 + (1-t)\\frac{B}{S}\\right]",
       "\\beta_U = \\frac{\\beta_S S + \\beta_B (1-t) B}{S + (1-t)B}"
     ],
-    "example": "例8-8：β_可比=1.2、(B/S)_可比=5/6、t=25% → β_U≈0.7385；按目标B/S=3/4加载 → β_目标≈1.1538。",
+    "example": "β_可比=1.1、(B/S)_可比=0.5、t=25% → β_U=0.8；按目标 B/S=1.5 加杠杆 → β_目标=1.7。",
     "related": [
       "β_U",
       "β_L",
@@ -5281,7 +5467,7 @@ flowchart TB
     "exam": "ERP（股票市场超额收益）一般取历史长期几何或算术平均值（通常为 5%~7%）。",
     "group": "cap",
     "tex": "RP = \\beta (r_m - r_f);\\quad ERP = r_m - r_f",
-    "example": "r_f=4%、ERP=7%、β=1.1538 → 溢价≈8.08%，r_S≈12.08%（例8-8）。",
+    "example": "r_f=4%、ERP=7%、β=1.7 → 风险溢价=11.9%，r_S=15.9%。",
     "related": [
       "CAPM",
       "r_f",
@@ -5847,7 +6033,7 @@ flowchart TB
     "tex": "r = r_f + \\beta (r_m - r_f)",
     "formula": "r = r_f + β(r_m − r_f)",
     "rule": "名义现金流配名义折现率、实际现金流配实际折现率（费雪方程）；全投资 OCF 配 WACC、股权 LCF 配 r_S，<b class=\"no\">严禁口径交叉</b>。决策门槛是基准收益率 i_c/MARR：习题中直接当 r 代入折现，概念上它是最低回报要求，与通用换算比率 r 各有侧重（见记号约定）。",
-    "example": "例8-8：r_f=4%、β_目标≈1.1538、ERP=7% → 该项目股权现金流适用折现率 r_S≈12.08%。",
+    "example": "r_f=4%、β_目标=1.7、ERP=7% → 该项目股权现金流适用折现率 r_S=15.9%。",
     "exam": "r 越高远期现金流缩水越狠（长周期项目更敏感）；永续增长公式要求 r>g 才收敛；习题记号 r/i/i_c 常混用（见记号约定），但概念上折现率≠决策门槛。",
     "group": "tv",
     "related": [
@@ -7630,6 +7816,9 @@ flowchart TB
     'NWC': 'c4',
     'CAPM': 'c8-capm',
     'Hamada': 'c8-capm',
+    '协方差': 'c8-portfolio-beta',
+    '方差': 'c8-portfolio-beta',
+    '相关系数': 'c8-portfolio-beta',
     'β_U': 'c8-capm',
     'β_L': 'c8-capm',
     'β_B': 'c8-capm',
