@@ -169,7 +169,7 @@ try {
     .mode-tab[aria-selected="true"]:hover { background: var(--primary); color: var(--primary-fg); }
   }
 
-  /* Compact Scope Bar (used in App-locked modes: Flashcard / Quiz / Spelling) */
+  /* Compact Scope Bar (used in Flashcard / Quiz / Spelling / Mock) */
   .scope-bar {
     flex-shrink: 0;
     display: flex;
@@ -181,6 +181,9 @@ try {
     border-radius: 9px;
     padding: 6px 10px;
     font-size: 0.8rem;
+  }
+  body:not(.app-locked) .scope-bar {
+    margin-top: 10px;
   }
   .scope-info {
     display: flex;
@@ -820,7 +823,7 @@ try {
     <button type="button" class="mode-tab" role="tab" data-mode="mock" aria-selected="false">模考</button>
   </nav>
 
-  <!-- Compact Scope Trigger Bar (shown in Flashcard / Quiz / Spelling) -->
+  <!-- Compact Scope Trigger Bar (shown in Flashcard / Quiz / Spelling / Mock) -->
   <div class="scope-bar" id="scope-bar">
     <div class="scope-info" id="scope-info"><strong>全部篇目 · 官方核心</strong> · 173 词</div>
     <button type="button" class="scope-btn" id="open-filter">筛选范围 ▾</button>
@@ -971,6 +974,8 @@ let ui = {
   spPoolSig: '',
   // Mock
   mockItems: null,
+  mockScopeKey: '',
+  mockPoolSig: '',
   mockE2cMode: 'choice',
   mockSubmitted: false,
   mockAnswers: {},
@@ -1308,6 +1313,11 @@ function onPoolChanged() {
   if (ui.mode === 'flashcard') initFlashcard(true);
   else if (ui.mode === 'quiz') initQuiz();
   else if (ui.mode === 'spelling') initSpelling();
+  else if (ui.mode === 'mock') {
+    const scopeKey = `${ui.topic}|${ui.filterType}`;
+    if (ui.mockScopeKey !== scopeKey || ui.mockPoolSig !== getPoolSignature()) generateMockExam();
+    else renderMain();
+  }
   else renderMain();
 }
 
@@ -1870,13 +1880,74 @@ function submitSpelling(val) {
 function nextSpelling() { ui.spIdx++; ui.spSubmitted = false; ui.spUserVal = ''; ui.spCorrect = false; renderMain(); }
 
 // ---------- Mode 5: Mock Exam ----------
+function selectMockDirectionPools(pool, target = 10) {
+  const onlyC2E = shuffle(pool.filter(x => x.examDir === 'c2e'));
+  const onlyE2C = shuffle(pool.filter(x => x.examDir === 'e2c'));
+  const bothItems = shuffle(pool.filter(x => x.examDir === 'both'));
+
+  const c2eEligible = onlyC2E.slice();
+  const e2cEligible = onlyE2C.slice();
+
+  const needC = Math.max(0, target - c2eEligible.length);
+  const needE = Math.max(0, target - e2cEligible.length);
+
+  if (needC + needE <= bothItems.length) {
+    c2eEligible.push(...bothItems.slice(0, needC));
+    e2cEligible.push(...bothItems.slice(needC, needC + needE));
+    for (const it of bothItems.slice(needC + needE)) {
+      if (Math.random() < 0.5) c2eEligible.push(it);
+      else e2cEligible.push(it);
+    }
+  } else {
+    let cLen = c2eEligible.length;
+    let eLen = e2cEligible.length;
+    for (const it of bothItems) {
+      const cNeed = cLen < target;
+      const eNeed = eLen < target;
+      if (cNeed && (!eNeed || cLen < eLen || (cLen === eLen && Math.random() < 0.5))) {
+        c2eEligible.push(it);
+        cLen++;
+      } else if (eNeed) {
+        e2cEligible.push(it);
+        eLen++;
+      }
+    }
+  }
+
+  const c2ePicked = shuffle(c2eEligible).slice(0, target);
+  const e2cPicked = shuffle(e2cEligible).slice(0, target);
+  const usedIds = new Set([...c2ePicked, ...e2cPicked].map(x => x.id));
+
+  // 单向或局部筛选范围不足 10 题时，从同范围剩余词条中跨考向补足，保证尽量考满 20 题且不重复
+  let fallbackCount = 0;
+  if (c2ePicked.length < target || e2cPicked.length < target) {
+    const remaining = shuffle(pool.filter(x => !usedIds.has(x.id)));
+    while (c2ePicked.length < target && remaining.length) {
+      c2ePicked.push(remaining.pop());
+      fallbackCount++;
+    }
+    while (e2cPicked.length < target && remaining.length) {
+      e2cPicked.push(remaining.pop());
+      fallbackCount++;
+    }
+  }
+
+  return { c2e: c2ePicked, e2c: e2cPicked, fallbackCount };
+}
+function hasMockProgress() {
+  if (!ui.mockItems) return false;
+  if (ui.mockSubmitted) return true;
+  const hasVal = obj => Object.values(obj).some(v => String(v || '').trim() !== '');
+  return hasVal(ui.mockAnswers) || hasVal(ui.mockChoiceAnswers) || hasVal(ui.mockSelfAnswers);
+}
 function generateMockExam() {
-  const c2ePool = shuffle(VOCAB.filter(x => x.examDir === 'c2e' || x.examDir === 'both'));
-  const c2e10 = c2ePool.slice(0, 10);
-  const usedIds = new Set(c2e10.map(x => x.id));
-  const e2cPool = shuffle(VOCAB.filter(x => !usedIds.has(x.id) && (x.examDir === 'e2c' || x.examDir === 'both')));
-  const e2c10 = e2cPool.slice(0, 10).map(it => ({ item: it, options: buildDistractors(it, VOCAB) }));
-  ui.mockItems = { c2e: c2e10, e2c: e2c10 };
+  const pool = getFilteredPool();
+  const { c2e, e2c, fallbackCount } = selectMockDirectionPools(pool, 10);
+  const distractorPool = pool.length >= 4 ? pool : VOCAB;
+  const e2cItems = e2c.map(it => ({ item: it, options: buildDistractors(it, distractorPool) }));
+  ui.mockItems = { c2e, e2c: e2cItems, fallbackCount, poolCount: pool.length };
+  ui.mockScopeKey = `${ui.topic}|${ui.filterType}`;
+  ui.mockPoolSig = getPoolSignature(pool);
   ui.mockSubmitted = false;
   ui.mockAnswers = {};
   ui.mockChoiceAnswers = {};
@@ -1889,7 +1960,18 @@ function generateMockExam() {
 function renderMock() {
   const main = document.getElementById('main-view');
   if (!ui.mockItems) { generateMockExam(); return; }
-  const { c2e, e2c } = ui.mockItems;
+  const { c2e, e2c, fallbackCount = 0, poolCount = 0 } = ui.mockItems;
+  const c2eTotal = c2e.length;
+  const e2cTotal = e2c.length;
+  const totalQ = c2eTotal + e2cTotal;
+  if (!totalQ) {
+    main.innerHTML = `<div class="empty-state" style="margin-top:10px;">
+      <div>当前筛选条件下没有词条</div>
+      <button type="button" class="primary-btn" id="empty-reset-filter">恢复全部词库</button>
+    </div>`;
+    return;
+  }
+
   let c2eScore = 0, e2cScore = 0;
   const wrongIds = [];
   if (ui.mockSubmitted) {
@@ -1900,11 +1982,15 @@ function renderMock() {
     });
   }
 
+  const subNotes = [`${c2eTotal} 中译英 + ${e2cTotal} 英译中`];
+  if (totalQ < 20) subNotes.push(`当前范围共 ${poolCount} 词`);
+  if (fallbackCount > 0) subNotes.push(`含 ${fallbackCount} 题跨考向补足`);
+
   let html = `<div class="mock-wrap">
     <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; padding-bottom:10px; border-bottom:1px solid var(--border);">
       <div>
-        <strong style="font-size:0.96rem;">Translations 仿真卷 (20分)</strong>
-        <div style="font-size:0.76rem; color:var(--text-muted);">10 中译英 + 10 英译中</div>
+        <strong style="font-size:0.96rem;">Translations 仿真卷 (${totalQ}分)</strong>
+        <div style="font-size:0.76rem; color:var(--text-muted);">${esc(subNotes.join(' · '))}</div>
       </div>
       <div style="display:flex; gap:6px; align-items:center;">
         <div class="seg-group">
@@ -1916,10 +2002,13 @@ function renderMock() {
     </div>`;
 
   if (ui.mockSubmitted) {
+    const scoreParts = [];
+    if (c2eTotal) scoreParts.push(`中译英 ${c2eScore}/${c2eTotal}`);
+    if (e2cTotal) scoreParts.push(`英译中 ${e2cScore}/${e2cTotal}`);
     html += `<div class="score-banner" style="margin-top:10px;">
       <div>
-        <div style="font-size:0.78rem; color:var(--text-muted);">中译英 ${c2eScore}/10 ｜ 英译中 ${e2cScore}/10</div>
-        <div class="score-num">${c2eScore + e2cScore} / 20 分</div>
+        <div style="font-size:0.78rem; color:var(--text-muted);">${scoreParts.join(' ｜ ')}</div>
+        <div class="score-num">${c2eScore + e2cScore} / ${totalQ} 分</div>
       </div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
         ${wrongIds.length ? `<button type="button" class="danger-btn" id="mock-save-wrong" ${ui.mockWrongSaved ? 'disabled' : ''}>${ui.mockWrongSaved ? '✓ 已入错题本' : `错题入本 (${wrongIds.length})`}</button>` : '<span style="color:var(--good); font-weight:700;">满分</span>'}
@@ -1928,48 +2017,56 @@ function renderMock() {
     </div>`;
   }
 
-  html += `<div class="mock-sec-title">Chinese to English (1–10)</div><div class="mock-grid">`;
-  c2e.forEach((it, i) => {
-    const val = ui.mockAnswers['c' + i] || '';
-    const ok = ui.mockSubmitted ? checkSpelling(val, it) : null;
-    const cls = ok === true ? 'res-ok' : (ok === false ? 'res-bad' : '');
-    html += `<div class="mock-item ${cls}">
-      <div class="mock-q-head"><span>${i + 1}. ${esc(it.zhShort)}${it.isExtra ? '<span class="extra-star">*</span>' : ''}</span><span class="badge">${esc(TOPICS[it.topics[0]].short)}</span></div>
-      <input type="text" class="mock-input" data-mock-inp="c${i}" value="${esc(val)}" autocomplete="off" autocapitalize="off" placeholder="输入英文..." ${ui.mockSubmitted ? 'readonly' : ''}>
-      ${ui.mockSubmitted ? `<div class="mock-ans-note">${ok ? '✓ 正确' : '✗ 答案：<strong>' + termHtml(it) + '</strong>'} ${esc(it.ipa)}</div>` : ''}
-    </div>`;
-  });
-  html += `</div><div class="mock-sec-title">English to Chinese (11–20)</div><div class="mock-grid">`;
-  e2c.forEach((obj, i) => {
-    const it = obj.item;
-    const choiceVal = ui.mockChoiceAnswers['e' + i] || '';
-    const selfVal = ui.mockSelfAnswers['e' + i] || '';
-    let cls = '';
-    if (ui.mockSubmitted) {
-      const ok = ui.mockE2cMode === 'choice' ? (choiceVal === it.id) : !!ui.mockSelfPass['e' + i];
-      cls = ok ? 'res-ok' : 'res-bad';
-    }
-    html += `<div class="mock-item ${cls}">
-      <div class="mock-q-head"><span>${i + 11}. ${termHtml(it)}</span><button type="button" class="mini-btn" data-speak="${esc(it.term)}">🔊</button></div>`;
-    if (ui.mockE2cMode === 'choice') {
-      html += `<select class="mock-select" data-mock-sel="e${i}" ${ui.mockSubmitted ? 'disabled' : ''}>
-        <option value="">-- 选择中文释义 --</option>
-        ${obj.options.map(o => `<option value="${o.id}" ${choiceVal === o.id ? 'selected' : ''}>${esc(o.zhShort)}</option>`).join('')}
-      </select>`;
-    } else {
-      html += `<input type="text" class="mock-input" data-mock-self-inp="e${i}" value="${esc(selfVal)}" placeholder="输入中文译文..." ${ui.mockSubmitted ? 'readonly' : ''}>`;
-    }
-    if (ui.mockSubmitted) {
-      html += `<div class="mock-ans-note">参考：<strong>${esc(it.zhShort)}</strong>${it.zhDetail ? '；' + esc(it.zhDetail) : ''}</div>`;
-      if (ui.mockE2cMode === 'self') {
-        html += `<label style="font-size:0.78rem; display:inline-flex; align-items:center; gap:5px; cursor:pointer; font-weight:600;">
-          <input type="checkbox" data-self-pass="e${i}" ${ui.mockSelfPass['e' + i] ? 'checked' : ''}> 自评正确 (+1分)
-        </label>`;
-      }
-    }
+  if (c2eTotal) {
+    html += `<div class="mock-sec-title">Chinese to English (${c2eTotal === 1 ? '1' : `1–${c2eTotal}`})</div><div class="mock-grid">`;
+    c2e.forEach((it, i) => {
+      const val = ui.mockAnswers['c' + i] || '';
+      const ok = ui.mockSubmitted ? checkSpelling(val, it) : null;
+      const cls = ok === true ? 'res-ok' : (ok === false ? 'res-bad' : '');
+      const badgeTopic = ui.topic !== 'ALL' && it.topics.includes(ui.topic) ? ui.topic : it.topics[0];
+      html += `<div class="mock-item ${cls}">
+        <div class="mock-q-head"><span>${i + 1}. ${esc(it.zhShort)}${it.isExtra ? '<span class="extra-star">*</span>' : ''}</span><span class="badge">${esc(TOPICS[badgeTopic].short)}</span></div>
+        <input type="text" class="mock-input" data-mock-inp="c${i}" value="${esc(val)}" autocomplete="off" autocapitalize="off" placeholder="输入英文..." ${ui.mockSubmitted ? 'readonly' : ''}>
+        ${ui.mockSubmitted ? `<div class="mock-ans-note">${ok ? '✓ 正确' : '✗ 答案：<strong>' + termHtml(it) + '</strong>'} ${esc(it.ipa)}</div>` : ''}
+      </div>`;
+    });
     html += `</div>`;
-  });
-  html += `</div>`;
+  }
+
+  if (e2cTotal) {
+    html += `<div class="mock-sec-title">English to Chinese (${e2cTotal === 1 ? c2eTotal + 1 : `${c2eTotal + 1}–${totalQ}`})</div><div class="mock-grid">`;
+    e2c.forEach((obj, i) => {
+      const it = obj.item;
+      const choiceVal = ui.mockChoiceAnswers['e' + i] || '';
+      const selfVal = ui.mockSelfAnswers['e' + i] || '';
+      let cls = '';
+      if (ui.mockSubmitted) {
+        const ok = ui.mockE2cMode === 'choice' ? (choiceVal === it.id) : !!ui.mockSelfPass['e' + i];
+        cls = ok ? 'res-ok' : 'res-bad';
+      }
+      html += `<div class="mock-item ${cls}">
+        <div class="mock-q-head"><span>${c2eTotal + i + 1}. ${termHtml(it)}</span><button type="button" class="mini-btn" data-speak="${esc(it.term)}">🔊</button></div>`;
+      if (ui.mockE2cMode === 'choice') {
+        html += `<select class="mock-select" data-mock-sel="e${i}" ${ui.mockSubmitted ? 'disabled' : ''}>
+          <option value="">-- 选择中文释义 --</option>
+          ${obj.options.map(o => `<option value="${o.id}" ${choiceVal === o.id ? 'selected' : ''}>${esc(o.zhShort)}</option>`).join('')}
+        </select>`;
+      } else {
+        html += `<input type="text" class="mock-input" data-mock-self-inp="e${i}" value="${esc(selfVal)}" placeholder="输入中文译文..." ${ui.mockSubmitted ? 'readonly' : ''}>`;
+      }
+      if (ui.mockSubmitted) {
+        html += `<div class="mock-ans-note">参考：<strong>${esc(it.zhShort)}</strong>${it.zhDetail ? '；' + esc(it.zhDetail) : ''}</div>`;
+        if (ui.mockE2cMode === 'self') {
+          html += `<label style="font-size:0.78rem; display:inline-flex; align-items:center; gap:5px; cursor:pointer; font-weight:600;">
+            <input type="checkbox" data-self-pass="e${i}" ${ui.mockSelfPass['e' + i] ? 'checked' : ''}> 自评正确 (+1分)
+          </label>`;
+        }
+      }
+      html += `</div>`;
+    });
+    html += `</div>`;
+  }
+
   if (!ui.mockSubmitted) {
     html += `<div style="text-align:center; margin-top:16px;"><button type="button" class="primary-btn" id="mock-submit" style="width:100%; max-width:260px;">交卷评分</button></div>`;
   }
@@ -1982,7 +2079,7 @@ function renderMain() {
   const locked = ui.mode === 'flashcard' || ui.mode === 'quiz' || ui.mode === 'spelling';
   document.body.classList.toggle('app-locked', locked);
   document.body.classList.toggle('fc-focus', ui.mode === 'flashcard' && ui.fcFocus);
-  document.getElementById('scope-bar').classList.toggle('hidden', !locked);
+  document.getElementById('scope-bar').classList.toggle('hidden', ui.mode === 'browse');
   document.getElementById('browse-bar').classList.toggle('hidden', ui.mode !== 'browse');
   renderScopeBar();
 
@@ -2094,7 +2191,9 @@ document.querySelector('.mode-tabs').addEventListener('click', (e) => {
       if (!ui.spQueue.length || ui.spIdx >= ui.spQueue.length || ui.spPoolSig !== sig) initSpelling();
       else renderMain();
     } else if (ui.mode === 'mock') {
-      if (!ui.mockItems) generateMockExam(); else renderMain();
+      const scopeKey = `${ui.topic}|${ui.filterType}`;
+      if (!ui.mockItems || ui.mockScopeKey !== scopeKey || (!hasMockProgress() && ui.mockPoolSig !== sig)) generateMockExam();
+      else renderMain();
     } else renderMain();
   }
 });
