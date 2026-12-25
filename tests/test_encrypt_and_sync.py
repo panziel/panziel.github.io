@@ -210,6 +210,96 @@ function decodeBase64(b64) {
                 second_out = f.read()
             self.assertNotEqual(first_out, second_out)
 
+    def test_sync_repo_directory_build_clean_and_count_update(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            project_dir = os.path.join(tmpdir, "app")
+            repo_dir = os.path.join(tmpdir, "repo")
+            os.makedirs(os.path.join(project_dir, "src"))
+            os.makedirs(os.path.join(project_dir, "exhibits"))
+            os.makedirs(os.path.join(repo_dir, "tools/app/assets"))
+
+            with open(os.path.join(project_dir, "src/main.js"), "w", encoding="utf-8") as f:
+                f.write("console.log('v1');\n")
+            with open(os.path.join(project_dir, "exhibits/a.md"), "w", encoding="utf-8") as f:
+                f.write("## NAV-01 一\n\n## NAV-02 二\n")
+            with open(os.path.join(project_dir, "exhibits/README.md"), "w", encoding="utf-8") as f:
+                f.write("## NAV-99 忽略\n")
+
+            # 模拟历史遗留旧资源文件
+            stale_file = os.path.join(repo_dir, "tools/app/assets/old-hash.js")
+            with open(stale_file, "w", encoding="utf-8") as f:
+                f.write("old")
+
+            index_file = os.path.join(repo_dir, "index.html")
+            with open(index_file, "w", encoding="utf-8") as f:
+                f.write("<span>1 个交互展品</span>")
+
+            build_script = (
+                "import os, shutil; "
+                "os.makedirs('dist/assets', exist_ok=True); "
+                "src = open('src/main.js').read(); "
+                "open('dist/index.html', 'w').write('<html>ok</html>'); "
+                "open('dist/assets/bundle.js', 'w').write(src); "
+                "open('build.log', 'a').write('run\\n')"
+            )
+
+            with open(os.path.join(repo_dir, "sync-map.json"), "w", encoding="utf-8") as f:
+                json.dump(
+                    {
+                        "source_root": tmpdir,
+                        "mappings": [
+                            {
+                                "course": "工具与参考",
+                                "title": "示例站点",
+                                "type": "directory",
+                                "source_root": project_dir,
+                                "build_cmd": [sys.executable, "-c", build_script],
+                                "source": "dist",
+                                "target": "tools/app",
+                                "clean": True,
+                                "watch_paths": ["src", "exhibits"],
+                                "count_update": {
+                                    "file": "index.html",
+                                    "source_glob": "exhibits/*.md",
+                                    "exclude": ["README.md"],
+                                    "item_regex": "^## [A-Z]+-\\d+ ",
+                                    "replace_regex": "(\\d+)( 个交互展品)",
+                                },
+                            }
+                        ],
+                    },
+                    f,
+                )
+
+            # 仅检查模式不触发构建也不改动目标
+            changed, missing = sync_repo(repo_dir, check_only=True)
+            self.assertEqual((changed, missing), (1, 0))
+            self.assertFalse(os.path.exists(os.path.join(project_dir, "build.log")))
+            self.assertTrue(os.path.exists(stale_file))
+
+            # 首次同步应构建、复制、清理旧文件并更新计数
+            changed, missing = sync_repo(repo_dir, check_only=False)
+            self.assertEqual((changed, missing), (1, 0))
+            self.assertFalse(os.path.exists(stale_file))
+            with open(os.path.join(repo_dir, "tools/app/assets/bundle.js"), "r", encoding="utf-8") as f:
+                self.assertIn("v1", f.read())
+            with open(index_file, "r", encoding="utf-8") as f:
+                self.assertIn("2 个交互展品", f.read())
+
+            # 未修改源码再次同步：应幂等且不重复构建
+            changed2, missing2 = sync_repo(repo_dir, check_only=False)
+            self.assertEqual((changed2, missing2), (0, 0))
+            with open(os.path.join(project_dir, "build.log"), "r", encoding="utf-8") as f:
+                self.assertEqual(len(f.readlines()), 1)
+
+            # 修改源码后再次同步：应重新构建并同步新内容
+            with open(os.path.join(project_dir, "src/main.js"), "w", encoding="utf-8") as f:
+                f.write("console.log('v2');\n")
+            changed3, missing3 = sync_repo(repo_dir, check_only=False)
+            self.assertEqual((changed3, missing3), (1, 0))
+            with open(os.path.join(repo_dir, "tools/app/assets/bundle.js"), "r", encoding="utf-8") as f:
+                self.assertIn("v2", f.read())
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
