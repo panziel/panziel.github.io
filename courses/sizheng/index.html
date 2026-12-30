@@ -110,6 +110,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 16px;
       transition: border-color 0.15s ease;
     }
 
@@ -144,19 +145,10 @@
       color: var(--red);
     }
 
-    .lecture-meta {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      color: var(--muted);
-      font-family: var(--mono);
-      flex-shrink: 0;
-    }
-
     .lecture-item svg {
       width: 16px;
       height: 16px;
+      flex-shrink: 0;
       stroke: var(--muted);
       transition: stroke 0.15s ease, transform 0.15s ease;
     }
@@ -200,10 +192,7 @@
             <span class="chap-num">手册</span>
             <span class="chap-title">思政备考手册</span>
           </div>
-          <span class="lecture-meta">
-            开卷备考
-            <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-          </span>
+          <svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
         </a>
       </li>
     </ul>

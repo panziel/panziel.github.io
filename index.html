@@ -106,6 +106,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 16px;
     }
 
     .category-item:hover {
@@ -125,18 +126,10 @@
       color: var(--red);
     }
 
-    .category-meta {
-      font-size: 13px;
-      color: var(--muted);
-      font-family: var(--mono);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
     .category-item svg {
       width: 16px;
       height: 16px;
+      flex-shrink: 0;
       stroke: var(--muted);
       transition: stroke 0.15s ease, transform 0.15s ease;
     }
@@ -176,46 +169,31 @@
           <li>
             <a class="category-item" href="courses/ai-intro/">
               <span class="category-link">人工智能导论</span>
-              <span class="category-meta">
-                6 篇讲义
-                <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-              </span>
+              <svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             </a>
           </li>
           <li>
             <a class="category-item" href="courses/quantitative-analysis/">
               <span class="category-link">定量分析</span>
-              <span class="category-meta">
-                10 篇讲义
-                <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-              </span>
+              <svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             </a>
           </li>
           <li>
             <a class="category-item" href="courses/engineering-economics/">
               <span class="category-link">工程经济学</span>
-              <span class="category-meta">
-                6 篇讲义 · 1 份作业全解
-                <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-              </span>
+              <svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             </a>
           </li>
           <li>
             <a class="category-item" href="courses/english/">
               <span class="category-link">英语</span>
-              <span class="category-meta">
-                4 份材料
-                <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-              </span>
+              <svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             </a>
           </li>
           <li>
             <a class="category-item" href="courses/sizheng/">
               <span class="category-link">思政备考手册</span>
-              <span class="category-meta">
-                1 份材料
-                <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-              </span>
+              <svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             </a>
           </li>
         </ul>
@@ -227,10 +205,7 @@
           <li>
             <a class="category-item" href="tools/ui-gallery/">
               <span class="category-link">UI/UE 博物馆</span>
-              <span class="category-meta">
-                交互展品
-                <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-              </span>
+              <svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             </a>
           </li>
         </ul>

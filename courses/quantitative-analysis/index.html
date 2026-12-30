@@ -110,6 +110,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 16px;
       transition: border-color 0.15s ease;
     }
 
@@ -144,18 +145,10 @@
       color: var(--red);
     }
 
-    .lecture-meta {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      color: var(--muted);
-      font-family: var(--mono);
-    }
-
     .lecture-item svg {
       width: 16px;
       height: 16px;
+      flex-shrink: 0;
       stroke: var(--muted);
       transition: stroke 0.15s ease, transform 0.15s ease;
     }
@@ -199,10 +192,7 @@
             <span class="chap-num">速览</span>
             <span class="chap-title">期末总复习 · 全九讲核心速览</span>
           </div>
-          <span class="lecture-meta">
-            期末速览
-            <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-          </span>
+          <svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
         </a>
       </li>
 
@@ -212,10 +202,7 @@
             <span class="chap-num">01</span>
             <span class="chap-title">课程概述与线性规划基础</span>
           </div>
-          <span class="lecture-meta">
-            交互式讲义
-            <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-          </span>
+          <svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
         </a>
       </li>
 
@@ -225,10 +212,7 @@
             <span class="chap-num">02</span>
             <span class="chap-title">敏感性分析、经典案例与 Lingo 建模</span>
           </div>
-          <span class="lecture-meta">
-            交互式讲义
-            <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-          </span>
+          <svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
         </a>
       </li>
 
@@ -238,10 +222,7 @@
             <span class="chap-num">03</span>
             <span class="chap-title">运输问题</span>
           </div>
-          <span class="lecture-meta">
-            交互式讲义
-            <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-          </span>
+          <svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
         </a>
       </li>
 
@@ -251,10 +232,7 @@
             <span class="chap-num">04</span>
             <span class="chap-title">运输与指派问题</span>
           </div>
-          <span class="lecture-meta">
-            交互式讲义
-            <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-          </span>
+          <svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
         </a>
       </li>
 
@@ -264,10 +242,7 @@
             <span class="chap-num">05</span>
             <span class="chap-title">网络问题：最小费用流、最大流与最短路径</span>
           </div>
-          <span class="lecture-meta">
-            交互式讲义
-            <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-          </span>
+          <svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
         </a>
       </li>
 
@@ -277,10 +252,7 @@
             <span class="chap-num">06</span>
             <span class="chap-title">整数规划：整数决策与是非决策</span>
           </div>
-          <span class="lecture-meta">
-            交互式讲义
-            <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-          </span>
+          <svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
         </a>
       </li>
 
@@ -290,10 +262,7 @@
             <span class="chap-num">07</span>
             <span class="chap-title">非线性规划：边际递减、可分离逼近与演化算法</span>
           </div>
-          <span class="lecture-meta">
-            交互式讲义
-            <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-          </span>
+          <svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
         </a>
       </li>
 
@@ -303,10 +272,7 @@
             <span class="chap-num">08</span>
             <span class="chap-title">目标规划与决策分析</span>
           </div>
-          <span class="lecture-meta">
-            交互式讲义
-            <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-          </span>
+          <svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
         </a>
       </li>
 
@@ -316,10 +282,7 @@
             <span class="chap-num">09</span>
             <span class="chap-title">不确定性决策分析与贝叶斯更新</span>
           </div>
-          <span class="lecture-meta">
-            交互式讲义
-            <svg fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-          </span>
+          <svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
         </a>
       </li>
     </ul>
